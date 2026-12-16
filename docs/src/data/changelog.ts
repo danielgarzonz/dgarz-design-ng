@@ -10,6 +10,14 @@ export interface ChangelogRelease {
 // esa es la fuente que lee npm; esta es la que lee la web.
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    version: "1.4.1",
+    date: "2026-12-16",
+    summary: "El paquete enlaza a la documentación en lugar del repositorio.",
+    highlights: [
+      "La página del paquete en npm apunta a la documentación",
+    ],
+  },
+  {
     version: "1.4.0",
     date: "2026-12-16",
     summary: "Nueva identidad con un solo azul y dos tipografías, botón secundario, alertas más completas y menos clases para lo que ya es por defecto.",

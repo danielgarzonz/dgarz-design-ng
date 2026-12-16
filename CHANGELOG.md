@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and the proje
 
 ## [Unreleased]
 
+## [1.4.1] — 2026-12-16
+
+### Changed
+- The package no longer links to the GitHub repository. `homepage` points to the documentation (https://dgarz-design.vercel.app), and `repository` and `bugs` are removed.
+- The CSS banner and the README link to the documentation instead of the repository.
+
 ## [1.4.0] — 2026-12-16
 
 ### Changed — Brand identity: one blue and two typefaces
@@ -491,10 +497,3 @@ New form controls, one corner style for every component (semi by default), Swiss
 - **Theming**: full light/dark via a single `data-theme` attribute.
 - **Distribution**: `dist/` with split and combined builds (`dgarz`, `dgarz-app`, `dgarz.full`), minified variants, npm package and jsDelivr/unpkg support.
 - **Docs**: interactive component showcase + a real dashboard demo.
-
-[Unreleased]: https://github.com/danielgarzonz/dgarz-design-ng/compare/v1.4.0...HEAD
-[1.4.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.4.0
-[1.3.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.3.0
-[1.2.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.2.0
-[1.1.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.1.0
-[1.0.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.0.0

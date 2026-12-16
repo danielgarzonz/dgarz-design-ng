@@ -8,7 +8,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const coreDist = resolve(__dirname, '../core/dist');
 
 export default defineConfig({
-  site: 'https://dgarz-design.github.io/dgarz-design',
+  site: 'https://dgarz-design.vercel.app',
   devToolbar: { enabled: false },
   // Old Spanish routes → English routes (2026-11). Vercel answers them with a
   // 308 from vercel.json; on any other host Astro generates redirect pages.

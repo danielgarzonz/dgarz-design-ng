@@ -109,7 +109,7 @@ Los paquetes con componentes para React, Vue y Angular están en desarrollo.
 
 ## Cambios
 
-Cada versión, con lo que cambia y cómo migrar, en el [CHANGELOG](https://github.com/danielgarzonz/dgarz-design-ng/blob/main/CHANGELOG.md).
+Cada versión, con lo que cambia y cómo migrar, en el [changelog de la documentación](https://dgarz-design.vercel.app/getting-started/changelog).
 
 ## Licencia
 

@@ -1,6 +1,6 @@
 {
   "name": "dgarz-design",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Corporate, omnichannel component design system built with Stencil.js Web Components, native CSS and design tokens.",
   "main": "dist/dgarz.js",
   "module": "dist/dgarz.esm.js",
@@ -105,14 +105,7 @@
   ],
   "author": "dgarz design",
   "license": "MIT",
-  "homepage": "https://github.com/danielgarzonz/dgarz-design-ng#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/danielgarzonz/dgarz-design-ng.git"
-  },
-  "bugs": {
-    "url": "https://github.com/danielgarzonz/dgarz-design-ng/issues"
-  },
+  "homepage": "https://dgarz-design.vercel.app",
   "devDependencies": {
     "@stencil/angular-output-target": "1.1.0",
     "@stencil/core": "^4.45.2",
