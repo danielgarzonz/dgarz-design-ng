@@ -18,7 +18,7 @@ export const TOP_NAV: NavItem[] = [
 export const NAV: NavGroup[] = [
   {
     title: "Comenzar",
-    color: "#6366f1",
+    color: "#3b5fe6",
     items: [
       { label: "Introducción",     href: "/getting-started/intro" },
       { label: "Instalación",      href: "/getting-started/install" },
@@ -36,6 +36,7 @@ export const NAV: NavGroup[] = [
       { label: "Tipografía",       href: "/foundations/typography" },
       { label: "Efectos de texto", href: "/foundations/text-effects" },
       { label: "Tokens",           href: "/foundations/tokens" },
+      { label: "Tema",             href: "/foundations/theme" },
       { label: "Espaciado",        href: "/foundations/spacing" },
       { label: "Sombras",          href: "/foundations/shadows" },
       { label: "Animaciones",      href: "/foundations/animations" },
@@ -53,7 +54,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Formularios",
-    color: "#3b82f6",
+    color: "#3b5fe6",
     items: [
       { label: "Estilos",          href: "/forms/styles" },
       { label: "Campos",           href: "/forms/fields" },
@@ -66,7 +67,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Componentes",
-    color: "#06b6d4",
+    color: "#3b5fe6",
     items: [
       { label: "Botones",          href: "/components/buttons" },
       { label: "Cards",            href: "/components/cards" },

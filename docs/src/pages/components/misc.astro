@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
-const pageContent = `<div class="doc-sub">Avatar — tamaños y grupo</div>
+const pageContent = `<h2 class="doc-sub">Avatar</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-avatar</code> admite los tamaños <code class="dg-code">.dg-avatar-sm</code>, <code class="dg-code">.dg-avatar-lg</code> y <code class="dg-code">.dg-avatar-xl</code>. Usa <code class="dg-code">.dg-avatar-group</code> para apilar varios y <code class="dg-code">.dg-avatar-status</code> para mostrar un indicador de estado.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -30,7 +30,7 @@ const pageContent = `<div class="doc-sub">Avatar — tamaños y grupo</div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Barra de progreso — variantes y tamaños</div>
+      <h2 class="doc-sub">Barra de progreso</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Define el avance con el ancho de <code class="dg-code">.dg-progress-bar</code> y ajusta el grosor con <code class="dg-code">.dg-progress-sm</code> o <code class="dg-code">.dg-progress-lg</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain dg-stack dg-max-w-500">
@@ -54,7 +54,7 @@ const pageContent = `<div class="doc-sub">Avatar — tamaños y grupo</div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Spinner</div>
+      <h2 class="doc-sub">Spinner</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Indica una carga en curso. Usa <code class="dg-code">.dg-spinner-sm</code> o <code class="dg-code">.dg-spinner-lg</code> para ajustar el tamaño. También funciona dentro de un botón.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -71,12 +71,12 @@ const pageContent = `<div class="doc-sub">Avatar — tamaños y grupo</div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Tooltip</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Tooltip solo con CSS: el texto va en <code class="dg-code">data-tip</code>. Aparece arriba por defecto y cambia de posición con <code class="dg-code">.dg-tooltip-bottom</code> o <code class="dg-code">.dg-tooltip-right</code>.</p>
+      <h2 class="doc-sub">Tooltip</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Tooltip solo con CSS: el texto va en <code class="dg-code">data-tip</code>. Por defecto aparece arriba, sin clase. <code class="dg-code">.dg-tooltip-bottom</code> o <code class="dg-code">.dg-tooltip-right</code> lo cambian de lado.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
         <div class="dg-cluster dg-gap-6 dg-py-6">
-          <span class="dg-tooltip" data-tip="Aparece arriba (por defecto)">
+          <span class="dg-tooltip" data-tip="Aparece arriba">
             <button class="dg-btn dg-btn-outline dg-btn-sm">Arriba</button>
           </span>
           <span class="dg-tooltip dg-tooltip-bottom" data-tip="Aparece abajo">

@@ -13,27 +13,24 @@
       border-radius: var(--dgarz-radius-button, 999px);
       font: inherit;
       font-family: var(--dgarz-font-family, system-ui, sans-serif);
-      background: var(--dgarz-color-primary, #0b0b0c);
+      background: var(--dgarz-color-primary, #3b5fe6);
       color: var(--dgarz-color-on-primary, #fff);
       cursor: pointer;
     }
     :host([variant='secondary']) button {
-      background: var(--dgarz-color-surface, #fff);
-      color: var(--dgarz-color-text, #0b0b0c);
-      border-color: var(--dgarz-color-border, #bcbcc3);
+      background: var(--dgarz-color-secondary, #0d0d0d);
+      color: var(--dgarz-color-on-secondary, #fff);
     }
     /* Opt-in glass: the variant keeps its color; the fill becomes translucent. */
     :host([glass]) button {
-      --_fill: var(--dgarz-color-primary, #0b0b0c);
+      --_fill: var(--dgarz-color-primary, #3b5fe6);
       --_alpha: var(--dgarz-glass-alpha, 72%);
       background: color-mix(in oklab, var(--_fill) var(--_alpha), transparent);
       -webkit-backdrop-filter: var(--dgarz-glass-filter, blur(20px) saturate(180%));
       backdrop-filter: var(--dgarz-glass-filter, blur(20px) saturate(180%));
     }
     :host([glass][variant='secondary']) button {
-      --_fill: var(--dgarz-color-surface, #fff);
-      --_alpha: var(--dgarz-glass-alpha-soft, 42%);
-      border-color: transparent;
+      --_fill: var(--dgarz-color-secondary, #0d0d0d);
     }
     :host([glass]) button:is(:hover, :focus-visible):not(:disabled) {
       background: color-mix(in oklab, var(--_fill) min(100%, calc(var(--_alpha) + var(--dgarz-glass-alpha-hover, 14%))), transparent);
@@ -51,7 +48,7 @@
     button:is(:hover, :focus-visible):not(:disabled) { transform: scale(1.05); }
     @media (prefers-reduced-motion: reduce) { button:is(:hover, :focus-visible) { transform: none; } }
     button:focus-visible {
-      outline: 2px solid var(--dgarz-color-focus, #247cff);
+      outline: 2px solid var(--dgarz-color-focus, #3b5fe6);
       outline-offset: 3px;
     }
     button:disabled { cursor: not-allowed; opacity: .6; }

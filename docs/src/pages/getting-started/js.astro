@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
-const pageContent = `<div class="doc-sub">En vivo — toast &amp; modal accesible</div>
+const pageContent = `<h2 class="doc-sub">Toast y modal accesibles</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Estos controles funcionan solo con atributos en el HTML, como <code class="dg-code">data-dg-toast</code> y <code class="dg-code">data-dg-open</code>, sin escribir JavaScript propio.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -16,9 +16,30 @@ const pageContent = `<div class="doc-sub">En vivo — toast &amp; modal accesibl
       </div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
-      <p class="dg-muted dg-text-sm dg-mt-4">Incluye: <code class="dg-code">data-dg-open/close</code> (modal &amp; drawer con focus-trap y Esc), <code class="dg-code">data-dg-dropdown</code>, <code class="dg-code">data-dg-tabs</code>, <code class="dg-code">data-dg-accordion</code>, <code class="dg-code">data-dg-reorder</code>, <code class="dg-code">data-dg-toast</code> , <code class="dg-code">data-dg-theme-toggle</code> y <code class="dg-code">data-dg-radius-toggle</code> (estilo de esquinas, ver <a href="/forms/styles">Estilos</a>). Builds: UMD, <code class="dg-code">.min.js</code> y módulo ES.</p>`;
+      <p class="dg-muted dg-text-sm dg-mt-4">Incluye: <code class="dg-code">data-dg-open/close</code> (modal &amp; drawer con focus-trap y Esc), <code class="dg-code">data-dg-dropdown</code>, <code class="dg-code">data-dg-tabs</code>, <code class="dg-code">data-dg-accordion</code>, <code class="dg-code">data-dg-reorder</code>, <code class="dg-code">data-dg-toast</code> , <code class="dg-code">data-dg-theme-toggle</code> y <code class="dg-code">data-dg-radius-toggle</code> (estilo de esquinas, ver <a href="/forms/styles">Estilos</a>). Builds: UMD, <code class="dg-code">.min.js</code> y módulo ES.</p>
+
+      <h2 class="doc-sub">Tecla Escape</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Cada pulsación de Escape cierra un solo elemento, empezando por el más interno, y el foco vuelve a donde estaba. El orden es:</p>
+      <ol class="dg-text-sm dg-mb-4">
+        <li>Combobox, calendario, celda en edición o lightbox. Si están dentro de un modal, el modal sigue abierto.</li>
+        <li>Popover. El foco vuelve a su botón.</li>
+        <li>Menú desplegable. El foco vuelve a su botón.</li>
+        <li>El modal o drawer de arriba. No se cierran las alertas (<code class="dg-code">role="alertdialog"</code>, salvo con <code class="dg-code">data-dg-dismissible</code>) ni lo que tenga <code class="dg-code">data-dg-static</code>. Ver <a href="/alerts">Alertas</a>.</li>
+      </ol>
+      <p class="dg-muted dg-text-sm dg-mb-4">Para que Escape no cierre nada desde un elemento tuyo, llama a <code class="dg-code">event.preventDefault()</code> en su <code class="dg-code">keydown</code>. dgarz escucha en <code class="dg-code">document</code>, así que tu listener se ejecuta antes.</p>`;
 ---
 
 <Layout title="JavaScript" lead="El behavior layer opcional, attribute-driven y sin dependencias." currentHref="/getting-started/js">
   <Fragment set:html={pageContent} />
+  <div class="dg-modal-backdrop" id="jsModal" data-dg-backdrop="" hidden>
+    <div class="dg-modal dg-modal-sm" role="dialog" aria-modal="true" aria-labelledby="jsModalTitle">
+      <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+      <div class="dg-modal-header"><h3 class="dg-modal-title" id="jsModalTitle">Modal accesible</h3></div>
+      <div class="dg-modal-body"><p>El foco queda dentro del modal. Escape o la X lo cierran y el foco vuelve al botón que lo abrió.</p></div>
+      <div class="dg-modal-footer">
+        <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+        <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+      </div>
+    </div>
+  </div>
 </Layout>

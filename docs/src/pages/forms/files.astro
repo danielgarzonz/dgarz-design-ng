@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
 const pageContent = `
-      <div class="doc-sub">Zona para soltar archivos</div>
+      <h2 class="doc-sub">Zona para soltar archivos</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-dropzone</code> acepta archivos arrastrados o elegidos con un clic, y los lista debajo con su tamaño, una barra de progreso y un botón para quitarlos. <code class="dg-code">data-accept</code> limita los tipos y <code class="dg-code">data-max-size</code> el tamaño (en MB).</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -16,9 +16,94 @@ const pageContent = `
       </div>
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
+
+      <h2 class="doc-sub">Enviar con un formulario</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Con un <code class="dg-code">name</code> en el <code class="dg-code">&lt;input type="file"&gt;</code>, los archivos de la lista se envían con el formulario, tanto los elegidos como los soltados. Los rechazados por tipo o tamaño no se envían, y al quitar un archivo de la lista también sale del envío. Sin <code class="dg-code">multiple</code>, cada archivo nuevo reemplaza al anterior. La zona también se abre con Enter o Espacio.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <form class="dg-stack dg-gap-4 dg-max-w-md" id="formAdjuntos">
+          <label class="dg-dropzone" data-accept=".pdf,.png,.jpg" data-max-size="5">
+            <input type="file" name="adjuntos" multiple hidden />
+            <svg class="dg-icon dg-dropzone-icon"><use href="#dg-folder"/></svg>
+            <span class="dg-dropzone-title">Arrastra archivos aquí o haz clic</span>
+            <span class="dg-dropzone-sub">PDF, PNG o JPG · hasta 5 MB</span>
+          </label>
+          <div><button type="submit" class="dg-btn dg-btn-primary">Enviar</button></div>
+        </form>
+      </div>
+      <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <h2 class="doc-sub">Subida al servidor</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Cada archivo aceptado dispara <code class="dg-code">dg:file-added</code> en la zona. Para subirlo a tu servidor, llama a <code class="dg-code">event.preventDefault()</code> y usa <code class="dg-code">event.detail</code>: <code class="dg-code">file</code> (el archivo), <code class="dg-code">progress(porcentaje)</code>, <code class="dg-code">done()</code> y <code class="dg-code">error(mensaje)</code>. Sin <code class="dg-code">preventDefault()</code>, la barra de progreso solo muestra una animación. En el ejemplo la subida es simulada y los archivos de más de 1 MB fallan.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <div class="dg-max-w-md">
+          <label class="dg-dropzone" id="zonaSubida" data-accept=".pdf,.png,.jpg" data-max-size="5">
+            <input type="file" multiple hidden />
+            <svg class="dg-icon dg-dropzone-icon"><use href="#dg-folder"/></svg>
+            <span class="dg-dropzone-title">Arrastra archivos aquí o haz clic</span>
+            <span class="dg-dropzone-sub">PDF, PNG o JPG · hasta 5 MB</span>
+          </label>
+        </div>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-lang="html"><button class="cp">Copiar</button><pre>&lt;div class="dg-max-w-md"&gt;
+  &lt;label class="dg-dropzone" id="zonaSubida" data-accept=".pdf,.png,.jpg" data-max-size="5"&gt;
+    &lt;input type="file" multiple hidden /&gt;
+    &lt;svg class="dg-icon dg-dropzone-icon"&gt;&lt;use href="#dg-folder"/&gt;&lt;/svg&gt;
+    &lt;span class="dg-dropzone-title"&gt;Arrastra archivos aquí o haz clic&lt;/span&gt;
+    &lt;span class="dg-dropzone-sub"&gt;PDF, PNG o JPG · hasta 5 MB&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('zonaSubida').addEventListener('dg:file-added', function (event) {
+    event.preventDefault(); // la barra de progreso sigue a esta subida
+    var upload = event.detail;
+    var data = new FormData();
+    data.append('archivo', upload.file);
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/subir');
+    xhr.upload.onprogress = function (e) {
+      if (e.lengthComputable) upload.progress(e.loaded / e.total * 100);
+    };
+    xhr.onload = function () {
+      if (xhr.status &lt; 300) upload.done();
+      else upload.error('No se pudo subir');
+    };
+    xhr.onerror = function () { upload.error('Sin conexión'); };
+    xhr.send(data);
+  });
+&lt;/script&gt;</pre></div>
+</div>
 `;
 ---
 
 <Layout title="Archivos" lead="Zona para soltar archivos con lista, tamaño y progreso." currentHref="/forms/files">
   <Fragment set:html={pageContent} />
 </Layout>
+
+<script is:inline>
+  (function () {
+    // Demo: the form does not leave the page; it lists what it would send.
+    var form = document.getElementById('formAdjuntos');
+    if (form) form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var names = new FormData(form).getAll('adjuntos').filter(function (f) { return f && f.name; }).map(function (f) { return f.name; });
+      if (window.dgarz) window.dgarz.toast(names.length ? 'Se enviarían: ' + names.join(', ') : 'No hay archivos para enviar');
+    });
+    // Demo: a simulated upload driven through dg:file-added.
+    var zone = document.getElementById('zonaSubida');
+    if (zone) zone.addEventListener('dg:file-added', function (event) {
+      event.preventDefault();
+      var upload = event.detail, pct = 0;
+      var timer = setInterval(function () {
+        pct += 12 + Math.random() * 18;
+        if (upload.file.size > 1024 * 1024 && pct > 60) { clearInterval(timer); upload.error('No se pudo subir (más de 1 MB)'); return; }
+        if (pct >= 100) { clearInterval(timer); upload.done(); return; }
+        upload.progress(pct);
+      }, 250);
+    });
+  })();
+</script>

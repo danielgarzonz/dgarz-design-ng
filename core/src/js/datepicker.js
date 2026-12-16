@@ -2,6 +2,81 @@ var MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agost
 var MONTHS_SHORT = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 var WEEKDAYS = ['Lu','Ma','Mi','Ju','Vi','Sa','Do'];
 
+// Texts of the calendar. The language comes from data-lang on the input, else
+// from the nearest lang attribute (<html lang>); without one it is Spanish.
+// Other languages: dgarz.setDatepickerText('fr', { cancel: 'Annuler', ... });
+// a language without texts uses English ones, with month and day names from
+// the browser (Intl).
+var TEXT = {
+  es: {
+    date: 'Selector de fecha', time: 'Selector de hora', range: 'Selector de rango de fechas',
+    prevMonth: 'Mes anterior', nextMonth: 'Mes siguiente', pickMonth: 'Elegir mes',
+    prevYear: 'Año anterior', nextYear: 'Año siguiente', pickYear: 'Elegir año',
+    prevYears: 'Años anteriores', nextYears: 'Años siguientes',
+    hourUp: 'Subir hora', hourDown: 'Bajar hora', minUp: 'Subir minutos', minDown: 'Bajar minutos',
+    cancel: 'Cancelar', apply: 'Aplicar', rangeStart: 'Elige la fecha de inicio', rangeEnd: 'Elige la fecha final'
+  },
+  en: {
+    date: 'Date picker', time: 'Time picker', range: 'Date range picker',
+    prevMonth: 'Previous month', nextMonth: 'Next month', pickMonth: 'Choose month',
+    prevYear: 'Previous year', nextYear: 'Next year', pickYear: 'Choose year',
+    prevYears: 'Previous years', nextYears: 'Next years',
+    hourUp: 'Hour up', hourDown: 'Hour down', minUp: 'Minutes up', minDown: 'Minutes down',
+    cancel: 'Cancel', apply: 'Apply', rangeStart: 'Choose the start date', rangeEnd: 'Choose the end date'
+  }
+};
+
+export function setDatepickerText(lang, text) {
+  lang = String(lang).toLowerCase();
+  var base = TEXT[lang] || TEXT[lang.split('-')[0]] || TEXT.en, out = {};
+  for (var k in base) out[k] = text && text[k] != null ? String(text[k]) : base[k];
+  TEXT[lang] = out;
+}
+
+function langOf(input) {
+  var own = input.getAttribute('data-lang'), host = input.closest('[lang]');
+  return (own || (host && host.getAttribute('lang')) || 'es').toLowerCase();
+}
+
+function textFor(lang) {
+  return TEXT[lang] || TEXT[lang.split('-')[0]] || TEXT.en;
+}
+
+function cap(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+
+// Month and weekday names. Spanish keeps its own short forms; other
+// languages ask the browser. Weeks start on Monday in every language.
+function namesFor(lang) {
+  if (lang.split('-')[0] !== 'es') {
+    try {
+      var months = [], short = [], week = [];
+      for (var i = 0; i < 12; i++) {
+        var d = new Date(2024, i, 1);
+        months.push(cap(d.toLocaleDateString(lang, { month: 'long' })));
+        short.push(cap(d.toLocaleDateString(lang, { month: 'short' })).replace(/\.$/, ''));
+      }
+      for (var j = 0; j < 7; j++) week.push(cap(new Date(2024, 0, 1 + j).toLocaleDateString(lang, { weekday: 'short' })).slice(0, 2));
+      return { months: months, short: short, week: week };
+    } catch (e) { /* unknown language tag: Spanish names */ }
+  }
+  return { months: MONTHS_ES, short: MONTHS_SHORT, week: WEEKDAYS };
+}
+
+// "15 de marzo de 2026" / "March 15, 2026" (day) and "marzo de 2026" (month).
+function longDate(date, lang, withDay) {
+  var opts = withDay ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' };
+  try { return date.toLocaleDateString(lang, opts); } catch (e) {
+    var m = MONTHS_ES[date.getMonth()].toLowerCase();
+    return (withDay ? date.getDate() + ' de ' : '') + m + ' de ' + date.getFullYear();
+  }
+}
+
+// Interactive parts of the calendar are <div>s styled by the CSS; these
+// attributes make them focusable and announce them as buttons.
+function btnAttrs(label, focusable) {
+  return ' role="button" tabindex="' + (focusable ? '0' : '-1') + '"' + (label ? ' aria-label="' + String(label).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' : '');
+}
+
 function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
 function isSameDay(a, b) {
@@ -55,6 +130,9 @@ export function wireDatePicker(input) {
   var fmt      = input.dataset.format || (timeOnly ? 'HH:mm' : withTime ? 'DD/MM/YYYY HH:mm' : 'DD/MM/YYYY');
   var stepM    = Math.max(1, parseInt(input.dataset.minuteStep || '1', 10));
   var RANGE_SEP = ' – ';
+  var lang  = langOf(input);
+  var T     = textFor(lang);
+  var NAMES = namesFor(lang);
   var rangeStart = null, rangeEnd = null;
 
   var today    = new Date();
@@ -63,6 +141,7 @@ export function wireDatePicker(input) {
   var selH = today.getHours();
   var selM = today.getMinutes();
   var mode = 'days'; // 'days' | 'months' | 'years'
+  var focusDay = null; // day focused with the keyboard in the grid
 
   if (isRange && input.value) {
     var ends = input.value.split(RANGE_SEP);
@@ -86,15 +165,34 @@ export function wireDatePicker(input) {
   cal.setAttribute('hidden', '');
   cal.setAttribute('role', 'dialog');
   cal.setAttribute('aria-modal', 'true');
-  cal.setAttribute('aria-label', timeOnly ? 'Selector de hora' : isRange ? 'Selector de rango de fechas' : 'Selector de fecha');
+  cal.setAttribute('aria-label', timeOnly ? T.time : isRange ? T.range : T.date);
   if (timeOnly) cal.classList.add('dg-cal-time-only');
   document.body.appendChild(cal);
 
   /* ---- Render ---- */
+  // Re-rendering replaces the calendar's markup: put focus back on the same
+  // control (same day, same arrow…) when it was inside the calendar.
+  var KEEP = ['data-ca', 'data-ta', 'data-month', 'data-year', 'data-date'];
   function render() {
-    if (mode === 'months') { renderMonths(); return; }
-    if (mode === 'years')  { renderYears();  return; }
-    renderDays();
+    var active = document.activeElement;
+    var keep = null;
+    if (active && active !== cal && cal.contains(active)) {
+      for (var k = 0; k < KEEP.length; k++) {
+        if (active.hasAttribute(KEEP[k])) { keep = '[' + KEEP[k] + '="' + active.getAttribute(KEEP[k]) + '"]'; break; }
+      }
+      if (!keep) keep = '';
+    }
+    if (mode === 'months') renderMonths();
+    else if (mode === 'years') renderYears();
+    else renderDays();
+    if (keep !== null) focusInside(keep && cal.querySelector(keep));
+  }
+
+  // Default focus, by priority: the grid's day, the chosen month/year, else
+  // the first control.
+  function focusInside(el) {
+    el = el || cal.querySelector('.dg-cal-day[tabindex="0"]') || cal.querySelector('.dg-cal-select-item.is-selected') || cal.querySelector('[tabindex="0"]');
+    if (el) el.focus({ preventScroll: true });
   }
 
   function renderDays() {
@@ -105,8 +203,15 @@ export function wireDatePicker(input) {
     var daysInPrev   = new Date(year, month, 0).getDate();
 
     var cells = '';
+    // The day that takes Tab focus in the grid: the selected one, else today,
+    // else the 1st (kept on the focused day while moving with the arrows).
+    var rovingDay = focusDay && focusDay.getMonth() === month && focusDay.getFullYear() === year ? focusDay
+      : (!isRange && selected && selected.getMonth() === month && selected.getFullYear() === year) ? selected
+      : (isRange && rangeStart && rangeStart.getMonth() === month && rangeStart.getFullYear() === year) ? rangeStart
+      : (today.getMonth() === month && today.getFullYear() === year) ? today
+      : new Date(year, month, 1);
     for (var p = firstWeekday - 1; p >= 0; p--) {
-      cells += '<div class="dg-cal-day is-other-month is-empty">' + (daysInPrev - p) + '</div>';
+      cells += '<div class="dg-cal-day is-other-month is-empty" aria-hidden="true">' + (daysInPrev - p) + '</div>';
     }
     for (var d = 1; d <= daysInMonth; d++) {
       var date = new Date(year, month, d);
@@ -121,13 +226,19 @@ export function wireDatePicker(input) {
           if (date > rangeStart && date < rangeEnd) cls += ' is-in-range';
         }
       }
-      if (isDisabledDate(date, minDate, maxDate)) cls += ' is-disabled';
-      cells += '<div class="' + cls + '" data-date="' + year + '/' + (month + 1) + '/' + d + '">' + d + '</div>';
+      var off = isDisabledDate(date, minDate, maxDate);
+      if (off) cls += ' is-disabled';
+      var picked = cls.indexOf('is-selected') > -1;
+      cells += '<div class="' + cls + '" data-date="' + year + '/' + (month + 1) + '/' + d + '"' +
+        btnAttrs(longDate(date, lang, true), isSameDay(date, rovingDay)) +
+        (off ? ' aria-disabled="true"' : '') +
+        (picked ? ' aria-pressed="true"' : '') +
+        (isSameDay(date, today) ? ' aria-current="date"' : '') + '>' + d + '</div>';
     }
     var filled = firstWeekday + daysInMonth;
     var rem    = filled % 7 === 0 ? 0 : 7 - (filled % 7);
     for (var n = 1; n <= rem; n++) {
-      cells += '<div class="dg-cal-day is-other-month is-empty">' + n + '</div>';
+      cells += '<div class="dg-cal-day is-other-month is-empty" aria-hidden="true">' + n + '</div>';
     }
 
     var timeHtml = '';
@@ -135,36 +246,36 @@ export function wireDatePicker(input) {
       timeHtml =
         '<div class="dg-cal-time">' +
           '<div class="dg-cal-time-unit">' +
-            '<div class="dg-cal-time-btn" data-ta="h+">▲</div>' +
-            '<div class="dg-cal-time-val" id="dgCalH">' + pad(selH) + '</div>' +
+            '<div class="dg-cal-time-btn" data-ta="h+"' + btnAttrs(T.hourUp, true) + '>▲</div>' +
+            '<div class="dg-cal-time-val" data-dg-cal-h aria-live="polite">' + pad(selH) + '</div>' +
             '<div class="dg-cal-time-label">h</div>' +
-            '<div class="dg-cal-time-btn" data-ta="h-">▼</div>' +
+            '<div class="dg-cal-time-btn" data-ta="h-"' + btnAttrs(T.hourDown, true) + '>▼</div>' +
           '</div>' +
           '<div class="dg-cal-time-sep">:</div>' +
           '<div class="dg-cal-time-unit">' +
-            '<div class="dg-cal-time-btn" data-ta="m+">▲</div>' +
-            '<div class="dg-cal-time-val" id="dgCalM">' + pad(selM) + '</div>' +
+            '<div class="dg-cal-time-btn" data-ta="m+"' + btnAttrs(T.minUp, true) + '>▲</div>' +
+            '<div class="dg-cal-time-val" data-dg-cal-m aria-live="polite">' + pad(selM) + '</div>' +
             '<div class="dg-cal-time-label">min</div>' +
-            '<div class="dg-cal-time-btn" data-ta="m-">▼</div>' +
+            '<div class="dg-cal-time-btn" data-ta="m-"' + btnAttrs(T.minDown, true) + '>▼</div>' +
           '</div>' +
         '</div>' +
         '<div class="dg-cal-footer">' +
-          '<button class="dg-btn dg-btn-sm" data-ca="cancel" type="button">Cancelar</button>' +
-          '<button class="dg-btn dg-btn-primary dg-btn-sm" data-ca="apply" type="button">Aplicar</button>' +
+          '<button class="dg-btn dg-btn-sm" data-ca="cancel" type="button">' + T.cancel + '</button>' +
+          '<button class="dg-btn dg-btn-primary dg-btn-sm" data-ca="apply" type="button">' + T.apply + '</button>' +
         '</div>';
     }
 
     if (timeOnly) { cal.innerHTML = timeHtml; return; }
-    var hint = isRange ? '<div class="dg-cal-hint">' + (rangeStart && !rangeEnd ? 'Elige la fecha final' : 'Elige la fecha de inicio') + '</div>' : '';
+    var hint = isRange ? '<div class="dg-cal-hint">' + (rangeStart && !rangeEnd ? T.rangeEnd : T.rangeStart) + '</div>' : '';
     cal.innerHTML =
       hint +
       '<div class="dg-cal-header">' +
-        '<div class="dg-cal-nav" data-ca="prev">‹</div>' +
-        '<div class="dg-cal-title" data-ca="to-months">' + MONTHS_ES[month] + ' ' + year + '</div>' +
-        '<div class="dg-cal-nav" data-ca="next">›</div>' +
+        '<div class="dg-cal-nav" data-ca="prev"' + btnAttrs(T.prevMonth, true) + '>‹</div>' +
+        '<div class="dg-cal-title" data-ca="to-months"' + btnAttrs(T.pickMonth + ', ' + longDate(viewDate, lang, false), true) + '>' + NAMES.months[month] + ' ' + year + '</div>' +
+        '<div class="dg-cal-nav" data-ca="next"' + btnAttrs(T.nextMonth, true) + '>›</div>' +
       '</div>' +
       '<div class="dg-cal-grid">' +
-        WEEKDAYS.map(function(w) { return '<div class="dg-cal-weekday">' + w + '</div>'; }).join('') +
+        NAMES.week.map(function(w) { return '<div class="dg-cal-weekday">' + w + '</div>'; }).join('') +
         cells +
       '</div>' +
       timeHtml;
@@ -175,14 +286,14 @@ export function wireDatePicker(input) {
     var curM = viewDate.getMonth();
     cal.innerHTML =
       '<div class="dg-cal-header">' +
-        '<div class="dg-cal-nav" data-ca="prev">‹</div>' +
-        '<div class="dg-cal-title" data-ca="to-years">' + year + '</div>' +
-        '<div class="dg-cal-nav" data-ca="next">›</div>' +
+        '<div class="dg-cal-nav" data-ca="prev"' + btnAttrs(T.prevYear, true) + '>‹</div>' +
+        '<div class="dg-cal-title" data-ca="to-years"' + btnAttrs(T.pickYear + ', ' + year, true) + '>' + year + '</div>' +
+        '<div class="dg-cal-nav" data-ca="next"' + btnAttrs(T.nextYear, true) + '>›</div>' +
       '</div>' +
       '<div class="dg-cal-select-grid">' +
-        MONTHS_SHORT.map(function(m, i) {
+        NAMES.short.map(function(m, i) {
           var cls = 'dg-cal-select-item' + (i === curM ? ' is-selected' : '');
-          return '<div class="' + cls + '" data-month="' + i + '">' + m + '</div>';
+          return '<div class="' + cls + '" data-month="' + i + '"' + btnAttrs(NAMES.months[i], true) + '>' + m + '</div>';
         }).join('') +
       '</div>';
   }
@@ -193,13 +304,13 @@ export function wireDatePicker(input) {
     var items = '';
     for (var y = start; y < start + 12; y++) {
       var cls = 'dg-cal-select-item' + (y === year ? ' is-selected' : '');
-      items += '<div class="' + cls + '" data-year="' + y + '">' + y + '</div>';
+      items += '<div class="' + cls + '" data-year="' + y + '"' + btnAttrs('', true) + '>' + y + '</div>';
     }
     cal.innerHTML =
       '<div class="dg-cal-header">' +
-        '<div class="dg-cal-nav" data-ca="prev">‹</div>' +
+        '<div class="dg-cal-nav" data-ca="prev"' + btnAttrs(T.prevYears, true) + '>‹</div>' +
         '<div class="dg-cal-title">' + start + ' – ' + (start + 11) + '</div>' +
-        '<div class="dg-cal-nav" data-ca="next">›</div>' +
+        '<div class="dg-cal-nav" data-ca="next"' + btnAttrs(T.nextYears, true) + '>›</div>' +
       '</div>' +
       '<div class="dg-cal-select-grid">' + items + '</div>';
   }
@@ -223,14 +334,72 @@ export function wireDatePicker(input) {
     }
   }
 
-  function open() {
+  function open(withFocus) {
     mode = 'days';
+    focusDay = null;
+    if (!isRange && selected) viewDate = new Date(selected.getFullYear(), selected.getMonth(), 1);
     render();
     cal.removeAttribute('hidden');
+    input.setAttribute('aria-expanded', 'true');
     position();
+    // Opened from the keyboard: focus goes into the calendar.
+    if (withFocus) focusInside();
   }
 
-  function close() { cal.setAttribute('hidden', ''); }
+  function close() {
+    if (cal.hasAttribute('hidden')) return;
+    var hadFocus = cal.contains(document.activeElement);
+    cal.setAttribute('hidden', '');
+    input.setAttribute('aria-expanded', 'false');
+    if (hadFocus) input.focus({ preventScroll: true });
+  }
+
+  function isOpen() { return !cal.hasAttribute('hidden'); }
+
+  // Moves the keyboard focus to another day, changing month if needed.
+  function moveDay(base, days) {
+    var next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+    focusDay = next;
+    if (next.getMonth() !== viewDate.getMonth() || next.getFullYear() !== viewDate.getFullYear()) {
+      viewDate = new Date(next.getFullYear(), next.getMonth(), 1);
+    }
+    renderDays();
+    focusInside(cal.querySelector('[data-date="' + next.getFullYear() + '/' + (next.getMonth() + 1) + '/' + next.getDate() + '"]'));
+  }
+
+  cal.addEventListener('keydown', function(e) {
+    var t = e.target;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'Tab') {
+      // aria-modal dialog: Tab cycles inside the calendar.
+      var f = Array.prototype.filter.call(cal.querySelectorAll('[tabindex="0"], button'), function(n) { return !n.disabled; });
+      if (f.length) {
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && t === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && t === last) { e.preventDefault(); first.focus(); }
+      }
+      e.stopPropagation();
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute('role') === 'button') {
+      e.preventDefault();
+      t.click();
+      return;
+    }
+    if (mode === 'days' && t.dataset && t.dataset.date) {
+      var parts = t.dataset.date.split('/');
+      var base = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (step) { e.preventDefault(); moveDay(base, step); return; }
+      if (e.key === 'PageUp' || e.key === 'PageDown') {
+        e.preventDefault();
+        var target = new Date(base.getFullYear(), base.getMonth() + (e.key === 'PageUp' ? -1 : 1), 1);
+        var last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+        target.setDate(Math.min(base.getDate(), last));
+        moveDay(target, 0);
+      }
+    }
+  });
 
   /* ---- Selection ---- */
   function commit() {
@@ -310,8 +479,8 @@ export function wireDatePicker(input) {
         case 'm+': selM = (Math.floor(selM / stepM) * stepM + stepM) % 60; break;
         case 'm-': selM = (Math.ceil(selM / stepM) * stepM - stepM + 60) % 60; break;
       }
-      var hEl = cal.querySelector('#dgCalH');
-      var mEl2 = cal.querySelector('#dgCalM');
+      var hEl = cal.querySelector('[data-dg-cal-h]');
+      var mEl2 = cal.querySelector('[data-dg-cal-m]');
       if (hEl)  hEl.textContent  = pad(selH);
       if (mEl2) mEl2.textContent = pad(selM);
     }
@@ -321,11 +490,31 @@ export function wireDatePicker(input) {
     if (cal.hasAttribute('hidden')) open(); else close();
   });
   input.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    if (e.key === 'Escape') close();
+    if (e.key === 'Enter' || e.key === ' ' || (e.key === 'ArrowDown' && (e.altKey || !isOpen()))) {
+      e.preventDefault();
+      open(true);
+    }
+    // Handled here: Escape must not also close a modal around the field.
+    if (e.key === 'Escape' && isOpen()) { e.preventDefault(); e.stopPropagation(); close(); }
   });
-  input.setAttribute('readonly', '');
+  if (input.required) {
+    // A readonly field is skipped by form validation, so "required" would
+    // never block the submit. Required pickers stay editable for validation
+    // only: typing is blocked and no on-screen keyboard opens.
+    input.setAttribute('inputmode', 'none');
+    input.setAttribute('autocomplete', 'off');
+    ['beforeinput', 'paste', 'drop'].forEach(function(type) {
+      input.addEventListener(type, function(e) { e.preventDefault(); });
+    });
+    input.addEventListener('keydown', function(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab' || e.key === 'Escape' || /^(Arrow|Home|End|Page|Shift|Control|Meta|Alt|F\d)/.test(e.key)) return;
+      if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete') e.preventDefault();
+    });
+  } else {
+    input.setAttribute('readonly', '');
+  }
   input.setAttribute('aria-haspopup', 'dialog');
+  input.setAttribute('aria-expanded', 'false');
 
   document.addEventListener('click', function(e) {
     // composedPath() is taken when the click happens: a day cell that the

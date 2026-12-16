@@ -5,9 +5,104 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and the proje
 
 ## [Unreleased]
 
-## [1.3.0] — 2026-11-18
+## [1.4.0] — 2026-12-16
 
-New form controls, one corner style for every component (semi by default), Swiss typography and subtle borders by default, status alerts and accessible color. Some defaults look different (corners, headings, borders, tables): each entry marked ⚠ or "Changed" says how to keep the previous look.
+### Changed — Brand identity: one blue and two typefaces
+- New palette: one blue, #3B5FE6, with Soft White #FAFAFA and Jet Black #0D0D0D. The other steps are tints of the same blue (#6C87EC, #B1BFF5, #E7ECFC; #151C34 and #1F2E64 in dark). Light: `--dg-accent` and `--dg-accent-violet` are the blue, `--dg-accent-2` and `--dg-accent-mint` #6C87EC, `--dg-accent-3` and `--dg-accent-warm` #B1BFF5. Dark: `--dg-accent` #6C87EC (the blue is 3.6:1 on black), `--dg-accent-3` #151C34. `--dg-on-accent` is white. This changes the surface gradients, `.dg-btn-gradient`, the focus ring and the modal glow. Override the tokens to keep the steel blue of 1.3.0.
+- New `--dg-focus-color` for the focus ring: the blue in light, #6C87EC in dark.
+- ⚠ Info uses the same blue: `--dg-info` is #3B5FE6 with white text (subtle #E7ECFC, light #B1BFF5, dark #1F2E64). dgarz design has a single blue.
+- ⚠ Primary is blue. `--dg-primary` is #3B5FE6 with white text in both themes (light: subtle #E7ECFC, light #B1BFF5, dark #1F2E64; dark: subtle #151C34, light #1F2E64, dark #B1BFF5). `.dg-btn`, `.dg-btn-primary`, outline and subtle primary buttons and the `dg-*-primary` utilities turn blue. New `--dg-primary-ink` colors text in the primary tone: the blue in light, #6C87EC in dark. Outline buttons use it for their label. To keep black primary buttons, set `--dg-primary: var(--dg-solid); --dg-on-primary: var(--dg-on-solid);`.
+- ⚠ Secondary is the ink pair: `--dg-secondary` is black in light and inverted in dark (it was a mid grey).
+- ⚠ `--dg-font-sans` is Satoshi (Fontshare, variable 300–900), for text and headings. It replaces Geist. Load it with `<link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">`.
+- ⚠ `--dg-font-serif` is Bespoke Serif (Fontshare, `f[]=bespoke-serif@1`). It replaces Gambetta.
+- `--dg-font-mono` uses the system monospace (`ui-monospace`, SF Mono, Menlo, Consolas). Geist Mono is no longer loaded.
+- `<dgarz-button>`: `--dgarz-color-primary` is #3B5FE6 with white text in both themes, and `--dgarz-color-focus` is #3B5FE6 in light and #6C87EC in dark. `variant="secondary"` is a black fill (#FAFAFA in dark) with new `--dgarz-color-secondary` and `--dgarz-color-on-secondary` tokens, in place of the white outlined button. `--dgarz-font-family` starts with Satoshi.
+
+### Added — Secondary button
+- `.dg-btn-secondary`: black fill, inverted in dark. `.dg-btn-solid` becomes its alias (it matched the primary before).
+- ⚠ `.dg-btn-cancel` is the secondary button: the same ink fill, in modals and drawers too (it was dark grey, light grey in modals and mid grey in drawers).
+
+### Changed — Modal and drawer header and footer
+- ⚠ Modal and drawer headers have no grey fill by default: `--dg-overlay-chrome` is now `var(--dg-surface)` in both themes (it was #F8F8F8 light, `--dg-surface-3` dark). Add a `dg-bg-*` class to the header, or set `--dg-overlay-chrome`, to give it a color.
+- The footer keeps its own fill through the new `--dg-overlay-footer` token (#F8F8F8 light, `--dg-surface-3` dark), flush footers included. A `dg-bg-*` class on the footer replaces it. Status and confirmation modals still show their buttons with no box.
+- Status and confirmation modals have more space between the icon, the title, the message and the buttons.
+- In status and confirmation modals the message uses the muted text color; the title keeps the full text color.
+- ⚠ In status and confirmation modals the primary button takes the status color: green for success, yellow for warning, red for danger, blue for info. It was always the brand blue. Cancel is a subtle tint of the same status with the status color as its label (it was black).
+- ⚠ The header title is aligned left, in line with the body. Confirmation modals (`.dg-modal-confirm`) keep it centered.
+
+### Changed — Status colors in dark mode
+- ⚠ In dark mode, `--dg-success-dark`, `--dg-warning-dark` and `--dg-danger-dark` are now lighter than the base (#4ade80, #fde047, #f87171), as primary and info already were. Before they got darker and `.dg-text-*-dark` was hard to read on black. `--dg-on-*-dark` changes with them to dark text, so `.dg-bg-*-dark` keeps its contrast. `.dg-ink-danger` is readable in dark too. To keep the previous look, set the old values in your own `[data-theme="dark"]` rule.
+
+### Added — Alert timer and error list
+- `data-dg-timer="5000"` on a modal or its backdrop closes it on its own after that many milliseconds. `dgAlert` resolves as usual. `.dg-modal-timer` inside the dialog shows the time left as a bar along the bottom, in the status color.
+- `.dg-modal-errors`: a left-aligned list for an alert body, on a soft tint of the status.
+- A full-screen modal with `.dg-modal-status-hero` keeps the icon, text and buttons together in the middle of the screen.
+
+### Added — Collapsible field messages
+- `.dg-field-error` and `.dg-field-success` (app pack) take `.is-collapsed`: the message takes no space, so the next field sits right under the input. Removing the class opens it and pushes the content below; adding it closes it the same way. Browsers that support `interpolate-size` animate the real height (any length); the others use `max-height`, up to `--dg-field-message-max` (6rem, about five lines). No transition with reduced motion. Don't use `hidden` for this: `display: none` can't animate.
+
+### Added — Neutral border colors
+- `.dg-border-subtle` (`--dg-border`) and `.dg-border-strong` (`--dg-border-strong`), in the utilities layer so they beat a component's border color. They only change the color: under the flat presentation most elements have no border, so use them with `.dg-border` or a component that keeps one (fields, `.dg-btn-outline`). Example: `dg-btn dg-btn-icon dg-btn-outline dg-border-subtle dg-rounded-full` is an outline button with a light grey border.
+
+### Changed — Tables follow the corner style
+- ⚠ `.dg-table-card` and the mobile `.dg-table-rowcard` use `--dg-radius` (10px semi, 14px full, 0 none) instead of a fixed 0. Cells, header and rules stay square inside. `.dg-table-square` now keeps a table square in any corner style.
+
+### Fixed
+- Importing `dgarz-design` on the server (SSR in Next.js, Nuxt or Astro) failed with "document is not defined": the script wired the page as soon as it loaded. It now waits for a browser; on the server the import does nothing. A test imports the package without a document.
+- `.dg-accordion-top-borders`: the question had the default 24px side padding and the answer 12px, so they did not line up. Both use 12px now.
+- `.dg-carousel-caption` styles any heading level (`h2`, `h3`, `h4`) as the caption title, not only `h3`.
+- Popovers no longer start off-center and jump into place. `.dg-popover-top/-bottom/-left/-right` center with the `translate` property instead of `transform`, so the entrance animation (`dg-menu-in`, which animates `transform`) no longer replaces the centering while it runs. Most visible in the app pack, where the entrance lasts 1s. Dropdowns, combobox, date picker and tooltips were checked: none of them both centers and animates with `transform`.
+- Icon-only filled buttons in a modal footer take the label color of their variant; the icon was forced to the black-button color and was wrong on the blue primary in dark mode.
+
+### Fixed — Alerts close only from a button
+- A modal with `role="alertdialog"` no longer closes on a click outside or on Escape. This covers `dgAlert`, `dgConfirm` and `dgPrompt`, which closed that way in 1.3.0 and earlier. `data-dg-dismissible` on the backdrop or the dialog restores both; with `dgConfirm` it counts as Cancel (`false`, or `null` for `dgPrompt`).
+
+### Added — Alerts and the lightbox written in the HTML
+- `dgarz.dgAlert('#id')`, `dgarz.dgConfirm('#id', { preConfirm })` and `dgarz.dgPrompt('#id', { value, preConfirm })` open a modal that is already in the page and return a promise. `[data-dg-confirm]` confirms, `[data-dg-close]` cancels, `[data-dg-error]` shows the error thrown by `preConfirm`, and `[data-dg-prompt]` is the field (else the first text field). The field goes back to the value written in the HTML each time it opens. An element can be passed instead of a selector.
+- The lightbox uses a `.dg-lightbox-backdrop` written in the page. A gallery picks one with `data-dg-lightbox="#id"`, else the first in the page. Every gallery can share it.
+
+### Deprecated
+- `.dg-modal-lg` (640px) and `.dg-modal-xl` (840px). Modals have three sizes: `.dg-modal-sm` (360px, one column), `.dg-modal-md` (720px, up to two columns) and `.dg-modal-full` (the whole screen, up to two columns). Medium is the default: remove the class (or use `.dg-modal-md`). The old widths still work in 1.x and will be removed in 2.0.
+- `dgAlert({ ... })`, `dgConfirm({ ... })` and `dgPrompt({ ... })` with an options object, which build the modal in JavaScript. They still work in 1.x, with one console warning per function, and will be removed in 2.0. Pass `dismissible: true` to keep the old outside-click close.
+- A `.dg-gallery` without a `.dg-lightbox-backdrop` in the page. The viewer is still built in JavaScript in 1.x, with a console warning, and will stop opening in 2.0.
+
+### Build
+- JS size budgets: `dgarz.min.js` 23 KB and `dgarz.esm.js` 30 KB (from 22 / 29), while the deprecated code lives next to the new API until 2.0.
+
+### Docs
+- Alerts is rewritten around modals in the HTML: the four states (success, warning, error, info), waiting for an alert to close, confirmation, confirmation with a pending task, asking for a value and `data-dg-dismissible`, plus a table of the attributes and functions. The status modals moved there from Modals, which links to them.
+- The example galleries write their viewer in the HTML.
+- The home page hero is a tunnel of pages built with the framework: the screenshots fly toward the viewer around a centered title, "Dgarz Design™" on one line, set in Bespoke Serif Semibold, in the brand blue; each word opens from the left, one after the other. With reduced motion it is a still image.
+- The tunnel uses a zoom blur like a camera moving forward: each tile streaks outward from the center. The blurred images are rendered beforehand (`docs/scripts/render-tunnel.mjs`), so no filter runs in the browser.
+- New logo: a white serif D on a square in the brand blue #3B5FE6 (`docs/public/img/logo-dgarz.png`, recolored from `logo-dgarz-design.jpeg`). The favicons (`favicon.ico`, `favicon.svg`, `favicon-64.png`, `apple-touch-icon.png`) are made from it.
+- The header shows the name as a text wordmark, "dgarzDesign™": "dgarz" in lowercase Gambetta Regular Italic and "Design" in Satoshi Bold, together with no space, then a small TM in Satoshi with its top on the cap height. The home page title and footer use the same wordmark. The "Framework CSS monocromo" label above the home title is gone.
+- The home page has new sections: what the framework includes (eight cards, each with a small live visual), why dgarz design (a table of what usually costs effort elsewhere and how the framework handles it, corner style included; it replaces the four principles), install for each stack (a card with tabs and the code for HTML, npm, React, Vue and Angular), and a FAQ in the framework accordion. The index is a grid of six cards, the first one in the brand blue. The "Empieza" title is gone.
+- New "Tema" page in Fundamentos, after Tokens: dark mode (`data-theme="dark"`), the theme button (`data-dg-theme-toggle` and the `dg:themechange` event), how to follow the system preference until the user chooses, the corner style (moved from Bordes & Tamaño, with its live switch), `data-theme` and `data-radius` on a single container, and overriding tokens. Color and Bordes & Tamaño link to it. The home page "Modo oscuro" card links there.
+- Links inside the docs text are underlined, so they read as links without relying on color (WCAG 1.4.1); demos keep the framework links. The rounded corner option is called "Redondo" everywhere (it was "Redondeado" in some switches).
+- The text color section of Typography (main, `.dg-muted`, `.dg-faint` and status text) moved to Color as "Jerarquía del texto", right after "Color de texto". Typography no longer has a color section. The "Neutros" group of "Color de texto" showed `dg-text-primary` and `dg-text-secondary` (blue and black, already under brand); it now shows the neutral text classes: `dg-text-black`, `dg-muted`, `dg-faint` and `dg-text-white`. The text color chart is split in three blocks: neutrals, intense tones (base and dark) and subtle tones (subtle and light) on one contrasting panel instead of a tag per sample, and so is its code. The black and white samples keep a light and a dark tag in both themes. The footer ends with the name, dgarzDesign™, as wide as the page. Gambetta loads from Fontshare only for the wordmark; Satoshi is the framework sans.
+- Grid & Layout and Flex are reorganized after Bootstrap. Grid & Layout starts with how it works, when to use rows, CSS Grid or flex, and a breakpoint table with the prefix of each utility; then three groups: rows and columns (equal columns, fixed width, `.dg-col-auto`, responsive, alignment, order and offset, `.dg-g-0`, nesting), CSS Grid (equal items, wide and tall cells, `grid-flow-dense`, `place-*`, responsive grid) and layout shortcuts (containers and stack/cluster with demos; the scroll example uses `.dg-h-screen` instead of a `style`). Flex is split into container, children and responsive: `.dg-justify-evenly`, `.dg-order-first`/`.dg-order-last`, a new "Repartir el espacio" section (`.dg-flex-1`, `.dg-flex-auto`, `.dg-flex-none`, `.dg-basis-full`), a responsive example and an image and text pattern.
+- Section titles of every docs page are real headings: `h2.doc-sub` (`h3` under the group titles of Grid & Layout and Flex, which are `h2.doc-group`). They were `div` elements in most pages, so screen readers and search engines saw no outline below the page `h1`. They look the same.
+- The home page has a new look: a light grey page with white rounded cards and no lines, large medium-weight titles, pill buttons and circle links. It uses `data-radius="full"`, so the live components show the rounded corner style. The figures sit on a blue panel as a sheet: one row per figure, with the thin large number, its unit and the description in their own grid columns on one baseline, and a row of large words that fades out. "Qué incluye" is a bento whose first card is blue and two rows tall; each card has its group top left, the arrow top right and the title at the bottom. "Ver portadas" shows the number of covers. Under the live components line, a corner style switch (Recto, Semi, Redondo) and a theme button change the components in place; the switch shares the setting of the top bar button, so both always agree. "Con tu stack" closes the page, right before the footer, and takes the place of the separate `npm install` block it repeated; its circle link goes to Instalación. The top bar has no hairline on the home page. Its tabs install `dgarz-design` in every stack: React, Vue and Angular show how to load the CSS and use the same classes, as the framework adapters (`dgarz-design-react`, `-vue`, `-angular`) are not published yet; the FAQ and the card link say they are in development. The npm tab imported `dgarz-design/dist/dgarz.full.min.css`, a path the package `exports` map does not allow (bundlers stop with "Missing specifier"); it imports `dgarz-design/full/min` now.
+- Heading levels fixed in the examples gallery, the covers gallery and two desktop examples. The titles inside the gallery previews are no longer headings, as the previews are hidden from screen readers.
+- The home page no longer has the moving band of key ideas under the hero.
+- The example sites on the home page (Estudio, Revista and Atelier Mono) use photos of interiors instead of shapes drawn in CSS. Atelier Mono sells furniture now (a low table) instead of a serum. Forma '26 is a tennis tournament ("Juego sin pausa") with a motion photo instead of the color gradient. The photos live in `docs/scripts/showcase/art/`; the showcase and tunnel images were rendered again.
+- The six example sites were redesigned so each one looks different: three backgrounds (white, dark, brand blue), photos in different places, and more components on show (project grid, countdown and ticket list, gallery with rating and accordion, bar chart and activity list, two-column article with drop cap and pull quote, newsletter on a blue surface).
+- The docs and the home page use the new palette: Soft White page (Jet Black in dark); the blue for the name, markers, fills and the main button. Small accent text (section numbers, page code) is the blue in light and its tint #6C87EC in dark. The tunnel images are rendered again with the new gradient.
+- Pages outside the docs (home, Alerts, Animations) carry no numbering: no section numbers, page code or numbered page index.
+- Satoshi is the general typeface, headings included (page titles, section headings, figures), in Bold with tight tracking. Bespoke Serif stays only as the framework's serif option (`.dg-font-serif`). Anton, Geist, Geist Mono and Dancing Script are no longer loaded; Gambetta is loaded only for the wordmark.
+- The corner button of the docs also reaches the date picker calendar and tooltips.
+- Modals show the three sizes with their class written and what each allows: small, one column; medium, up to two; full, up to two on the whole screen.
+- The size examples in Modals are real forms with more fields (contact in small; contact, company and location in medium; plus address, plan and notes in full). The JavaScript page had an "Open modal" button with no modal behind it; it now opens one.
+- Section titles are short names; what they used to explain after a colon, dash or bracket is in the text below (Modals, Tables, Grid, Typography, Toasts and others).
+- Modals section titles no longer carry a hand-written number next to the automatic one.
+- Sections with variants show the default option first or selected, with no class, and say "Por defecto, sin clase": Modals sizes (Medium is selected first), entrance effects and footer, Alerts position (new Center tab), Drawer and tooltips. Button sizes lose the extra "default" button.
+- Alerts has five more examples: confirm by typing the name, auto-close, error list, "don't show again" and full screen. The "wait for close" example used a class that does not exist (`is-guardado`); it is `is-success` now.
+- Alerts has a Position section: `dg-pos-top`, `-bottom`, `-left`, `-right` on the backdrop, and one vertical plus one horizontal for each of the four corners. The classes already existed but were not documented.
+- The "Confirmation with icon" example moved out of Modals: Alerts already covers it, with `role="alertdialog"`. Modals links there.
+
+## [1.3.0] — 2026-12-10
+
+New form controls, one corner style for every component (semi by default), Swiss typography and subtle borders by default, status alerts and accessible color. Forms now submit everything they show (files, required dates, `dgarz-input`), and the date picker works from the keyboard and in other languages. Some defaults look different (corners, headings, borders, tables): each entry marked ⚠ or "Changed" says how to keep the previous look. The form, keyboard and accessibility fixes need no markup changes.
 
 ### Added — More entrance animations
 - `.dg-fade-in` (opacity only), `.dg-zoom-in` (from 85 %), `.dg-zoom-out` (from 115 %), `.dg-blur-in` and `.dg-blur-in-{up,down,left,right}` (out of focus into focus), `.dg-rise-in` (comes up out of its own bottom edge, as if from the ground; no wrapper with `overflow: hidden` needed) `.dg-drop-in` (its mirror, down from the top edge) and `.dg-rise-in-left` / `-right` (out of the left / right edge). Same contract as `.dg-fade-in-*`: they play on mount, stay hidden during a `.dg-delay-*`, leave nothing applied when they end, and work with `.dg-anim-slow` / `-slower` / `-none` and reduced motion.
@@ -75,7 +170,7 @@ New form controls, one corner style for every component (semi by default), Swiss
 - `data-min` / `data-max` were read as UTC and could shift one day back west of Greenwich; they are now local dates.
 
 ### Changed — Size budgets
-- `check-size` budgets raised for the 1.3.0 components: `dgarz.min.css` 45 KB, `dgarz.full.min.css` 49 KB, `dgarz.min.js` 18 KB, `dgarz.esm.js` 24 KB (gzip).
+- `check-size` budgets raised for the 1.3.0 components: `dgarz.min.css` 45 KB, `dgarz.full.min.css` 49 KB, `dgarz.min.js` 22 KB, `dgarz.esm.js` 29 KB (gzip).
 
 ### Changed — Alert footer
 - Status and confirmation modals (`.dg-modal-confirm`, `.dg-modal-accent`, or with `.dg-modal-status-hero`, which includes `dgAlert` / `dgConfirm` / `dgPrompt`) no longer float their footer in a gray box: the buttons sit centered on the modal, so the alert follows the same corners and surface as everything else.
@@ -125,6 +220,46 @@ New form controls, one corner style for every component (semi by default), Swiss
 
 ### Changed — Tabs
 - Underline tabs (`.dg-tabs`) show a subtle 1px baseline under the whole row (a background, so the flat reset keeps it; color via `--dg-tabs-line`), and the active tab's 2px black line sits on it with square ends. Pill and enclosed tabs are unchanged.
+
+### Fixed — Forms
+- **Dropzone files are submitted.** `.dg-dropzone` used to empty its `<input type="file">` after each pick and never put dropped files in it, so a form sent no files. The accepted files (picked and dropped) now stay in the input, and removing one takes it out. Rejected files are left out. Without `multiple`, a new file replaces the previous one.
+- **`required` works on `.dg-datepicker`.** The field was `readonly`, which form validation skips, so an empty required date never blocked the submit. Required pickers are now validated; typing is still blocked and no on-screen keyboard opens. Pickers without `required` stay `readonly` as before.
+- **`<dgarz-input>` and `<dgarz-button>` take part in forms** (form-associated custom elements). `dgarz-input` submits `name`/`value`, validates `required` and `type`, and follows form reset and `<fieldset disabled>`. `dgarz-button` has a new `type` property: `"button"` (default, unchanged), `"submit"` (submits with validation) or `"reset"`. `name` now reflects to the attribute.
+- Masks: the `phone` preset (and any digits-only mask that starts with a literal, like `(999)`) opens the numeric keyboard; Backspace deletes a selection that starts right after a literal; editing in the middle keeps the caret in place; an `autocomplete` set by the author is kept.
+- Currency: `data-places="0"` no longer leaves a trailing decimal separator (`$1,500.` → `$1,500`).
+- Sortable tables: `1.234.567` and `1.234,56` sort as numbers, `DD/MM/YYYY` and `YYYY-MM-DD` dates sort as dates, and text sorts naturally (`A-2` before `A-12`) instead of being read as negative numbers. `data-sort` still overrides.
+- Editable cells: Cancel (and saving the same text) restores the cell's original markup (badges, links) instead of plain text.
+
+### Fixed — Keyboard and accessibility
+- **Date picker is keyboard-usable:** Enter, Space or ↓ on the field opens it with focus inside; arrows move by day/week (changing month), PageUp/PageDown by month, Enter picks, Escape closes and returns focus, Tab stays inside. Controls are announced as buttons with labels; the duplicate `id="dgCalH"`/`"dgCalM"` of the time controls are gone.
+- **Escape closes the innermost layer first:** an open popover, then a dropdown menu (focus returns to its trigger), then the top modal or drawer. A combobox, date picker, cell being edited or lightbox inside a modal closes itself without closing the modal.
+- Combobox: the ARIA combobox pattern (`role`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, `aria-selected`); ↓ opens the list; focus stays on the field after choosing; clicking into the search box of an open list no longer closes it; Tab closes the list; tag "×" works with the keyboard.
+- Tooltip: no longer wipes `aria-describedby` (a field hint stays linked); the tooltip is linked as a description, and Escape hides it.
+- Popover: opening one resets the other triggers' `aria-expanded`.
+- Lightbox: focus moves into it, stays inside and returns on close; `.dg-gallery-item` without a link or button becomes focusable and opens with Enter or Space.
+- Dropzone and file list: the zone opens the file picker with Enter or Space; the remove button works with the keyboard.
+- Editable cells take focus and start editing with Enter or F2.
+- `.dg-nav-item-toggle` starts with `aria-expanded` matching the markup (`is-expanded` / `is-open`).
+- Progress bars: `aria-valuenow` also comes from `data-value` or the measured width when the width is not inline, and a second `init()` no longer replays the animation.
+
+### Fixed — Other
+- Focus carousel (`.dg-carousel-focus`): the dots follow the active slide; window resizes no longer fire `dg:slide`.
+- Overlays: closing the last overlay restores the page's own inline `body` overflow; full-screen modals no longer break `<meta name="theme-color" media="…">` light/dark pairs.
+- File names are escaped in the file list icon.
+
+### Added — Date picker languages and real uploads
+- **Date picker languages.** The calendar follows the page language (`<html lang>`) or `data-lang` on the input. Spanish stays the default and English is built in. Other languages get month and day names from the browser (`Intl`); add their button texts with `dgarz.setDatepickerText(lang, texts)`, or they fall back to English. Weeks start on Monday in every language.
+- `dg:file-added` on `.dg-dropzone` (cancelable) with `{ file, item, progress(pct), done(), error(msg) }`: call `event.preventDefault()` to drive the progress bar from a real upload. Without it the bar stays a demo animation, as before.
+
+### Docs
+- Every example's copyable code now matches the example on the page. The modal code shows the real modal each button opens (one modal per effect and per status, instead of a shared modal changed by script) and follows the solid/glass switch. Fixed hand-written blocks that differed from their example: App shell (now a live `.dg-app` example), Display (no `style=""`; the hidden and responsive classes have live elements), text colors and field styles. The adaptive table's code block was empty and now shows its markup.
+- New docs: sending `.dg-dropzone` files with a form and real uploads with `dg:file-added` (Files), a required date and the keyboard keys (Dates and time), `dgarz-input`/`dgarz-button` inside a form and `type` (Core SSR), and the Escape order (JavaScript).
+
+### Internal
+- Unit tests for the classic JS (`core/src/js/tests`) and `npm run verify:forms` (Chromium: forms, dropzone, date picker, Escape order), now part of CI.
+- The `style=""` guard in `verify:classes` checks the renamed `foundations/composition` and `foundations/scales` pages again.
+- `npm run verify:examples` (docs: every example's dg-* classes and data-dg-* attributes match its copyable code; no empty code blocks or JS errors), now part of CI.
+- `verify:forms` runs in Firefox and WebKit too (`BROWSER=firefox|webkit`; `npm run verify:forms:all` locally). CI installs the three browsers.
 
 ## [1.2.0] — 2026-11-09
 
@@ -357,6 +492,9 @@ New form controls, one corner style for every component (semi by default), Swiss
 - **Distribution**: `dist/` with split and combined builds (`dgarz`, `dgarz-app`, `dgarz.full`), minified variants, npm package and jsDelivr/unpkg support.
 - **Docs**: interactive component showcase + a real dashboard demo.
 
-[Unreleased]: https://github.com/dgarzonz/dgarz-design/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/dgarzonz/dgarz-design/releases/tag/v1.1.0
-[1.0.0]: https://github.com/dgarzonz/dgarz-design/releases/tag/v1.0.0
+[Unreleased]: https://github.com/danielgarzonz/dgarz-design-ng/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.4.0
+[1.3.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.3.0
+[1.2.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.2.0
+[1.1.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.1.0
+[1.0.0]: https://github.com/danielgarzonz/dgarz-design-ng/releases/tag/v1.0.0

@@ -89,6 +89,7 @@
 .dg-drawer {
   /* Same section contrast as .dg-modal: shared opaque chrome header/footer. */
   --dg-drawer-section-bg: var(--dg-overlay-chrome);
+  --dg-drawer-footer-bg: var(--dg-overlay-footer);
   position: fixed; top: 0; right: 0; z-index: 49;
   height: 100vh; height: 100dvh; width: min(420px, 100vw);
   display: flex; flex-direction: column;
@@ -104,6 +105,7 @@
    header/footer controls can still sample their own backdrop. */
 #{glass.opt-in(".dg-drawer")} {
   --dg-drawer-section-bg: color-mix(in oklab, var(--dg-overlay-chrome) 55%, transparent);
+  --dg-drawer-footer-bg: color-mix(in oklab, var(--dg-overlay-footer) 55%, transparent);
   background: transparent;
 }
 .dg-drawer.is-glass::after,
@@ -191,7 +193,7 @@
   width: max-content; max-width: calc(100% - 2 * var(--dg-space-3));
   padding: var(--dg-space-3); border-radius: var(--dg-radius-xl);
   border: 0;
-  background: var(--dg-drawer-section-bg);
+  background: var(--dg-drawer-footer-bg);
 }
 .dg-drawer.is-glass :is(.dg-drawer-header, .dg-drawer-footer),
 [data-surface="glass"] .dg-drawer:not(.is-solid) :is(.dg-drawer-header, .dg-drawer-footer) {
@@ -200,7 +202,7 @@
 }
 /* After the glass rules so it wins at equal specificity. */
 @include glass.solid-fallback {
-  #{glass.opt-in(".dg-drawer")} { --dg-drawer-section-bg: var(--dg-overlay-chrome); }
+  #{glass.opt-in(".dg-drawer")} { --dg-drawer-section-bg: var(--dg-overlay-chrome); --dg-drawer-footer-bg: var(--dg-overlay-footer); }
   .dg-drawer.is-glass::after,
   [data-surface="glass"] .dg-drawer:not(.is-solid)::after {
     background: var(--dg-surface);
@@ -214,8 +216,6 @@
   }
 }
 .dg-drawer-footer #{button.$selector} { min-width: 0; }
-.dg-drawer .dg-btn-cancel { background: #b8b8bf; color: #27272a; }
-.dg-drawer .dg-btn-cancel:hover { background: #a6a6af; color: #27272a; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .dg-drawer, .dg-drawer:is(.dg-drawer-left, .dg-drawer-bottom, .dg-drawer-top), .dg-drawer-backdrop { animation: none; }
   .dg-drawer.is-closing, .dg-drawer:is(.dg-drawer-left, .dg-drawer-bottom, .dg-drawer-top).is-closing, .dg-drawer-backdrop.is-closing { animation: dg-fade-out 160ms linear forwards; }
@@ -233,7 +233,8 @@
 .dg-accordion-top-borders .dg-accordion.dg-accordion-muted { border: 0; background: var(--dg-surface-3); }
 .dg-accordion-muted > .dg-accordion-item + .dg-accordion-item { border: 0; }
 .dg-accordion-muted > .dg-accordion-item.is-open { background: color-mix(in oklab, var(--dg-text) 4%, transparent); }
-.dg-accordion-trigger { padding-inline: var(--dg-space-3); }
+/* Top borders only: question and answer share the narrower inset. */
+.dg-accordion-top-borders .dg-accordion-trigger,
 .dg-accordion-top-borders .dg-accordion-content { padding-inline: var(--dg-space-3); }
 .dg-accordion-item { transition: background var(--dg-dur) var(--dg-ease); }
 .dg-accordion-item.is-open { background: transparent; }
@@ -400,13 +401,41 @@
 .dg-field-icon-wrap:has(.is-valid)   .dg-field-status-icon.is-valid-icon   { display: block; color: var(--dg-success); }
 .dg-field-icon-wrap:has(.is-invalid) .dg-field-status-icon.is-invalid-icon { display: block; color: var(--dg-danger); }
 
-/* Messages */
+/* Messages. .is-collapsed hides one without leaving a gap; removing it opens
+   the message smoothly and pushes the content below. Browsers that can
+   animate to height: auto do so (any length); the rest use max-height,
+   enough for about five lines of xs text (--dg-field-message-max). */
 .dg-field-error, .dg-field-success {
   display: flex;
   align-items: center;
   gap: var(--dg-space-1);
   font-size: var(--dg-text-xs);
   margin-top: var(--dg-space-2);
+  max-height: var(--dg-field-message-max, 6rem);
+  overflow: hidden;
+  transition:
+    max-height var(--dg-dur-slow) var(--dg-ease-motion),
+    height var(--dg-dur-slow) var(--dg-ease-motion),
+    margin-top var(--dg-dur-slow) var(--dg-ease-motion),
+    opacity var(--dg-dur-slow) var(--dg-ease-motion),
+    visibility var(--dg-dur-slow);
+}
+.dg-field-error.is-collapsed, .dg-field-success.is-collapsed {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+@supports (interpolate-size: allow-keywords) {
+  .dg-field-error, .dg-field-success {
+    interpolate-size: allow-keywords;
+    max-height: none;
+    height: auto;
+  }
+  .dg-field-error.is-collapsed, .dg-field-success.is-collapsed { height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-field-error, .dg-field-success { transition: none; }
 }
 .dg-field-error   { color: var(--dg-danger); }
 .dg-field-success { color: var(--dg-success); }

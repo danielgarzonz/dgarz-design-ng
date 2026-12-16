@@ -1,9 +1,9 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
 const pageContent = `
-      <div class="doc-sub">Encabezados — tags HTML</div>
+      <h2 class="doc-sub">Encabezados HTML</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">
-        Uso semántico. El estilo se aplica automáticamente a <code class="dg-code">h1</code>–<code class="dg-code">h3</code> (Geist, vía <code class="dg-code">--dg-font-heading</code>) y <code class="dg-code">h4</code>–<code class="dg-code">h6</code> (sans-serif).
+        Uso semántico. El estilo se aplica automáticamente a <code class="dg-code">h1</code>–<code class="dg-code">h3</code> (Satoshi, vía <code class="dg-code">--dg-font-heading</code>) y <code class="dg-code">h4</code>–<code class="dg-code">h6</code> (sans-serif).
       </p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -19,7 +19,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Encabezados — clases utilitarias</div>
+      <h2 class="doc-sub">Clases de encabezado</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">
         El mismo estilo visual en cualquier elemento. Útil cuando la semántica HTML no debe ser un <code class="dg-code">heading</code>.
       </p>
@@ -42,7 +42,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Escala de tamaños</div>
+      <h2 class="doc-sub">Escala de tamaños</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Aplica cualquier tamaño de la escala a cualquier elemento con <code class="dg-code">.dg-text-*</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -61,7 +61,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Peso, estilo y decoración</div>
+      <h2 class="doc-sub">Peso, estilo y decoración</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Clases para ajustar el peso, el estilo y la decoración del texto. <code class="dg-code">.dg-uppercase</code>, <code class="dg-code">.dg-lowercase</code> y <code class="dg-code">.dg-capitalize</code> cambian la caja sin tocar el texto; <code class="dg-code">.dg-normal-case</code> la devuelve a como está escrita (por ejemplo, dentro de un bloque en mayúsculas). El espaciado entre letras va aparte, con <code class="dg-code">.dg-tracking-*</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -83,20 +83,20 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Familias</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Cambia la familia tipográfica con <code class="dg-code">.dg-font-sans</code>, <code class="dg-code">.dg-font-serif</code> o <code class="dg-code">.dg-font-mono</code>. Los títulos, cifras grandes y citas usan <code class="dg-code">--dg-font-heading</code>, que por defecto es Geist (estilo suizo); para un tono editorial con serif en todos ellos basta una línea: <code class="dg-code">:root { --dg-font-heading: var(--dg-font-serif); }</code>.</p>
+      <h2 class="doc-sub">Familias</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Cambia la familia tipográfica con <code class="dg-code">.dg-font-sans</code>, <code class="dg-code">.dg-font-serif</code> o <code class="dg-code">.dg-font-mono</code>. Los títulos, cifras grandes y citas usan <code class="dg-code">--dg-font-heading</code>, que por defecto es Satoshi; para un tono editorial con serif en todos ellos basta una línea: <code class="dg-code">:root { --dg-font-heading: var(--dg-font-serif); }</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
         <div class="dg-grid dg-grid-cols-1 dg-md-grid-cols-3">
-          <div class="dg-card dg-rounded-0"><div class="dg-card-body"><p class="dg-font-sans dg-text-5xl dg-leading-none dg-m-0">Aa</p><p class="dg-font-sans dg-fw-semi dg-mt-4 dg-mb-0">Geist Sans</p><p class="dg-text-sm dg-muted dg-mt-1 dg-mb-0">Texto principal y títulos</p><p class="dg-font-mono dg-text-xs dg-muted dg-mt-3 dg-mb-0">.dg-font-sans</p></div></div>
-          <div class="dg-card dg-rounded-0"><div class="dg-card-body"><p class="dg-font-serif dg-text-5xl dg-leading-none dg-m-0">Aa</p><p class="dg-font-serif dg-fw-semi dg-mt-4 dg-mb-0">Gambetta</p><p class="dg-text-sm dg-muted dg-mt-1 dg-mb-0">Opcional, tono editorial</p><p class="dg-font-mono dg-text-xs dg-muted dg-mt-3 dg-mb-0">.dg-font-serif</p></div></div>
-          <div class="dg-card dg-rounded-0"><div class="dg-card-body"><p class="dg-font-mono dg-text-5xl dg-leading-none dg-m-0">Aa</p><p class="dg-font-mono dg-fw-semi dg-mt-4 dg-mb-0">Geist Mono</p><p class="dg-text-sm dg-muted dg-mt-1 dg-mb-0">Código y cifras</p><p class="dg-font-mono dg-text-xs dg-muted dg-mt-3 dg-mb-0">.dg-font-mono</p></div></div>
+          <div class="dg-card dg-rounded-0"><div class="dg-card-body"><p class="dg-font-sans dg-text-5xl dg-leading-none dg-m-0">Aa</p><p class="dg-font-sans dg-fw-semi dg-mt-4 dg-mb-0">Satoshi</p><p class="dg-text-sm dg-muted dg-mt-1 dg-mb-0">Texto principal y títulos</p><p class="dg-font-mono dg-text-xs dg-muted dg-mt-3 dg-mb-0">.dg-font-sans</p></div></div>
+          <div class="dg-card dg-rounded-0"><div class="dg-card-body"><p class="dg-font-serif dg-text-5xl dg-leading-none dg-m-0">Aa</p><p class="dg-font-serif dg-fw-semi dg-mt-4 dg-mb-0">Bespoke Serif</p><p class="dg-text-sm dg-muted dg-mt-1 dg-mb-0">Tono editorial y títulos con serif</p><p class="dg-font-mono dg-text-xs dg-muted dg-mt-3 dg-mb-0">.dg-font-serif</p></div></div>
+          <div class="dg-card dg-rounded-0"><div class="dg-card-body"><p class="dg-font-mono dg-text-5xl dg-leading-none dg-m-0">Aa</p><p class="dg-font-mono dg-fw-semi dg-mt-4 dg-mb-0">Mono del sistema</p><p class="dg-text-sm dg-muted dg-mt-1 dg-mb-0">Código y cifras, sin descarga</p><p class="dg-font-mono dg-text-xs dg-muted dg-mt-3 dg-mb-0">.dg-font-mono</p></div></div>
         </div>
       </div>
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Alineación</div>
+      <h2 class="doc-sub">Alineación</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Alinea el texto con <code class="dg-code">.dg-text-left</code>, <code class="dg-code">.dg-text-center</code> o <code class="dg-code">.dg-text-right</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -109,7 +109,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Altura de línea</div>
+      <h2 class="doc-sub">Altura de línea</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-leading-*</code> controla la altura de línea. Para títulos grandes hay <code class="dg-code">.dg-leading-none</code> (1) y <code class="dg-code">.dg-leading-display</code> (.84); para bloques de lectura, <code class="dg-code">-normal</code> o más.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -126,7 +126,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Espaciado entre letras</div>
+      <h2 class="doc-sub">Espaciado entre letras</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-tracking-*</code> ajusta el espacio entre letras: negativo para títulos grandes, positivo para mayúsculas pequeñas.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -143,24 +143,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Color de texto</div>
-      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-muted</code> y <code class="dg-code">.dg-faint</code> bajan la jerarquía del texto. <code class="dg-code">.dg-text-success</code> y similares comunican un estado.</p>
-      <div class="doc-example">
-<div class="doc-demo is-plain">
-        <div class="dg-stack dg-gap-4">
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-text-xl dg-m-0 dg-min-w-0">Texto principal</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">por defecto</span></div>
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-muted dg-text-xl dg-m-0 dg-min-w-0">Texto secundario</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">.dg-muted</span></div>
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-faint dg-text-xl dg-m-0 dg-min-w-0">Texto terciario</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">.dg-faint</span></div>
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-text-success dg-text-xl dg-m-0 dg-min-w-0">Cambios guardados</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">.dg-text-success</span></div>
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-text-warning dg-text-xl dg-m-0 dg-min-w-0">Revisa los datos</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">.dg-text-warning</span></div>
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-text-danger dg-text-xl dg-m-0 dg-min-w-0">No se pudo enviar</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">.dg-text-danger</span></div>
-          <div class="dg-flex dg-items-baseline dg-justify-between dg-gap-4"><p class="dg-text-info dg-text-xl dg-m-0 dg-min-w-0">Hay una actualización</p><span class="dg-font-mono dg-text-xs dg-muted dg-shrink-0">.dg-text-info</span></div>
-        </div>
-      </div>
-      <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
-</div>
-
-      <div class="doc-sub">Elementos especiales</div>
+      <h2 class="doc-sub">Elementos especiales</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Enlaces, citas y separadores con el estilo del sistema: <code class="dg-code">.dg-link</code>, <code class="dg-code">.dg-quote</code> y <code class="dg-code">.dg-hr</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain dg-stack dg-gap-4">
@@ -177,6 +160,6 @@ const pageContent = `
 </div>`;
 ---
 
-<Layout title="Tipografía" lead="Geist para títulos y texto, Geist Mono para código; Gambetta serif como opción. Escala de texto, pesos y utilidades." currentHref="/foundations/typography">
+<Layout title="Tipografía" lead="Satoshi para títulos y texto; Bespoke Serif como opción con serif; el código usa la monoespaciada del sistema. Escala de texto, pesos y utilidades." currentHref="/foundations/typography">
   <Fragment set:html={pageContent} />
 </Layout>

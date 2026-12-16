@@ -5,7 +5,12 @@ import "../styles/swiss.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import iconSpriteRaw from "../../../core/src/icons/dgarz-icons.svg?raw";
 import "../styles/brand.css";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { gzipSync } from "node:zlib";
 import { CHANGELOG } from "../data/changelog";
+import { heroes } from "../data/heroes";
+import { tiles, tunnelSeconds, direction, shape, margin, tileImage } from "../data/tunnel.mjs";
 
 const iconSprite = iconSpriteRaw
   .replace(/<\?xml[^>]*\?>/, "")
@@ -15,29 +20,90 @@ const cssHref = import.meta.env.DEV ? "/__core/dgarz.full.css" : "/dist/dgarz.fu
 const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
 const version = CHANGELOG[0]?.version ?? "1.2.0";
 
-// Spec sheet of the hero and the counters: real figures of the 1.3.0 build.
+// Spec sheet of the hero and the counters: measured from the built package at
+// build time, so they never drift from the release. The weight is the gzip of
+// the full minified CSS (KB = 1024 bytes, as core/scripts/check-size.mjs).
+// Astro runs from docs/; copy-core puts the built package in public/dist.
+// import.meta.url would point inside the build output, so resolve from cwd.
+const coreDist = (file: string) => readFileSync(resolve(process.cwd(), "public/dist", file));
+const fullCss = coreDist("dgarz.full.css").toString("utf-8").replace(/\/\*[\s\S]*?\*\//g, "");
+const classCount = new Set(
+  (fullCss.match(/[^{}]+(?=\{)/g) ?? []).filter((s) => !/^\s*@/.test(s)).join(" ").match(/\.dg-(?:[a-zA-Z0-9_-]|\\.)+/g) ?? []
+).size;
+const cssKb = Math.round(gzipSync(coreDist("dgarz.full.min.css")).length / 1024);
+const thousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 const spec = [
   { label: "Versión", value: version },
-  { label: "Clases", value: "2 890" },
-  { label: "Peso", value: "44 KB gzip" },
+  { label: "Clases", value: thousands(classCount) },
+  { label: "Peso", value: `${cssKb} KB gzip` },
   { label: "Dependencias", value: "0" },
   { label: "Licencia", value: "MIT" },
 ];
 const figures = [
-  { value: 2890, format: "thousands", unit: "clases", text: "Escalas completas en todos los lados y versiones responsivas." },
+  { value: classCount, format: "thousands", unit: "clases listas", text: "Escalas completas en todos los lados y versiones responsivas." },
   { value: 0, unit: "dependencias", text: "Un CSS y un JS opcional. Sin build obligatorio." },
-  { value: 44, unit: "KB gzip", text: "Todo el framework, comprimido, con presupuesto en CI." },
-  { value: 12, unit: "grises", text: "Una escala monocroma de la que deriva todo el color." },
-];
-const ideas = ["Monocromo", "Sin dependencias", "Modo oscuro nativo", "Capas de cascada", "Escalas completas", "Animaciones de 1 s", "Glass opcional", "Retícula de 12 columnas"];
-
-const principles = [
-  { title: "Monocromo por diseño", text: "Una escala de grises de 12 pasos. Todo el sistema de color deriva de ella y funciona igual en claro y oscuro." },
-  { title: "Tu CSS siempre gana", text: "El framework vive en capas de cascada: tus estilos lo sobrescriben sin !important y sin pelear especificidad." },
-  { title: "Una clase para cada cosa", text: "Margen, padding, tamaños, posición y grid con escalas completas, y sus versiones para cada tamaño de pantalla." },
-  { title: "Movimiento con intención", text: "Entradas y salidas de un segundo, con tokens propios, que respetan la opción de reducir movimiento." },
+  { value: cssKb, unit: "KB gzip", text: "Todo el CSS, app pack incluido, comprimido. El CI falla si se pasa." },
+  { value: 12, unit: "grises y un azul", text: "Una escala monocroma de la que deriva todo el color." },
 ];
 
+
+const features = [
+  { title: "Tokens", group: "Fundamentos", visual: `<div class="lp-swatches"><span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 2"></span><span style="--i: 3"></span><span style="--i: 4"></span><span style="--i: 5"></span><span style="--i: 6"></span><span style="--i: 7"></span><span style="--i: 8"></span><span style="--i: 9"></span><span style="--i: 10"></span><span style="--i: 11"></span><span class="is-accent"></span></div>`, text: "Color, espacio, radios y movimiento en variables CSS. Cambias una y cambia todo.", href: "/foundations/tokens" },
+  { title: "Grid y layout", group: "Fundamentos", visual: `<div class="lp-cols"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>`, text: "Grid de 12 columnas, flex y composición, con versiones para cada pantalla.", href: "/foundations/grid" },
+  { title: "Componentes", group: "Componentes", visual: `<div class="dg-cluster"><span class="dg-btn dg-btn-primary dg-btn-sm">Guardar</span><span class="dg-badge dg-badge-dot dg-badge-success">Activo</span></div>`, text: "Botones, cards, modales, alertas, tabs y tablas, cada uno con una clase.", href: "/components/buttons" },
+  { title: "Formularios", group: "Formularios", visual: `<div class="dg-cluster"><span class="dg-switch"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span class="dg-switch-track"></span></span><span class="dg-check"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span class="dg-check-box"></span></span></div>`, text: "Campos, selects, máscaras, validación y mensajes que se ocultan sin dejar hueco.", href: "/forms/fields" },
+  { title: "App Pack", group: "App Pack", visual: `<div class="lp-shell"><span></span><span><i></i><i></i><i></i></span></div>`, text: "Shell con sidebar, drawer, acordeón y estadísticas para aplicaciones.", href: "/app-pack/shell" },
+  { title: "Iconos", group: "App Pack", visual: `<div class="lp-icons"><svg class="dg-icon"><use href="#dg-home"/></svg><svg class="dg-icon"><use href="#dg-search"/></svg><svg class="dg-icon"><use href="#dg-bell"/></svg><svg class="dg-icon"><use href="#dg-calendar"/></svg><svg class="dg-icon"><use href="#dg-mail"/></svg><svg class="dg-icon"><use href="#dg-settings"/></svg></div>`, text: "38 iconos en un sprite SVG. Se usan con un <use> y toman el color del texto.", href: "/app-pack/icons" },
+  { title: "Modo oscuro", group: "Fundamentos", visual: `<div class="lp-modes"><span><svg class="dg-icon"><use href="#dg-sun"/></svg></span><span data-theme="dark"><svg class="dg-icon"><use href="#dg-moon"/></svg></span></div>`, text: "Un atributo en <html> y todo el sistema cambia, componentes incluidos.", href: "/foundations/theme#modo-oscuro" },
+  { title: "JS opcional", group: "Comenzar", visual: `<code class="lp-chip">data-dg-modal</code>`, text: "dgarz.js conecta modales, tabs, menús y alertas con atributos data-dg-*.", href: "/getting-started/js" },
+];
+const stacks = [
+  { name: "HTML", note: "CDN, sin build. Pega dos líneas y listo.", code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dgarz-design@1/dist/dgarz.full.min.css">
+<script src="https://cdn.jsdelivr.net/npm/dgarz-design@1/dist/dgarz.min.js" defer></script>
+
+<button class="dg-btn dg-btn-primary">Guardar</button>` },
+  { name: "npm", note: "Para tu bundler: el CSS y el JS opcional, desde el paquete.", code: `npm install dgarz-design
+
+import "dgarz-design/full/min";
+import "dgarz-design";` },
+  { name: "React", note: "El mismo paquete y las mismas clases, con className. Componentes propios para React, en desarrollo.", code: `npm install dgarz-design
+
+// main.jsx
+import "dgarz-design/full/min";
+
+<button className="dg-btn dg-btn-primary">Guardar</button>` },
+  { name: "Vue", note: "El mismo paquete y las mismas clases en tus plantillas. Componentes propios para Vue, en desarrollo.", code: `npm install dgarz-design
+
+// main.js
+import "dgarz-design/full/min";
+
+<button class="dg-btn dg-btn-primary">Guardar</button>` },
+  { name: "Angular", note: "El mismo paquete y las mismas clases en tus plantillas. Componentes propios para Angular, en desarrollo.", code: `npm install dgarz-design
+
+// angular.json → build.options.styles
+"node_modules/dgarz-design/dist/dgarz.full.min.css"
+
+<button class="dg-btn dg-btn-primary">Guardar</button>` },
+];
+// Why dgarz: what usually happens elsewhere, and what the framework does.
+const reasons = [
+  { topic: "Tu CSS", usual: "Para cambiar un estilo hace falta !important o más especificidad.", dgarz: "Vive en capas de cascada. Tu CSS gana siempre, sin pelear." },
+  { topic: "Instalación", usual: "Build, PostCSS o un plugin antes de ver el primer botón.", dgarz: "Un archivo CSS. El JS es opcional y no hay dependencias." },
+  { topic: "Color", usual: "Paletas de cientos de tonos que cada uno combina a su manera.", dgarz: "Doce grises y un acento. Todo combina sin pensarlo." },
+  { topic: "Modo oscuro", usual: "Una variante dark en cada elemento, una por una.", dgarz: "Un atributo en <html>. Los componentes cambian solos." },
+  { topic: "Estilo de esquinas", usual: "Pasar de redondeado a recto obliga a tocar cada componente.", dgarz: "Un atributo en <html>: recto, semi (por defecto) o redondo. Todos los componentes lo siguen." },
+  { topic: "Movimiento", usual: "Transiciones genéricas o una librería de animación aparte.", dgarz: "Entradas y salidas coreografiadas, con tokens propios y respeto a reducir movimiento." },
+  { topic: "Clases", usual: "Escalas incompletas: el valor que necesitas no existe.", dgarz: "Escalas completas en todos los lados, con versiones para cada pantalla." },
+  { topic: "Nombres", usual: "Clases genéricas que chocan con las tuyas o con otra librería.", dgarz: "Todo lleva el prefijo dg-. Convive con cualquier CSS." },
+  { topic: "Peso", usual: "El tamaño crece con cada versión y nadie lo mide.", dgarz: `${cssKb} KB gzip todo el CSS, app pack incluido. El CI falla si se pasa.` },
+];
+const faq = [
+  { q: "¿Necesito JavaScript?", a: "No para los estilos. dgarz.js solo añade el comportamiento de modales, tabs, menús y alertas." },
+  { q: "¿Funciona con React, Vue o Angular?", a: "Sí. Son clases CSS y sirven en cualquier stack. Los paquetes con componentes propios para cada uno están en desarrollo." },
+  { q: "¿Cómo cambio los colores?", a: "Sobrescribe los tokens en :root. El framework vive en capas de cascada, así que tu CSS gana sin !important." },
+  { q: "¿Respeta la accesibilidad?", a: "Las animaciones respetan la opción de reducir movimiento y el foco del teclado siempre es visible." },
+  { q: "¿Qué licencia tiene?", a: "MIT. Puedes usarlo en proyectos personales y comerciales." },
+];
 const sections = [
   { group: "Comenzar", title: "Instalación", text: "Agrega el framework a tu proyecto.", href: "/getting-started/install" },
   { group: "Fundamentos", title: "Escalas", text: "Todas las utilidades y sus versiones responsivas.", href: "/foundations/scales" },
@@ -46,41 +112,106 @@ const sections = [
   { group: "App Pack", title: "App Shell", text: "Sidebar, drawer y layout completo.", href: "/app-pack/shell" },
   { group: "Studio", title: "Portadas", text: "Diseños completos hechos solo con clases.", href: "/studio/heroes" },
 ];
+// Hero tunnel: screenshots of pages built with the framework, spread on an
+// ellipse and flying toward the viewer. Each tile shows two images rendered
+// with a zoom blur by scripts/render-tunnel.mjs (see src/data/tunnel.mjs).
+const tunnel = tiles.map((name, i) => {
+  const { cos, sin } = direction(i);
+  const { kind } = shape(name);
+  const room = margin(i);
+  // Where the tile is at load, for the still version (reduced motion).
+  const t = i / tiles.length;
+  const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+  // Value at t of keyframes given as [offset, value] pairs (same as the CSS).
+  const at = (stops: number[][]) => {
+    const j = stops.findIndex(([offset]) => offset >= t);
+    if (j <= 0) return stops[Math.max(j, 0)][1];
+    const [a, va] = stops[j - 1], [b, vb] = stops[j];
+    return lerp(va, vb, (t - a) / (b - a));
+  };
+  const still = {
+    z: lerp(-1700, 720, t),
+    o: at([[0, 0], [0.16, 0], [0.42, 1], [1, 1]]),
+    soft: at([[0, 1], [0.5, 1], [0.8, 0], [1, 0]]),
+    strong: at([[0, 0], [0.4, 0], [0.75, 1], [1, 1]]),
+  };
+  return {
+    kind,
+    vars: [
+      `--x: ${(Math.sign(cos) * (14 + Math.abs(cos) * 40)).toFixed(1)}vw`,
+      `--y: ${(sin * 48).toFixed(1)}vh`,
+      `--ry: ${(-cos * 28).toFixed(1)}deg`,
+      `--rx: ${(sin * 22).toFixed(1)}deg`,
+      `--delay: ${(-(i * tunnelSeconds) / tiles.length).toFixed(2)}s`,
+      `--z: ${still.z.toFixed(0)}px`,
+      `--still-o: ${still.o.toFixed(2)}`,
+      `--still-soft: ${still.soft.toFixed(2)}`,
+      `--still-strong: ${still.strong.toFixed(2)}`,
+      `--mx: ${(room.x * 100).toFixed(2)}%`,
+      `--my: ${(room.y * 100).toFixed(2)}%`,
+      `--soft: url(${tileImage(i, "soft")})`,
+      `--strong: url(${tileImage(i, "strong")})`,
+    ].join("; "),
+  };
+});
 const pad = (n: number) => String(n).padStart(2, "0");
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const arrowCard = arrow.replace('<svg ', '<svg class="lp-arrow" ');
 ---
 
 <!doctype html>
-<html lang="es" data-theme="light" data-radius="none">
+<html lang="es" data-theme="light" data-radius="full" class="lp-page">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" id="docThemeColor" />
+  <meta name="theme-color" content="#fafafa" id="docThemeColor" />
   <title>dgarz design — Framework CSS monocromo</title>
   <meta name="description" content="Framework CSS monocromo, sin dependencias, con modo oscuro nativo, capas de cascada y escalas completas." />
   <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600,601&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400i&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href={cssHref} />
   <script is:inline>
-    // Hold the hero entrance until Geist is ready (max 1.5s), so the letters
+    // Hold the hero entrance until Satoshi is ready (max 1.5s), so the letters
     // never rise in the fallback face and swap mid-animation.
     (function () {
       var root = document.documentElement;
       if (!document.fonts || !document.fonts.load) return;
       root.classList.add("lp-fonts-pending");
       var done = function () { root.classList.remove("lp-fonts-pending"); };
-      Promise.all([document.fonts.load('700 1em "Geist"'), document.fonts.load('300 1em "Geist"')]).then(done, done);
+      Promise.all([document.fonts.load('400 1em "Satoshi"'), document.fonts.load('700 1em "Satoshi"'), document.fonts.load('italic 400 1em "Gambetta"')]).then(done, done);
       setTimeout(done, 1500);
     })();
   </script>
   <style is:global>
     html { scroll-behavior: smooth; }
+    /* The landing: a light grey page with white rounded cards and no lines,
+       large medium-weight titles, pills and circle buttons. One blue. The
+       tokens are the docs' own, scoped to this page. */
+    :root.lp-page {
+      --doc-page-bg: #ececed;
+      --doc-demo-bg: #ffffff;
+      --doc-demo-line: transparent;
+      --lp-card: #ffffff;
+      --lp-inset: #f4f4f5;
+      --lp-r: var(--dg-radius-lg);
+      --lp-r-xl: var(--dg-radius-xl);
+      --lp-display-ls: -0.05em;
+    }
+    :root.lp-page[data-theme="dark"] {
+      --doc-page-bg: #0b0b0c;
+      --doc-demo-bg: #18181a;
+      --lp-card: #18181a;
+      --lp-inset: #111113;
+    }
+    :root.lp-page:not([data-theme="dark"]) .doc-code { --code-bg: #ffffff; --code-bar: #f4f4f5; }
+    /* The top bar on the landing: no hairline under it, like the cards. */
+    :root.lp-page .dg-navbar.pub-nav.is-swiss { background-image: none; }
     body { margin: 0; padding-top: 60px; background: var(--doc-page-bg); overflow-x: hidden; }
     *:not([class*="dg-shadow-"], .dg-navbar, .dg-app-header, .dg-dock), *::before, *:not(.dg-switch-track)::after { box-shadow: none !important; text-shadow: none !important; }
+    /* Keyboard focus is always visible on the custom links of the page. */
+    :is(.lp-card, .lp-btn, .lp-circle, .lp-tile-meta, .lp-words a):focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 3px; }
 
     /* ---- the page grid: same 1320px measure and insets as the docs ---- */
     .lp-wrap {
@@ -91,225 +222,364 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     .lp-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--doc-gutter); }
     @media (max-width: 860px) { .lp-wrap { padding-inline: var(--dg-space-4); } }
 
-    /* Section head: number + title over a full rule, like the docs' sections. */
+    /* Section head: a large title, a short line under it and, when the
+       section leads somewhere, a circle button on the right. */
     .lp-section { padding-block: var(--dg-space-9, 6rem) 0; }
     .lp-head {
-      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--doc-gutter); align-items: baseline;
-      padding-top: var(--dg-space-4); margin-bottom: var(--dg-space-7);
-      background: linear-gradient(var(--doc-rule-strong), var(--doc-rule-strong)) top / 100% 2px no-repeat;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--dg-space-5);
+      margin-bottom: var(--dg-space-6);
     }
-    .lp-num { font-family: var(--dg-font-mono); font-size: var(--dg-text-sm); color: var(--doc-accent); }
-    /* Item numbers belong to their section (04 → 04.1, 04.2…): gray, so only the section number takes the accent. */
-    .lp-num.lp-sub { color: var(--dg-text-faint); }
-    .lp-head .lp-num { grid-column: 1 / span 1; }
     .lp-head h2 {
-      grid-column: 2 / span 7; margin: 0;
-      font-family: var(--dg-font-sans); font-weight: var(--dg-weight-bold);
-      font-size: clamp(2rem, 1.2rem + 3vw, 4rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance;
+      margin: 0;
+      font-family: var(--doc-font-display); font-weight: 500; font-synthesis: none;
+      font-size: clamp(2.5rem, 1.4rem + 4vw, 5.25rem); line-height: 0.95; letter-spacing: var(--lp-display-ls); text-wrap: balance;
     }
-    .lp-head p { grid-column: 9 / -1; margin: 0; color: var(--dg-text-muted); font-size: var(--dg-text-sm); line-height: 1.6; }
+    .lp-head p { grid-column: 1; margin: var(--dg-space-4) 0 0; max-width: 34ch; color: var(--dg-text-muted); font-size: var(--dg-text-sm); line-height: 1.45; }
+    .lp-head .lp-circle { grid-column: 2; grid-row: 1; }
     .lp-eyebrow { font-size: var(--dg-text-xs); font-weight: var(--dg-weight-semi); text-transform: uppercase; letter-spacing: 0.12em; }
-    @media (max-width: 860px) {
-      .lp-head { grid-template-columns: 2.5rem 1fr; row-gap: var(--dg-space-3); }
-      .lp-head .lp-num { grid-column: 1; }
-      .lp-head h2 { grid-column: 2; }
-      .lp-head p { grid-column: 2; }
+
+    /* Live controls under a section line: the corner style (the same setting
+       as the "Esquinas" button of the top bar) and the theme, in plain sight. */
+    .lp-tools { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--dg-space-2); margin-top: var(--dg-space-5); }
+    .lp-tools-group { display: inline-flex; align-items: center; gap: var(--dg-space-2); padding: 5px; border-radius: 999px; background: var(--lp-card); }
+    .lp-tools-group .dg-tabs { flex-wrap: nowrap; }
+    .lp-tools-theme {
+      display: inline-flex; align-items: center; gap: var(--dg-space-2); min-height: 44px; padding: 0 var(--dg-space-4);
+      border: 0; border-radius: 999px; background: var(--lp-card); color: var(--dg-text); font: inherit; font-size: var(--dg-text-sm); cursor: pointer;
+      transition: background var(--dg-dur) var(--dg-ease), color var(--dg-dur) var(--dg-ease);
+    }
+    .lp-tools-theme > span { display: contents; }
+    .lp-tools-theme:hover { background: var(--dg-text); color: var(--doc-page-bg); }
+    .lp-tools-theme:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 3px; }
+    /* One label per theme: the button offers the other one. */
+    .lp-tools-theme .lp-when-dark, [data-theme="dark"] .lp-tools-theme .lp-when-light { display: none; }
+    [data-theme="dark"] .lp-tools-theme .lp-when-dark { display: contents; }
+    /* Circle buttons: white on the page, translucent on the blue panel. */
+    .lp-circle {
+      display: inline-grid; place-items: center; flex: none;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--lp-card); color: var(--dg-text); text-decoration: none;
+      transition: background var(--dg-dur) var(--dg-ease), color var(--dg-dur) var(--dg-ease);
+    }
+    .lp-circle svg { width: 20px; height: 20px; transition: translate .5s var(--dg-ease); }
+    .lp-circle:hover { background: var(--dg-text); color: var(--doc-page-bg); }
+    .lp-circle:hover svg { translate: 2px -2px; }
+
+    /* ================= HERO: a tunnel of pages built with dgarz ================= */
+    .lp-hero { position: relative; min-height: calc(100svh - 60px); display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+    /* Every tile starts deep in the scene, out of focus, and flies past the
+       viewer. Perspective turns that one straight move into the zoom: far
+       tiles gather near the center, close ones grow and leave by the edges. */
+    .lp-tunnel { position: absolute; inset: 0; z-index: 0; perspective: 1000px; pointer-events: none; animation: dg-fade-in 1.6s var(--dg-ease-motion) backwards; }
+    .lp-fly {
+      position: absolute; left: 50%; top: 50%;
+      width: clamp(150px, 21vw, 340px); aspect-ratio: 16 / 10;
+      display: block;
+      will-change: transform, opacity;
+      animation: lp-fly var(--lp-tunnel) linear infinite; animation-delay: var(--delay);
+    }
+    /* Zoom blur without any filter in the browser: each tile shows a soft
+       (::before) and a strong (::after) blurred image, rendered beforehand
+       with room around them for the streak to fade out (--mx, --my). They
+       swap by opacity as the tile comes close. Only transform and opacity
+       move, so the GPU animates them in every browser. */
+    .lp-fly::before, .lp-fly::after {
+      content: ""; position: absolute; inset: calc(-1 * var(--my)) calc(-1 * var(--mx));
+      background: var(--lp-image) center / 100% 100% no-repeat;
+      will-change: opacity;
+      animation: var(--lp-layer) var(--lp-tunnel) linear infinite; animation-delay: var(--delay);
+    }
+    .lp-fly::before { --lp-image: var(--soft); --lp-layer: lp-fly-soft; }
+    .lp-fly::after { --lp-image: var(--strong); --lp-layer: lp-fly-strong; opacity: 0; }
+    .lp-fly.is-tall { width: clamp(96px, 11vw, 180px); aspect-ratio: 3 / 4; }
+    .lp-fly.is-fill { width: clamp(110px, 13vw, 210px); aspect-ratio: 4 / 3; }
+    @keyframes lp-fly-soft { 0%, 50% { opacity: 1; } 80%, 100% { opacity: 0; } }
+    @keyframes lp-fly-strong { 0%, 40% { opacity: 0; } 75%, 100% { opacity: 1; } }
+    @keyframes lp-fly {
+      0%   { opacity: 0; transform: translate(-50%, -50%) translate3d(var(--x), var(--y), -1700px) rotateY(var(--ry)) rotateX(var(--rx)); }
+      16%  { opacity: 0; }
+      42%  { opacity: 1; }
+      100% { opacity: 1; transform: translate(-50%, -50%) translate3d(var(--x), var(--y), 720px) rotateY(var(--ry)) rotateX(var(--rx)); }
+    }
+    /* A soft light in the middle keeps the title clear of the tiles behind it. */
+    .lp-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(ellipse 34% 44% at 50% 50%, var(--doc-page-bg) 50%, color-mix(in oklab, var(--doc-page-bg) 80%, transparent) 72%, transparent 100%);
     }
 
-    /* ================= 00 · HERO: a living Swiss poster ================= */
-    .lp-hero { position: relative; min-height: calc(100svh - 60px); display: flex; flex-direction: column; overflow: hidden; }
-    /* The 12-column grid draws itself line by line, then stays as a faint guide. */
-    .lp-gridlines { position: absolute; inset: 0; pointer-events: none; }
-    .lp-gridlines .lp-wrap { height: 100%; }
-    .lp-gridlines .lp-grid { height: 100%; }
-    .lp-gridlines span {
-      height: 100%;
-      background: linear-gradient(var(--doc-rule), var(--doc-rule)) left / 1px 100% no-repeat;
-      transform-origin: top; animation: lp-line 1.2s var(--dg-ease-motion) backwards;
-      animation-delay: calc(var(--i) * 45ms);
-    }
-    .lp-gridlines span:last-child { background-image: linear-gradient(var(--doc-rule), var(--doc-rule)), linear-gradient(var(--doc-rule), var(--doc-rule)); background-position: left, right; background-size: 1px 100%, 1px 100%; }
-    @keyframes lp-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-
-    .lp-hero-inner { position: relative; flex: 1; display: flex; flex-direction: column; padding-block: var(--dg-space-6) var(--dg-space-7); container-type: inline-size; }
-    .lp-kicker { display: flex; flex-wrap: wrap; gap: var(--dg-space-3) var(--dg-space-6); align-items: baseline; }
-    .lp-kicker .lp-num { font-size: var(--dg-text-xs); }
-    /* The wordmark fills the width of the grid: sized from the container. */
+    .lp-hero-inner { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: var(--dg-space-5); padding: var(--dg-space-8) var(--dg-space-4); }
+    /* The wordmark, same as the header: "dgarzDesign™" with no space, "dgarz"
+       in Gambetta Regular Italic and "Design" in Satoshi Bold with a small TM. Each word
+       opens from the left, one after the other. The
+       clips only live during the animation (backwards fill), so nothing is
+       cut after. */
+    .lp-mark { display: grid; justify-items: start; gap: var(--dg-space-3); }
     .lp-title {
-      margin: auto 0 0; padding-top: var(--dg-space-7);
-      font-family: var(--dg-font-sans); font-size: 17.84cqi; line-height: 0.82; letter-spacing: -0.065em;
-      color: var(--dg-text); white-space: nowrap;
+      margin: 0; display: flex; align-items: baseline;
+      font-size: clamp(2.5rem, 1.1rem + 7.4vw, 8rem); line-height: 1;
+      color: var(--dg-text);
     }
-    /* Room for the descender of the g inside the clipping mask. */
-    .lp-word { display: inline-flex; overflow: hidden; padding-bottom: 0.22em; margin-bottom: -0.14em; vertical-align: top; }
-    .lp-word-a { font-weight: var(--dg-weight-bold); }
-    .lp-word-b { font-weight: 300; margin-left: 0.18em; }
-    .lp-letter { display: inline-block; animation: lp-rise 1s cubic-bezier(.2, .8, .1, 1) backwards; animation-delay: calc(400ms + var(--i) * 55ms); }
-    @keyframes lp-rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
-    /* The full stop: a square in the brand gradient that drops in last. */
-    .lp-dot {
-      display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0.06em; vertical-align: baseline;
-      background: var(--doc-accent-fill);
-      animation: lp-drop 0.9s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: 1.15s;
+    .lp-word { display: inline-block; }
+    .lp-word-a {
+      font-family: "Gambetta", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -0.025em;
+      color: var(--dg-text);
+      animation: lp-open 0.9s cubic-bezier(.7, 0, .2, 1) backwards; animation-delay: 400ms;
     }
-    @keyframes lp-drop { from { transform: translateY(-3em) scale(0.4); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+    .lp-word-b {
+      font-family: "Satoshi", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.045em; margin-left: 0.06em; color: var(--dg-text);
+      animation: lp-open 1s cubic-bezier(.45, .05, .25, 1) backwards; animation-delay: 1.15s;
+    }
+    @keyframes lp-open { from { clip-path: inset(-20% 100% -30% 0); } to { clip-path: inset(-20% 0 -30% 0); } }
 
-    .lp-hero-foot { margin-top: var(--dg-space-7); row-gap: var(--dg-space-6); }
-    .lp-lead { grid-column: 1 / span 6; margin: 0; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
-    .lp-actions { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; gap: var(--dg-space-3); }
-    .lp-spec { grid-column: 8 / -1; grid-row: 1 / span 2; margin: 0; align-self: end; }
-    .lp-spec div {
-      display: grid; grid-template-columns: 1fr auto; gap: var(--dg-space-3); padding: var(--dg-space-2) 0;
-      background: linear-gradient(var(--doc-rule), var(--doc-rule)) top / 100% 1px no-repeat;
-    }
-    .lp-spec dt { font-size: var(--dg-text-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--dg-text-faint); }
-    .lp-spec dd { margin: 0; font-family: var(--dg-font-mono); font-size: var(--dg-text-sm); }
+    .lp-lead { margin: 0; max-width: 34ch; color: var(--dg-text-muted); font-size: var(--dg-text-sm); line-height: 1.6; text-wrap: balance; }
+    .lp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--dg-space-2); margin-top: var(--dg-space-2); }
+    /* The spec sheet as a row of small white pills. */
+    .lp-spec { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--dg-space-2); margin: var(--dg-space-3) 0 0; }
+    .lp-spec div { display: flex; gap: var(--dg-space-2); align-items: baseline; padding: 6px 14px; border-radius: 999px; background: var(--lp-card); }
+    .lp-spec dt { font-size: var(--dg-text-xs); color: var(--dg-text-faint); }
+    .lp-spec dd { margin: 0; font-size: var(--dg-text-xs); font-weight: var(--dg-weight-semi); font-variant-numeric: tabular-nums; }
     .lp-fade { animation: dg-text-in var(--dg-dur-motion) var(--dg-ease-motion) backwards; animation-delay: calc(900ms + var(--o, 0) * 90ms); }
-    @media (max-width: 860px) {
-      .lp-lead, .lp-actions, .lp-spec { grid-column: 1 / -1; grid-row: auto; }
+    @media (max-width: 640px) {
+      .lp-fly:nth-child(n + 13) { display: none; }
+      .lp-hero::before { background: radial-gradient(ellipse 60% 42% at 50% 50%, var(--doc-page-bg) 50%, color-mix(in oklab, var(--doc-page-bg) 80%, transparent) 72%, transparent 100%); }
+      .lp-spec div:nth-child(n + 4) { display: none; }
     }
-    .lp-fonts-pending :is(.lp-letter, .lp-dot, .lp-fade) { animation-play-state: paused; }
+    .lp-fonts-pending :is(.lp-word, .lp-fade) { animation-play-state: paused; }
 
-    /* Square, flat buttons for the poster. */
+    /* Pill buttons. The primary is the brand blue; the quiet one is a white
+       pill that can carry a count in a small blue circle. */
     .lp-btn {
       display: inline-flex; align-items: center; gap: var(--dg-space-3);
       min-height: 52px; padding: 0 var(--dg-space-5);
-      font-size: var(--dg-text-sm); font-weight: var(--dg-weight-semi); text-transform: uppercase; letter-spacing: 0.1em;
-      text-decoration: none; border-radius: 0;
+      font-size: var(--dg-text-sm); font-weight: var(--dg-weight-semi);
+      text-decoration: none; border-radius: 999px;
       transition: background var(--dg-dur) var(--dg-ease), color var(--dg-dur) var(--dg-ease);
     }
     .lp-btn svg { width: 16px; height: 16px; transition: translate .5s var(--dg-ease); }
     .lp-btn:hover svg { translate: 3px -3px; }
-    .lp-btn-solid { background: var(--dg-text); color: var(--doc-page-bg); }
-    .lp-btn-solid:hover { background: var(--doc-accent-button); color: var(--doc-on-accent); }
-    .lp-btn-quiet { background: var(--doc-demo-bg); color: var(--dg-text); outline: 1px solid var(--doc-demo-line); outline-offset: -1px; }
-    .lp-btn-quiet:hover { background: color-mix(in oklab, var(--dg-text) 10%, var(--doc-demo-bg)); }
+    .lp-btn-solid { background: var(--dg-primary); color: var(--dg-on-primary); }
+    .lp-btn-solid:hover { background: color-mix(in oklab, var(--dg-primary) 82%, #000); }
+    .lp-btn-quiet { background: var(--lp-card); color: var(--dg-text); }
+    .lp-btn-quiet:hover { background: var(--dg-text); color: var(--doc-page-bg); }
+    .lp-count {
+      display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+      background: var(--doc-accent); color: #fff; font-size: 11px; font-weight: var(--dg-weight-semi); font-variant-numeric: tabular-nums;
+    }
 
-    /* ================= 01 · FIGURES: count up when they enter ================= */
-    .lp-figures { row-gap: var(--dg-space-7); }
-    .lp-figure { grid-column: span 3; }
-    .lp-figure-value { display: block; font-size: clamp(3.25rem, 2rem + 4.5vw, 7rem); font-weight: var(--dg-weight-bold); line-height: 0.9; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
-    .lp-figure-unit { display: block; margin-top: var(--dg-space-3); }
-    .lp-figure p { margin: var(--dg-space-2) 0 0; color: var(--dg-text-muted); font-size: var(--dg-text-sm); line-height: 1.55; max-width: 26ch; }
-    @media (max-width: 1000px) { .lp-figure { grid-column: span 6; } }
-    @media (max-width: 560px) { .lp-figure { grid-column: 1 / -1; } }
+    /* ================= FIGURES: the blue panel ================= */
+    /* The one full-color surface of the page: white text on the brand blue,
+       thin large figures with their unit in two lines beside them. */
+    .lp-panel {
+      position: relative; overflow: hidden;
+      padding: clamp(var(--dg-space-6), 4vw, var(--dg-space-8));
+      border-radius: var(--lp-r-xl);
+      background: var(--brand-blue); color: #fff;
+    }
+    .lp-panel .lp-head h2 { color: #fff; }
+    .lp-panel .lp-head p { color: rgb(255 255 255 / .78); }
+    .lp-panel .lp-circle { background: rgb(255 255 255 / .16); color: #fff; }
+    .lp-panel .lp-circle:hover { background: #fff; color: var(--brand-blue); }
+    /* A figure sheet: one row per figure, the number, its unit and the
+       description each in its own column of the 12-column grid, all on one
+       baseline, with a fine rule between rows. */
+    .lp-figures { margin: var(--dg-space-8) 0 0; }
+    .lp-figure {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--doc-gutter); align-items: baseline;
+      padding-block: var(--dg-space-5);
+      background: linear-gradient(rgb(255 255 255 / .28), rgb(255 255 255 / .28)) top / 100% 1px no-repeat;
+    }
+    .lp-figure:last-child { padding-bottom: 0; }
+    .lp-figure-value { grid-column: 1 / span 6; font-family: var(--doc-font-display); font-weight: 300; font-synthesis: none; font-size: clamp(3.5rem, 1.6rem + 6vw, 7.5rem); line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .lp-figure .lp-figure-unit { grid-column: 7 / span 2; margin: 0; font-size: var(--dg-text-lg); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+    .lp-figure p { grid-column: 9 / -1; margin: 0; color: rgb(255 255 255 / .78); font-size: var(--dg-text-sm); line-height: 1.5; max-width: 34ch; }
+    @media (max-width: 860px) {
+      .lp-figure { row-gap: var(--dg-space-2); }
+      .lp-figure-value { grid-column: 1 / -1; margin-bottom: var(--dg-space-2); }
+      .lp-figure .lp-figure-unit { grid-column: 1 / span 4; }
+      .lp-figure p { grid-column: 5 / -1; }
+    }
+    @media (max-width: 560px) {
+      .lp-figure .lp-figure-unit, .lp-figure p { grid-column: 1 / -1; }
+    }
+    /* A row of large words: the first one in full, the rest fading out past the edge. */
+    .lp-words {
+      display: flex; gap: 0.3em; margin: var(--dg-space-8) calc(-1 * clamp(var(--dg-space-6), 4vw, var(--dg-space-8))) 0 0;
+      font-family: var(--doc-font-display); font-weight: 500; font-size: clamp(2.75rem, 1.5rem + 5vw, 6.5rem); line-height: 1; letter-spacing: var(--lp-display-ls);
+      white-space: nowrap; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent);
+    }
+    .lp-words span + span { color: rgb(255 255 255 / .32); }
 
-    /* ================= 02 · BAND: the ideas, in motion ================= */
-    .lp-band { margin-top: var(--dg-space-9, 6rem); padding-block: var(--dg-space-6); background: var(--dg-text); color: var(--doc-page-bg); }
-    .lp-band .dg-marquee-track { --dg-marquee-gap: var(--dg-space-7); align-items: center; }
-    .lp-band-item { display: inline-flex; align-items: center; gap: var(--dg-space-7); white-space: nowrap; font-size: clamp(2rem, 1rem + 4vw, 4.5rem); font-weight: var(--dg-weight-bold); letter-spacing: -0.045em; line-height: 1; }
-    .lp-band-item::after { content: ""; width: 0.28em; height: 0.28em; background: var(--doc-accent-fill); }
-
-    /* ================= 03 · LIVE COMPONENTS ================= */
-    .lp-tiles { row-gap: var(--dg-space-7); }
-    .lp-tile { grid-column: span 4; display: flex; flex-direction: column; }
+    /* ================= LIVE COMPONENTS ================= */
+    /* White card; the component sits on an inset panel, the name below. */
+    .lp-tiles { row-gap: var(--doc-gutter); }
+    .lp-tile { grid-column: span 4; display: flex; flex-direction: column; padding: var(--dg-space-2); border-radius: var(--lp-r); background: var(--lp-card); }
     .lp-tile-stage {
       /* One fixed height for every stage, so the tiles line up in rows and
          columns whatever component they show (the modal is the tallest). */
       display: grid; place-items: center; height: 296px; overflow: hidden; padding: var(--dg-space-6);
-      background: var(--doc-demo-bg); --dg-control-bg: var(--doc-demo-bg);
-      outline: 1px solid var(--doc-demo-line); outline-offset: -1px;
-      transition: outline-color var(--dg-dur-motion) var(--dg-ease-motion);
+      border-radius: calc(var(--lp-r) - var(--dg-space-2));
+      background: var(--lp-inset); --dg-control-bg: var(--lp-card);
     }
-    /* Hover (and keyboard focus inside): the background stays; the subtle
-       line turns black (white in dark). */
-    .lp-tile:is(:hover, :focus-within) .lp-tile-stage { outline-color: #000000; }
-    [data-theme="dark"] .lp-tile:is(:hover, :focus-within) .lp-tile-stage { outline-color: #ffffff; }
-    /* A grey stage, for a white component (the modal) to stand out.
-       Light: a step darker than the modal header (surface-2), so they don't
-       blend. Dark: surface-2 is already darker than the header. */
-    .lp-tile-stage.is-muted { --lp-muted: var(--dg-surface-3); background: var(--lp-muted); }
-    [data-theme="dark"] .lp-tile-stage.is-muted { --lp-muted: var(--dg-surface-2); }
+    .lp-tile-stage.is-muted { background: var(--dg-surface-3); }
+    [data-theme="dark"] .lp-tile-stage.is-muted { background: var(--dg-surface-2); }
     /* The glass tile sits on the brand light, so the blur has something to show. */
     .lp-tile-glass { background: var(--brand-glow); }
     .lp-tile-form { width: min(100%, 260px); }
     .lp-tile-modal { position: relative; inset: auto; transform: none; width: min(100%, 300px); margin: 0; animation: none; }
     .lp-tile-meta {
-      display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; gap: var(--dg-space-2);
-      margin-top: var(--dg-space-4);
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--dg-space-2);
+      padding: var(--dg-space-4) var(--dg-space-3) var(--dg-space-3) var(--dg-space-4);
+      border-radius: calc(var(--lp-r) - var(--dg-space-2));
       color: var(--dg-text); text-decoration: none;
     }
-    .lp-tile-meta h3 { margin: 0; font-family: var(--dg-font-sans); font-size: var(--dg-text-lg); font-weight: var(--dg-weight-semi); letter-spacing: -0.02em; }
-    .lp-tile-meta span:not(.lp-num) { display: block; color: var(--dg-text-muted); font-size: var(--dg-text-sm); }
-    .lp-tile-meta svg { width: 20px; height: 20px; transition: translate .5s var(--dg-ease), color var(--dg-dur) var(--dg-ease); }
-    .lp-tile-meta:hover svg { translate: 3px -3px; color: var(--doc-accent); }
+    .lp-tile-meta h3 { margin: 0; font-family: var(--doc-font-display); font-weight: 500; font-synthesis: none; font-size: var(--dg-text-2xl); letter-spacing: -0.035em; line-height: 1.05; }
+    .lp-tile-meta div > span { display: block; margin-top: 2px; color: var(--dg-text-muted); font-size: var(--dg-text-sm); }
+    .lp-tile-meta .lp-circle { width: 44px; height: 44px; background: var(--lp-inset); }
+    .lp-tile-meta:hover .lp-circle { background: var(--dg-text); color: var(--lp-card); }
+    .lp-tile-meta:hover .lp-circle svg { translate: 2px -2px; }
     @media (max-width: 1000px) { .lp-tile { grid-column: span 6; } }
     @media (max-width: 640px) { .lp-tile { grid-column: 1 / -1; } }
 
-    /* ================= 04 · SHOWCASE: columns drifting at their own pace ================= */
+    /* ================= SHOWCASE: columns drifting at their own pace ================= */
     .lp-showcase { overflow: hidden; }
     .lp-showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--doc-gutter); }
     .lp-showcase-col { display: grid; gap: var(--doc-gutter); will-change: transform; }
     .lp-showcase-col:nth-child(2) { margin-top: var(--dg-space-9, 6rem); }
-    .lp-showcase img { display: block; width: 100%; height: auto; border-radius: 0; background: var(--doc-demo-bg); }
+    .lp-showcase img { display: block; width: 100%; height: auto; border-radius: var(--lp-r); background: var(--lp-card); }
     @media (max-width: 640px) {
       .lp-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lp-showcase-col:nth-child(3) { display: none; }
     }
 
-    /* ================= 05 · PRINCIPLES ================= */
-    .lp-principles { row-gap: var(--dg-space-7); }
-    .lp-principle { grid-column: span 6; display: grid; grid-template-columns: 3.25rem 1fr; }
-    .lp-principle h3 { margin: 0 0 var(--dg-space-3); font-family: var(--dg-font-sans); font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.4rem); font-weight: var(--dg-weight-semi); line-height: 1.05; letter-spacing: -0.035em; }
-    .lp-principle p { margin: 0; color: var(--dg-text-muted); line-height: 1.6; max-width: 46ch; }
-    @media (max-width: 860px) { .lp-principle { grid-column: 1 / -1; } }
-
-    /* ================= 06 · CODE + RESULT ================= */
-    .lp-code { row-gap: var(--dg-space-5); align-items: stretch; }
-    .lp-code > .doc-code { grid-column: 1 / span 7; margin: 0; border-radius: 0; }
-    .lp-result { grid-column: 8 / -1; display: grid; place-items: center; gap: var(--dg-space-4); padding: var(--dg-space-7); background: var(--doc-demo-bg); outline: 1px solid var(--doc-demo-line); outline-offset: -1px; align-content: center; }
+    /* ================= CODE + RESULT ================= */
+    .lp-code { row-gap: var(--doc-gutter); align-items: stretch; }
+    .lp-code > .doc-code { grid-column: 1 / span 7; margin: 0; border-radius: var(--lp-r); overflow: hidden; }
+    .lp-result { grid-column: 8 / -1; display: grid; place-items: center; gap: var(--dg-space-4); padding: var(--dg-space-7); border-radius: var(--lp-r); background: var(--lp-card); align-content: center; }
     .lp-result .lp-eyebrow { color: var(--dg-text-faint); }
     @media (max-width: 860px) { .lp-code > .doc-code, .lp-result { grid-column: 1 / -1; } }
 
-    /* ================= 07 · INDEX of the documentation ================= */
-    .lp-index { list-style: none; margin: 0; padding: 0; counter-reset: lp-index; }
-    .lp-index a {
-      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--doc-gutter); align-items: baseline;
-      padding: var(--dg-space-5) 0; color: var(--dg-text); text-decoration: none;
-      background: linear-gradient(var(--doc-rule), var(--doc-rule)) top / 100% 1px no-repeat;
-      transition: background-color var(--dg-dur-motion) var(--dg-ease-motion), padding var(--dg-dur-motion) var(--dg-ease-motion);
+    /* ================= Cards: features, stack and index ================= */
+    /* A white rounded card: a small label top left, the arrow top right,
+       the title large at the bottom. */
+    .lp-card {
+      position: relative; display: flex; flex-direction: column; gap: var(--dg-space-2);
+      padding: var(--dg-space-5); border-radius: var(--lp-r);
+      background: var(--lp-card); color: var(--dg-text); text-decoration: none;
+      transition: background var(--dg-dur-motion) var(--dg-ease-motion);
     }
-    .lp-index li:last-child a { background-image: linear-gradient(var(--doc-rule), var(--doc-rule)), linear-gradient(var(--doc-rule), var(--doc-rule)); background-position: top, bottom; background-size: 100% 1px, 100% 1px; }
-    .lp-index .lp-num { grid-column: 1; }
-    .lp-index .lp-eyebrow { grid-column: 2 / span 2; color: var(--dg-text-faint); }
-    .lp-index strong { grid-column: 4 / span 4; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.6rem); font-weight: var(--dg-weight-semi); letter-spacing: -0.04em; line-height: 1; }
-    .lp-index em { grid-column: 8 / span 4; font-style: normal; color: var(--dg-text-muted); font-size: var(--dg-text-sm); }
-    .lp-index svg { grid-column: 12; justify-self: end; width: 24px; height: 24px; transition: translate .5s var(--dg-ease), color var(--dg-dur) var(--dg-ease); }
-    .lp-index a:hover { background-color: var(--doc-demo-bg); padding-inline: var(--dg-space-4); }
-    .lp-index a:hover svg { translate: 4px -4px; color: var(--doc-accent); }
-    @media (max-width: 860px) {
-      .lp-index a { grid-template-columns: 2.5rem 1fr auto; row-gap: var(--dg-space-1); }
-      .lp-index .lp-eyebrow, .lp-index strong, .lp-index em { grid-column: 2; }
-      .lp-index svg { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+    .lp-card .lp-arrow { position: absolute; top: var(--dg-space-5); right: var(--dg-space-5); width: 20px; height: 20px; color: var(--dg-text); transition: translate .5s var(--dg-ease), color var(--dg-dur) var(--dg-ease); }
+    a.lp-card:hover .lp-arrow { translate: 3px -3px; color: var(--doc-accent); }
+    .lp-card h3 { margin: 0; color: inherit; font-family: var(--doc-font-display); font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+    .lp-card p { margin: 0; color: var(--dg-text-muted); font-size: var(--dg-text-sm); line-height: 1.5; }
+    .lp-card-label { padding-right: 2.5rem; color: var(--dg-text-muted); font-size: var(--dg-text-sm); line-height: 1.15; }
+    .lp-card-foot { display: grid; gap: var(--dg-space-2); margin-top: auto; }
+
+    /* What's inside: a bento; the first card is blue and two rows tall. */
+    .lp-features { gap: var(--doc-gutter); grid-auto-flow: dense; }
+    .lp-feature { grid-column: span 3; min-height: 17rem; }
+    .lp-feature:first-child { grid-column: span 6; grid-row: span 2; background: var(--brand-blue); color: #fff; }
+    .lp-feature:first-child :is(.lp-card-label, p) { color: rgb(255 255 255 / .78); }
+    .lp-feature:first-child .lp-arrow, a.lp-feature:first-child:hover .lp-arrow { color: #fff; }
+    .lp-feature:first-child h3 { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4.25rem); }
+    .lp-feature-visual { display: flex; align-items: center; min-height: 4.5rem; margin-block: var(--dg-space-4); pointer-events: none; }
+    .lp-feature:nth-child(n + 6) { grid-column: span 4; }
+    .lp-swatches { display: flex; gap: 4px; }
+    .lp-swatches span { width: 12px; height: 40px; border-radius: 999px; background: color-mix(in oklab, var(--dg-text) calc(var(--i) * 8.33%), var(--dg-paper)); }
+    .lp-swatches span.is-accent { margin-left: 6px; background: var(--doc-accent); }
+    /* On the blue card the scale goes from blue to white, large. */
+    .lp-feature:first-child .lp-feature-visual { flex: 1; }
+    .lp-feature:first-child .lp-swatches { gap: 6px; }
+    .lp-feature:first-child .lp-swatches span { width: clamp(14px, 2vw, 26px); height: clamp(90px, 12vw, 160px); background: color-mix(in oklab, #fff calc(var(--i) * 8.33%), var(--brand-blue)); }
+    .lp-feature:first-child .lp-swatches span.is-accent { background: #0d0d0d; }
+    .lp-cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: 100%; }
+    .lp-cols span { height: 40px; border-radius: 4px; background: color-mix(in oklab, var(--dg-text) 10%, transparent); }
+    .lp-cols span:nth-child(-n+4) { background: var(--doc-accent); }
+    .lp-cols span:nth-child(n+5):nth-child(-n+8) { background: color-mix(in oklab, var(--dg-text) 24%, transparent); }
+    .lp-shell { display: grid; grid-template-columns: 34px 1fr; gap: 3px; width: 100%; height: 48px; }
+    .lp-shell > span:first-child { border-radius: 6px; background: var(--doc-accent); }
+    .lp-shell > span:last-child { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .lp-shell i { border-radius: 6px; background: color-mix(in oklab, var(--dg-text) 12%, transparent); }
+    .lp-icons { display: flex; flex-wrap: wrap; gap: var(--dg-space-2); color: var(--dg-text); }
+    .lp-icons svg { box-sizing: content-box; padding: 10px; border-radius: 50%; background: var(--lp-inset); }
+    .lp-modes { display: flex; gap: var(--dg-space-2); }
+    .lp-modes span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f4f4f5; color: #0d0d0d; }
+    .lp-modes span[data-theme="dark"] { background: #0d0d0d; color: #fafafa; }
+    .lp-chip { padding: 8px 14px; border-radius: 999px; font-family: var(--dg-font-mono); font-size: var(--dg-text-xs); background: var(--lp-inset); color: var(--doc-accent-text); }
+    @media (max-width: 1000px) {
+      .lp-feature, .lp-feature:nth-child(n + 6) { grid-column: span 6; }
+      .lp-feature:first-child { grid-column: 1 / -1; grid-row: auto; min-height: 22rem; }
+    }
+    @media (max-width: 560px) { .lp-feature, .lp-feature:nth-child(n + 6) { grid-column: 1 / -1; min-height: 14rem; } }
+
+    /* Stack: one card with tabs; each tab shows its own code. */
+    .lp-stack { padding: var(--dg-space-2); gap: 0; }
+    .lp-stack-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--dg-space-3); padding: var(--dg-space-3) var(--dg-space-3) var(--dg-space-4); }
+    .lp-stack-bar a { padding-right: var(--dg-space-2); color: var(--dg-text-muted); text-decoration: none; }
+    .lp-stack-bar a:hover { color: var(--dg-text); }
+    .lp-stack-panel { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--dg-space-5); padding: var(--dg-space-2) var(--dg-space-3) var(--dg-space-3); }
+    .lp-stack-panel[hidden] { display: none; }
+    .lp-stack-panel pre { margin: 0; padding: var(--dg-space-5); overflow-x: auto; border-radius: calc(var(--lp-r) - var(--dg-space-2)); background: var(--lp-inset); font-family: var(--dg-font-mono); font-size: var(--dg-text-xs); line-height: 1.7; }
+    .lp-stack-panel p { align-self: end; }
+    @media (max-width: 760px) { .lp-stack-panel { grid-template-columns: 1fr; } }
+
+    /* Index: six cards; the first one, to start, in the brand blue. */
+    .lp-index { list-style: none; margin: 0; padding: 0; gap: var(--doc-gutter); }
+    .lp-index li { grid-column: span 4; display: flex; }
+    .lp-index .lp-card { flex: 1; min-height: 15rem; }
+    .lp-index strong { margin-top: auto; font-family: var(--doc-font-display); font-size: clamp(2rem, 1.3rem + 1.6vw, 3rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
+    .lp-index li:first-child .lp-card { background: var(--brand-blue); color: #fff; }
+    .lp-index li:first-child :is(.lp-card-label, p) { color: rgb(255 255 255 / .78); }
+    .lp-index li:first-child .lp-arrow, .lp-index li:first-child a.lp-card:hover .lp-arrow { color: #fff; }
+    @media (max-width: 1000px) { .lp-index li { grid-column: span 6; } }
+    @media (max-width: 560px) { .lp-index li { grid-column: 1 / -1; } .lp-index .lp-card { min-height: 11rem; } }
+
+    /* Why dgarz: a comparison table on a white card, topic | usually | with dgarz. */
+    .lp-why-card { padding: var(--dg-space-3) var(--dg-space-6) var(--dg-space-2); border-radius: var(--lp-r); background: var(--lp-card); }
+    .lp-why { width: 100%; border-collapse: collapse; font-size: var(--dg-text-sm); line-height: 1.55; }
+    .lp-why th, .lp-why td { padding: var(--dg-space-4) var(--dg-space-4) var(--dg-space-4) 0; text-align: left; vertical-align: top; background: linear-gradient(var(--doc-rule), var(--doc-rule)) bottom / 100% 1px no-repeat; }
+    .lp-why tbody tr:last-child :is(th, td) { background: none; }
+    .lp-why thead th { padding-block: var(--dg-space-3); font-size: var(--dg-text-xs); font-weight: var(--dg-weight-semi); text-transform: uppercase; letter-spacing: 0.12em; color: var(--dg-text-faint); }
+    .lp-why tbody th { width: 22%; font-size: var(--dg-text-lg); font-weight: 500; letter-spacing: -0.025em; line-height: 1.3; }
+    .lp-why td:nth-child(2) { width: 36%; color: var(--dg-text-muted); }
+    .lp-why td:last-child { color: var(--dg-text); }
+    .lp-why thead th:last-child { color: var(--doc-accent-text); }
+    @media (max-width: 760px) {
+      .lp-why-card { padding: var(--dg-space-2) var(--dg-space-5); }
+      .lp-why thead { display: none; }
+      .lp-why tr { display: grid; padding-block: var(--dg-space-4); background: linear-gradient(var(--doc-rule), var(--doc-rule)) bottom / 100% 1px no-repeat; }
+      .lp-why tbody tr:last-child { background: none; }
+      .lp-why th, .lp-why td { width: auto !important; padding: 0; background: none; }
+      .lp-why td:nth-child(2) { margin-top: var(--dg-space-1); text-decoration: line-through; text-decoration-color: var(--dg-text-faint); }
+      .lp-why td:last-child { margin-top: var(--dg-space-2); }
     }
 
-    /* ================= 08 · CLOSE ================= */
-    .lp-close { container-type: inline-size; }
-    .lp-close-title { margin: 0; font-family: var(--dg-font-sans); font-size: 25.75cqi; font-weight: var(--dg-weight-bold); line-height: 0.82; letter-spacing: -0.07em; white-space: nowrap; }
-    .lp-close-title .lp-dot { animation: none; }
-    .lp-install { margin-top: var(--dg-space-7); row-gap: var(--dg-space-4); align-items: center; }
-    .lp-install .doc-code { grid-column: 1 / span 7; margin: 0; border-radius: 0; }
-    .lp-install .lp-actions { grid-column: 9 / -1; justify-content: flex-end; }
-    @media (max-width: 860px) { .lp-install .doc-code, .lp-install .lp-actions { grid-column: 1 / -1; justify-content: flex-start; } }
+    /* FAQ: the framework accordion on a white card. */
+    .lp-faq.dg-accordion { max-width: 52rem; padding: var(--dg-space-2) var(--dg-space-5); border: 0; border-radius: var(--lp-r); background: var(--lp-card); }
+    @media (max-width: 560px) { .lp-faq { padding-inline: var(--dg-space-5); } }
 
-    .lp-footer { margin-top: var(--dg-space-9, 6rem); padding-block: var(--dg-space-5) var(--dg-space-8); background: linear-gradient(var(--doc-rule-strong), var(--doc-rule-strong)) no-repeat; background-size: 100% 2px; background-origin: content-box; background-position: 0 calc(-1 * var(--dg-space-5)); row-gap: var(--dg-space-5); font-size: var(--dg-text-sm); }
-    .lp-footer-brand { grid-column: 1 / span 4; align-self: start; display: inline-flex; align-items: center; gap: 0; font-size: 1.0625rem; font-weight: var(--dg-weight-bold); letter-spacing: -0.035em; }
-    .lp-footer-brand::before { content: ""; width: 9px; height: 9px; margin-right: 0.55em; background: var(--doc-accent-fill); }
-    .lp-footer-brand span { font-weight: var(--dg-weight-normal); margin-left: 0.24em; }
+    .lp-footer { container-type: inline-size; margin-top: var(--dg-space-9, 6rem); padding-block: var(--dg-space-5) var(--dg-space-8); row-gap: var(--dg-space-5); font-size: var(--dg-text-sm); }
+    .lp-footer-about { grid-column: 1 / span 4; margin: 0; color: var(--dg-text-muted); max-width: 30ch; line-height: 1.55; }
+    /* The name, as large as the page allows, closing the footer. */
+    .lp-footer-name { grid-column: 1 / -1; margin-top: var(--dg-space-7); display: flex; align-items: baseline; font-family: "Gambetta", Georgia, serif; font-style: italic; font-weight: 400; font-size: 19.4cqi; line-height: 0.9; letter-spacing: -0.03em; color: var(--dg-text); white-space: nowrap; }
+    .lp-footer-name > span { margin-left: 0.04em; font-family: "Satoshi", system-ui, sans-serif; font-style: normal; font-size: 0.893em; font-weight: 700; letter-spacing: -0.05em; }
     .lp-footer nav { grid-column: span 3; display: grid; gap: var(--dg-space-2); align-content: start; }
     .lp-footer nav .lp-eyebrow { color: var(--dg-text-faint); margin-bottom: var(--dg-space-1); }
     .lp-footer a { color: var(--dg-text-muted); text-decoration: none; }
     .lp-footer a:hover { color: var(--dg-text); }
     .lp-footer small { grid-column: 11 / -1; justify-self: end; align-self: end; color: var(--dg-text-faint); font-family: var(--dg-font-mono); }
     @media (max-width: 860px) {
-      .lp-footer-brand { grid-column: 1 / -1; }
+      .lp-footer-about { grid-column: 1 / -1; }
       .lp-footer nav { grid-column: span 6; }
       .lp-footer small { grid-column: 1 / -1; justify-self: start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lp-gridlines span, .lp-letter, .lp-dot, .lp-fade { animation: none; }
-      .lp-band .dg-marquee-track { animation: none; }
+      .lp-word, .lp-fade, .lp-tunnel { animation: none; }
+      /* The tunnel stands still: each tile at the depth it has at load. */
+      .lp-fly::before { animation: none; opacity: var(--still-soft); }
+      .lp-fly::after { animation: none; opacity: var(--still-strong); }
+      .lp-fly { animation: none; opacity: var(--still-o); transform: translate(-50%, -50%) translate3d(var(--x), var(--y), var(--z)) rotateY(var(--ry)) rotateX(var(--rx)); }
     }
   </style>
 </head>
@@ -320,68 +590,79 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 <main>
   <!-- 00 · Hero -->
-  <section class="lp-hero" aria-labelledby="lp-title">
-    <div class="lp-gridlines" aria-hidden="true">
-      <div class="lp-wrap"><div class="lp-grid">
-        {Array.from({ length: 12 }, (_, i) => <span style={`--i: ${i}`}></span>)}
-      </div></div>
+  <section class="lp-hero" aria-labelledby="lp-title" style={`--lp-tunnel: ${tunnelSeconds}s`}>
+    <div class="lp-tunnel" aria-hidden="true">
+      {tunnel.map((tile) => <span class={`lp-fly${tile.kind === "wide" ? "" : ` is-${tile.kind}`}`} style={tile.vars}></span>)}
     </div>
-    <div class="lp-wrap lp-hero-inner">
-      <div class="lp-kicker lp-eyebrow lp-fade">
-        <span class="lp-num">00</span>
-        <span>Framework CSS monocromo</span>
-        <span class="dg-hidden-xs">Diseñado en retícula de 12 columnas</span>
+    <div class="lp-hero-inner">
+      <div class="lp-mark">
+        <h1 class="lp-title" id="lp-title" aria-label="Dgarz Design™"><span class="lp-word lp-word-a" aria-hidden="true">dgarz</span><span class="lp-word lp-word-b" aria-hidden="true">Design<span class="brand-tm">TM</span></span></h1>
       </div>
-      <h1 class="lp-title" id="lp-title" aria-label="dgarz design">
-        <span class="lp-word lp-word-a" aria-hidden="true">{[..."dgarz"].map((letter, i) => <span class="lp-letter" style={`--i: ${i}`}>{letter}</span>)}</span><span class="lp-word lp-word-b" aria-hidden="true">{[..."design"].map((letter, i) => <span class="lp-letter" style={`--i: ${i + 5}`}>{letter}</span>)}</span><span class="lp-dot" aria-hidden="true"></span>
-      </h1>
-      <div class="lp-grid lp-hero-foot">
-        <p class="lp-lead lp-fade" style="--o: 1">Un framework CSS monocromo, sin dependencias y con modo oscuro nativo. Escalas completas, capas de cascada y animaciones con intención.</p>
-        <div class="lp-actions lp-fade" style="--o: 2">
-          <a href="/getting-started/intro" class="lp-btn lp-btn-solid">Empezar <Fragment set:html={arrow} /></a>
-          <a href="/studio/heroes" class="lp-btn lp-btn-quiet">Ver portadas</a>
-        </div>
-        <dl class="lp-spec lp-fade" style="--o: 3">
-          {spec.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
-        </dl>
+      <p class="lp-lead lp-fade" style="--o: 1">Un framework CSS monocromo, sin dependencias y con modo oscuro nativo. Las páginas que ves alrededor están hechas solo con sus clases.</p>
+      <div class="lp-actions lp-fade" style="--o: 2">
+        <a href="/getting-started/intro" class="lp-btn lp-btn-solid">Empezar <Fragment set:html={arrow} /></a>
+        <a href="/studio/heroes" class="lp-btn lp-btn-quiet">Ver portadas <span class="lp-count">{heroes.length}</span></a>
       </div>
+      <dl class="lp-spec lp-fade" style="--o: 3">
+        {spec.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+      </dl>
     </div>
   </section>
 
-  <!-- 01 · Figures -->
+  <!-- Figures: the blue panel -->
   <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-figures">
-    <header class="lp-head">
-      <span class="lp-num">01</span>
-      <h2 id="lp-figures">Pequeño por fuera, completo por dentro.</h2>
-      <p>Cifras reales de la versión {version}, medidas en cada cambio por el CI.</p>
-    </header>
-    <div class="lp-grid lp-figures">
-      {figures.map((item) => (
-        <div class="lp-figure">
-          <span class="lp-figure-value" data-lp-count={item.value} data-lp-format={item.format}>{item.format === "thousands" ? item.value.toLocaleString("es-MX").replace(",", " ") : item.value}</span>
-          <span class="lp-figure-unit lp-eyebrow">{item.unit}</span>
-          <p>{item.text}</p>
-        </div>
-      ))}
+    <div class="lp-panel">
+      <header class="lp-head">
+        <h2 id="lp-figures">Pequeño por fuera, completo por dentro.</h2>
+        <p>Cifras reales de la versión {version}, medidas en cada cambio por el CI.</p>
+        <a class="lp-circle" href="/getting-started/changelog" aria-label="Ver el changelog"><Fragment set:html={arrow} /></a>
+      </header>
+      <div class="lp-figures">
+        {figures.map((item) => (
+          <div class="lp-figure">
+            <span class="lp-figure-value" data-lp-count={item.value} data-lp-format={item.format}>{item.format === "thousands" ? thousands(item.value) : item.value}</span>
+            <p class="lp-figure-unit">{item.unit}</p>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="lp-words"><span>Monocromo.</span> <span>Sin dependencias.</span> <span>Modo oscuro.</span></p>
     </div>
   </section>
 
-  <!-- 02 · Band -->
-  <section class="lp-band" aria-label="Ideas clave">
-    <div class="dg-marquee">
-      <div class="dg-marquee-track">
-        {ideas.map((idea) => <span class="lp-band-item">{idea}</span>)}
-        {ideas.map((idea) => <span class="lp-band-item" aria-hidden="true">{idea}</span>)}
-      </div>
+  <!-- What's inside -->
+  <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-features">
+    <header class="lp-head">
+      <h2 id="lp-features">Qué incluye.</h2>
+      <p>Todo lo necesario para un sitio o una app, en un solo paquete.</p>
+      <a class="lp-circle" href="/getting-started/intro" aria-label="Leer la introducción"><Fragment set:html={arrow} /></a>
+    </header>
+    <div class="lp-grid lp-features">
+      {features.map((item) => (
+        <a class="lp-card lp-feature" href={item.href}><span class="lp-card-label">{item.group}</span><div class="lp-feature-visual" aria-hidden="true"><Fragment set:html={item.visual} /></div><div class="lp-card-foot"><h3>{item.title}</h3><p>{item.text}</p></div><Fragment set:html={arrowCard} /></a>
+      ))}
     </div>
   </section>
 
   <!-- 03 · Live components -->
   <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-components">
     <header class="lp-head">
-      <span class="lp-num">02</span>
-      <h2 id="lp-components">Componentes vivos, no capturas.</h2>
-      <p>Así se ven tal cual, con el HTML del framework. Cambia el tema arriba para verlos en oscuro.</p>
+      <h2 id="lp-components">Componentes vivos, diseño real.</h2>
+      <p>Así se ven tal cual, con el HTML del framework. Prueba aquí los tres estilos de esquina y el modo oscuro.</p>
+      <div class="lp-tools">
+        <div class="lp-tools-group">
+          <div class="dg-tabs dg-tabs-pill" role="group" aria-label="Estilo de esquinas" data-lp-radius-group>
+            <button type="button" class="dg-tab" data-lp-radius="none" aria-pressed="false">Recto</button>
+            <button type="button" class="dg-tab is-active" data-lp-radius="semi" aria-pressed="true">Semi</button>
+            <button type="button" class="dg-tab" data-lp-radius="full" aria-pressed="false">Redondo</button>
+          </div>
+        </div>
+        <button type="button" class="lp-tools-theme" data-dg-theme-toggle>
+          <span class="lp-when-light"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-moon"/></svg>Ver en oscuro</span>
+          <span class="lp-when-dark"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-sun"/></svg>Ver en claro</span>
+        </button>
+      </div>
+      <a class="lp-circle" href="/components/buttons" aria-label="Ver todos los componentes"><Fragment set:html={arrow} /></a>
     </header>
     <div class="lp-grid lp-tiles">
       <article class="lp-tile">
@@ -398,7 +679,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             </div>
           </div>
         </div>
-        <a class="lp-tile-meta" href="/components/buttons"><span class="lp-num lp-sub">02.1</span><div><h3>Botones</h3><span>Variantes y tamaños</span></div><Fragment set:html={arrow} /></a>
+        <a class="lp-tile-meta" href="/components/buttons"><div><h3>Botones</h3><span>Variantes y tamaños</span></div><span class="lp-circle" aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </article>
 
       <article class="lp-tile">
@@ -412,7 +693,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             <label class="dg-check"><input type="checkbox" checked><span class="dg-check-box"></span> Recordarme</label>
           </div>
         </div>
-        <a class="lp-tile-meta" href="/forms/fields"><span class="lp-num lp-sub">02.2</span><div><h3>Formularios</h3><span>Campos y controles</span></div><Fragment set:html={arrow} /></a>
+        <a class="lp-tile-meta" href="/forms/fields"><div><h3>Formularios</h3><span>Campos y controles</span></div><span class="lp-circle" aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </article>
 
       <article class="lp-tile">
@@ -429,7 +710,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             </div>
           </div>
         </div>
-        <a class="lp-tile-meta" href="/components/alerts"><span class="lp-num lp-sub">02.3</span><div><h3>Alertas y badges</h3><span>Estados claros</span></div><Fragment set:html={arrow} /></a>
+        <a class="lp-tile-meta" href="/components/alerts"><div><h3>Alertas y badges</h3><span>Estados claros</span></div><span class="lp-circle" aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </article>
 
       <article class="lp-tile">
@@ -444,7 +725,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             </div>
           </div>
         </div>
-        <a class="lp-tile-meta" href="/components/modals"><span class="lp-num lp-sub">02.4</span><div><h3>Modales</h3><span>Sólido o glass</span></div><Fragment set:html={arrow} /></a>
+        <a class="lp-tile-meta" href="/components/modals"><div><h3>Modales</h3><span>Sólido o glass</span></div><span class="lp-circle" aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </article>
 
       <article class="lp-tile">
@@ -457,7 +738,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             </div>
           </div>
         </div>
-        <a class="lp-tile-meta" href="/foundations/surfaces#glass-componentes"><span class="lp-num lp-sub">02.5</span><div><h3>Glass opcional</h3><span>Sobre imágenes</span></div><Fragment set:html={arrow} /></a>
+        <a class="lp-tile-meta" href="/foundations/surfaces#glass-componentes"><div><h3>Glass opcional</h3><span>Sobre imágenes</span></div><span class="lp-circle" aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </article>
 
       <article class="lp-tile">
@@ -475,7 +756,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             </div>
           </div>
         </div>
-        <a class="lp-tile-meta" href="/components/nav"><span class="lp-num lp-sub">02.6</span><div><h3>Navegación</h3><span>Tabs y segmentado</span></div><Fragment set:html={arrow} /></a>
+        <a class="lp-tile-meta" href="/components/nav"><div><h3>Navegación</h3><span>Tabs y segmentado</span></div><span class="lp-circle" aria-hidden="true"><Fragment set:html={arrow} /></span></a>
       </article>
     </div>
   </section>
@@ -484,45 +765,48 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <section class="lp-section lp-showcase" aria-labelledby="lp-showcase">
     <div class="lp-wrap">
       <header class="lp-head">
-        <span class="lp-num">03</span>
         <h2 id="lp-showcase">Sitios completos, solo con clases.</h2>
         <p>Estudios, tiendas, revistas y paneles armados con el framework, sin una línea de CSS propio.</p>
+        <a class="lp-circle" href="/studio/sites" aria-label="Ver los sitios de ejemplo"><Fragment set:html={arrow} /></a>
       </header>
       <div class="lp-showcase-grid" data-lp-parallax>
         <div class="lp-showcase-col" data-speed="70">
-          <img src="/showcase/01-estudio.webp" alt="Sitio de ejemplo «Estudio Norte», estudio de arquitectura: titular «Espacios que respiran» e imagen de un interior." loading="lazy" decoding="async">
-          <img src="/showcase/06-cuaderno.webp" alt="Sitio de ejemplo «Cuaderno», newsletter: titular, campo de correo, casilla de aceptación y botón de suscripción." loading="lazy" decoding="async">
+          <img src="/showcase/01-estudio.webp" alt="Sitio de ejemplo «Estudio Norte», estudio de arquitectura: portada con foto y titular «Espacios que respiran», y rejilla de proyectos." loading="lazy" decoding="async">
+          <img src="/showcase/06-cuaderno.webp" alt="Sitio de ejemplo «Cuaderno», newsletter sobre fondo azul: titular, campo de correo, casilla, botón negro y números anteriores." loading="lazy" decoding="async">
         </div>
         <div class="lp-showcase-col" data-speed="-120">
-          <img src="/showcase/02-evento.webp" alt="Sitio de ejemplo «Forma 26», conferencia: titular «Diseño sin ruido» y botón glass «Reservar lugar»." loading="lazy" decoding="async">
-          <img src="/showcase/04-panel.webp" alt="Sitio de ejemplo «Pulso», panel en modo oscuro: saludo, tabs, métricas de visitas y conversión." loading="lazy" decoding="async">
+          <img src="/showcase/02-evento.webp" alt="Sitio de ejemplo «Forma 26», torneo de tenis en modo oscuro: foto a sangre, titular «Juego sin pausa», cuenta atrás y tres tipos de entrada." loading="lazy" decoding="async">
+          <img src="/showcase/04-panel.webp" alt="Sitio de ejemplo «Pulso», panel en modo oscuro: saludo, tabs, métricas, gráfica de ventas por día y actividad con avatares." loading="lazy" decoding="async">
         </div>
         <div class="lp-showcase-col" data-speed="40">
-          <img src="/showcase/05-revista.webp" alt="Sitio de ejemplo «Revista Gris»: titular tipográfico «Luz y forma», entradilla del ensayo y foto." loading="lazy" decoding="async">
-          <img src="/showcase/03-tienda.webp" alt="Sitio de ejemplo «Atelier Mono», tienda: frasco de sérum, precio, selector de tamaño y botón de compra." loading="lazy" decoding="async">
+          <img src="/showcase/05-revista.webp" alt="Sitio de ejemplo «Revista Gris»: titular «La sombra también amuebla», autora, texto a dos columnas con capitular, cita y foto con pie." loading="lazy" decoding="async">
+          <img src="/showcase/03-tienda.webp" alt="Sitio de ejemplo «Atelier Mono», tienda de muebles: galería con miniaturas, valoración, precio, selector de tamaño y acordeón de medidas." loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 · Principles -->
-  <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-principles">
+  <!-- Why dgarz -->
+  <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-why">
     <header class="lp-head">
-      <span class="lp-num">04</span>
-      <h2 id="lp-principles">Cuatro principios.</h2>
-      <p>Las decisiones que sostienen cada clase del framework.</p>
+      <h2 id="lp-why">Por qué dgarz design.</h2>
+      <p>Lo que suele costar en otros frameworks y cómo lo resuelve este.</p>
     </header>
-    <div class="lp-grid lp-principles">
-      {principles.map((item, i) => (
-        <article class="lp-principle"><span class="lp-num lp-sub">04.{i + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>
-      ))}
+    <div class="lp-why-card">
+    <table class="lp-why">
+      <thead><tr><th scope="col">Tema</th><th scope="col">Lo habitual</th><th scope="col">Con dgarz design</th></tr></thead>
+      <tbody>
+        {reasons.map((item) => (
+          <tr><th scope="row">{item.topic}</th><td>{item.usual}</td><td>{item.dgarz}</td></tr>
+        ))}
+      </tbody>
+    </table>
     </div>
   </section>
 
   <!-- 06 · Code + result -->
   <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-code">
     <header class="lp-head">
-      <span class="lp-num">05</span>
       <h2 id="lp-code">Clases claras, HTML limpio.</h2>
       <p>Escribe el marcado; el framework se encarga del resto, también del modo oscuro.</p>
     </header>
@@ -546,33 +830,60 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <!-- 07 · Index -->
   <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-index">
     <header class="lp-head">
-      <span class="lp-num">06</span>
       <h2 id="lp-index">Índice.</h2>
       <p>Por dónde empezar, según lo que necesites.</p>
     </header>
-    <ol class="lp-index">
-      {sections.map((item, i) => (
-        <li><a href={item.href}><span class="lp-num lp-sub">06.{i + 1}</span><span class="lp-eyebrow">{item.group}</span><strong>{item.title}</strong><em>{item.text}</em><Fragment set:html={arrow} /></a></li>
+    <ol class="lp-grid lp-index">
+      {sections.map((item) => (
+        <li><a class="lp-card" href={item.href}><span class="lp-card-label">{item.group}</span><strong>{item.title}</strong><p>{item.text}</p><Fragment set:html={arrowCard} /></a></li>
       ))}
     </ol>
   </section>
 
-  <!-- 08 · Close -->
-  <section class="lp-section lp-wrap" aria-labelledby="lp-close">
-    <div class="lp-close">
-      <h2 class="lp-close-title" id="lp-close">Empieza<span class="lp-dot" aria-hidden="true"></span></h2>
+  <!-- FAQ -->
+  <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-faq">
+    <header class="lp-head">
+      <h2 id="lp-faq">Preguntas frecuentes.</h2>
+      <p>Lo que suele preguntarse antes de empezar.</p>
+    </header>
+    <div class="dg-accordion dg-accordion-top-borders lp-faq" data-dg-accordion="single">
+      {faq.map((item, i) => (
+        <div class={i === 0 ? "dg-accordion-item is-open" : "dg-accordion-item"}>
+          <button class="dg-accordion-trigger">{item.q}<svg class="dg-icon dg-accordion-chevron"><use href="#dg-chevron-down"/></svg></button>
+          <div class="dg-accordion-panel"><div class="dg-accordion-content">{item.a}</div></div>
+        </div>
+      ))}
     </div>
-    <div class="lp-grid lp-install">
-      <div class="doc-code" data-lang="bash"><button class="cp">Copiar</button><pre><code>npm install dgarz-design</code></pre></div>
-      <div class="lp-actions">
-        <a href="/getting-started/install" class="lp-btn lp-btn-solid">Ver instalación <Fragment set:html={arrow} /></a>
+  </section>
+
+  <!-- Stacks: the close, before the footer -->
+  <section class="lp-section lp-wrap" data-dg-reveal-children aria-labelledby="lp-stacks">
+    <header class="lp-head">
+      <h2 id="lp-stacks">Con tu stack.</h2>
+      <p>Las mismas clases en HTML plano o dentro de tu framework.</p>
+      <a class="lp-circle" href="/getting-started/install" aria-label="Ver la instalación"><Fragment set:html={arrow} /></a>
+    </header>
+    <div class="lp-card lp-stack" data-dg-tabs>
+      <div class="lp-stack-bar">
+        <div class="dg-tabs dg-tabs-pill" aria-label="Forma de instalar">
+          {stacks.map((item, i) => (
+            <button type="button" class={i === 0 ? "dg-tab is-active" : "dg-tab"} data-dg-panel={`#lp-stack-${i}`}>{item.name}</button>
+          ))}
+        </div>
+        <a class="lp-eyebrow" href="/getting-started/frameworks">Componentes en desarrollo</a>
       </div>
+      {stacks.map((item, i) => (
+        <div class="lp-stack-panel" id={`lp-stack-${i}`} hidden={i !== 0}>
+          <pre><code>{item.code}</code></pre>
+          <p>{item.note}</p>
+        </div>
+      ))}
     </div>
   </section>
 </main>
 
 <footer class="lp-wrap lp-grid lp-footer">
-  <span class="lp-footer-brand">dgarz <span>design</span></span>
+  <p class="lp-footer-about">Framework CSS monocromo, sin dependencias y con modo oscuro nativo.</p>
   <nav aria-label="Documentación">
     <span class="lp-eyebrow">Documentación</span>
     <a href="/getting-started/intro">Introducción</a>
@@ -586,6 +897,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <a href="/studio/heroes">Studio</a>
   </nav>
   <small>v{version} · MIT</small>
+  <div class="lp-footer-name" role="img" aria-label="dgarz Design™">dgarz<span>Design<span class="brand-tm">TM</span></span></div>
 </footer>
 
 <script is:inline>
@@ -613,6 +925,28 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     update();
+  })();
+
+  // Corner style buttons of the components section: they use the site-wide
+  // setting of the top bar (window.__docSetRadius, saved in localStorage),
+  // so both controls always agree.
+  (function () {
+    var group = document.querySelector("[data-lp-radius-group]");
+    if (!group) return;
+    var buttons = Array.prototype.slice.call(group.querySelectorAll("[data-lp-radius]"));
+    function sync(value) {
+      buttons.forEach(function (b) {
+        var on = b.getAttribute("data-lp-radius") === value;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    sync(window.__docGetRadius ? window.__docGetRadius() : "semi");
+    group.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lp-radius]");
+      if (b && window.__docSetRadius) window.__docSetRadius(b.getAttribute("data-lp-radius"));
+    });
+    document.addEventListener("doc:radius", function (e) { sync(e.detail.value); });
   })();
 
   // Figures count up from zero the first time they enter the screen.

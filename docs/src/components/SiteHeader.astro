@@ -11,7 +11,7 @@ const version = CHANGELOG[0]?.version ?? "1.2.0";
 const docsCurrent = currentHref !== "/" && !TOP_NAV.some((item) => item.href === currentHref);
 ---
 <nav class:list={["dg-navbar pub-nav", variant === "swiss" && "is-swiss"]} id="pubNav" aria-label="Principal" data-hide-on-scroll={hideOnScroll ? "true" : undefined}>
-  <a href="/" class="dg-navbar-brand pub-brand" aria-label="dgarz design, inicio"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">dgarz</span> <span class="brand-suffix">design</span></a>
+  <a href="/" class="dg-navbar-brand pub-brand" aria-label="dgarz design, inicio"><span class="brand-word" aria-hidden="true"><span class="brand-word-a">dgarz</span><span class="brand-word-b">Design<span class="brand-tm">TM</span></span></span></a>
   <div class="pub-nav-start">
     <a href="/getting-started/changelog" class="pub-version" title={`Versión ${version}`}>v{version}</a>
 
@@ -58,7 +58,7 @@ const docsCurrent = currentHref !== "/" && !TOP_NAV.some((item) => item.href ===
   // Runs before the content is parsed, so no example paints with the wrong corners.
   (function () {
     var html = document.documentElement;
-    var NAMES = { semi: "semi", full: "redondeado", none: "recto" };
+    var NAMES = { semi: "semi", full: "redondo", none: "recto" };
     var ORDER = ["semi", "full", "none"];
     var current = "semi";
     try { var saved = localStorage.getItem("dg-doc-radius"); if (NAMES[saved]) current = saved; } catch (e) {}

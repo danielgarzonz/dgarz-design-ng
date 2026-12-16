@@ -35,7 +35,7 @@ input::placeholder {
 }
 
 input:focus-visible {
-  outline: 2px solid var(--dgarz-color-focus, #247cff);
+  outline: 2px solid var(--dgarz-color-focus, #3b5fe6);
   outline-offset: 2px;
   border-color: var(--dgarz-color-text, #0b0b0c);
 }

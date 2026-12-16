@@ -1,6 +1,8 @@
 {
   "_comment": "Deprecated classes: they still work in 1.x and will be removed in 2.0. Each maps to what to use instead. A trailing * covers a whole family (e.g. dg-space-y-0 … dg-space-y-9).",
   "aliases": {
+    "dg-modal-lg": "dg-modal-md",
+    "dg-modal-xl": "dg-modal-md",
     "dg-glass": "dg-surface-glass",
     "dg-glass-strong": "dg-surface-glass-strong",
     "dg-glass-dark": "dg-surface-glass-dark",

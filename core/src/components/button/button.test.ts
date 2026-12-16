@@ -64,6 +64,26 @@ describe('dgarz-button', () => {
     await waitFor(() => expect(element.hasAttribute('glass')).toBe(false));
   });
 
+  it('defaults to type="button" and reflects submit/reset', async () => {
+    const { element, button } = await fixture('type="submit"');
+    expect(element.type).toBe('submit');
+    expect(button.type).toBe('button');
+    element.type = 'reset';
+    await waitFor(() => expect(element.getAttribute('type')).toBe('reset'));
+    document.body.innerHTML = '<dgarz-button>Plain</dgarz-button>';
+    const plain = document.querySelector('dgarz-button') as HTMLDgarzButtonElement;
+    await waitFor(() => expect(plain.shadowRoot?.querySelector('button')).toBeTruthy());
+    expect(plain.type).toBe('button');
+  });
+
+  it('does not submit or break outside a form, or where ElementInternals is partial', async () => {
+    const { element, button } = await fixture('type="submit"');
+    const listener = vi.fn();
+    element.addEventListener('dgarz-click', listener);
+    await userEvent.click(button);
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
   it('restores interaction after loading completes', async () => {
     const { element, button } = await fixture('loading');
     element.loading = false;

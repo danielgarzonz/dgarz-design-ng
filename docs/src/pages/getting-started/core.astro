@@ -17,6 +17,16 @@ const client = `import { defineCustomElements } from 'dgarz-design/core';
 import 'dgarz-design/tokens';
 
 defineCustomElements();`;
+
+const form = `<form action="/registro" method="post">
+  <fieldset>
+    <dgarz-input name="email" type="email" label="Correo" required></dgarz-input>
+    <dgarz-input name="alias" label="Alias" value="ana"></dgarz-input>
+  </fieldset>
+
+  <dgarz-button type="submit">Crear cuenta</dgarz-button>
+  <dgarz-button type="reset" variant="secondary">Borrar</dgarz-button>
+</form>`;
 ---
 <Layout
   title="Core SSR"
@@ -29,20 +39,32 @@ defineCustomElements();`;
     El navegador registra los Custom Elements y conserva <code>dgarz-click</code>, <code>dgarz-input</code> y <code>dgarz-change</code>.
   </p>
 
-  <div class="doc-sub">Demo viva</div>
+  <h2 class="doc-sub">Demo viva</h2>
   <DgarzCoreDemo id="astro-core" />
   <p class="dg-text-sm dg-muted dg-mt-3">
     Pulsa <strong>Continuar</strong>. Cancelar, Guardando y No disponible no deben emitir clics.
   </p>
 
-  <div class="doc-sub">Servidor</div>
+  <h2 class="doc-sub">Servidor</h2>
   <Code lang="js">{server}</Code>
   <p>No importes <code>dgarz-design/hydrate</code> en el navegador. Es un módulo de Node.</p>
 
-  <div class="doc-sub">Cliente</div>
+  <h2 class="doc-sub">Cliente</h2>
   <Code lang="js">{client}</Code>
 
-  <div class="doc-sub">Límites actuales</div>
+  <h2 class="doc-sub">Formularios</h2>
+  <p>
+    <code>dgarz-input</code> y <code>dgarz-button</code> funcionan dentro de un <code>&lt;form&gt;</code> como los campos nativos.
+    <code>dgarz-input</code> envía su <code>name</code> y su <code>value</code>, valida <code>required</code> y <code>type</code> (por ejemplo, <code>type="email"</code>),
+    vuelve a su valor inicial al reiniciar el formulario y se desactiva dentro de un <code>&lt;fieldset disabled&gt;</code>.
+  </p>
+  <p>
+    <code>dgarz-button</code> acepta <code>type="submit"</code>, que valida y envía el formulario, y <code>type="reset"</code>, que lo reinicia.
+    Sin <code>type</code> no hace nada en el formulario: a diferencia de <code>&lt;button&gt;</code>, su valor por defecto es <code>"button"</code>.
+  </p>
+  <Code lang="html">{form}</Code>
+
+  <h2 class="doc-sub">Límites actuales</h2>
   <ul>
     <li>Componentes Core actuales: <code>dgarz-button</code> y <code>dgarz-input</code>.</li>
     <li>Astro estático y Next.js App Router verificados para el piloto (<code>verify:astro-hydrate</code>, <code>verify:next-hydrate</code>).</li>

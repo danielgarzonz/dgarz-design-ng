@@ -17,19 +17,40 @@ export function wireCombobox(el) {
   var nativeId = el.dataset.name;
   var native   = nativeId ? document.getElementById(nativeId) : null;
 
+  /* ---- ARIA: combobox pattern (input + listbox + options) ---- */
+  var uid = 'dg-cb-' + (++comboUid);
+  if (!list.id) list.id = uid + '-list';
+  list.setAttribute('role', 'listbox');
+  if (isMulti) list.setAttribute('aria-multiselectable', 'true');
+  options.forEach(function(o, i) {
+    if (!o.id) o.id = uid + '-opt-' + i;
+    o.setAttribute('role', 'option');
+    o.setAttribute('aria-selected', 'false');
+  });
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-controls', list.id);
+  input.setAttribute('aria-expanded', 'false');
+  function syncSelectedAria() {
+    options.forEach(function(o) { o.setAttribute('aria-selected', String(o.classList.contains('is-selected'))); });
+  }
+
   /* ---- Open / Close ---- */
   function open() {
     el.classList.add('is-open');
     dropdown.removeAttribute('hidden');
+    input.setAttribute('aria-expanded', 'true');
     filterOptions('');
     input.value = '';
     focused = -1;
     setFocus(-1);
   }
+  // Focus stays on the field: keyboard users keep their place after choosing.
   function close() {
     el.classList.remove('is-open');
     dropdown.setAttribute('hidden', '');
-    input.blur();
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
   }
   function toggle() { el.classList.contains('is-open') ? close() : open(); }
 
@@ -42,6 +63,7 @@ export function wireCombobox(el) {
       selected = [{ val: val, label: label }];
       options.forEach(function(o) { o.classList.remove('is-selected'); });
       opt.classList.add('is-selected');
+      syncSelectedAria();
       renderTags();
       syncNative();
       el.dispatchEvent(new CustomEvent('dg:change', { bubbles: true, detail: { value: selected } }));
@@ -57,6 +79,7 @@ export function wireCombobox(el) {
       selected.push({ val: val, label: label });
       opt.classList.add('is-selected');
     }
+    syncSelectedAria();
     renderTags();
     syncNative();
     el.dispatchEvent(new CustomEvent('dg:change', { bubbles: true, detail: { value: selected } }));
@@ -66,6 +89,7 @@ export function wireCombobox(el) {
     selected = selected.filter(function(s) { return s.val !== val; });
     var opt  = options.find(function(o) { return o.dataset.value === val; });
     if (opt) opt.classList.remove('is-selected');
+    syncSelectedAria();
     renderTags();
     syncNative();
     el.dispatchEvent(new CustomEvent('dg:change', { bubbles: true, detail: { value: selected } }));
@@ -83,10 +107,19 @@ export function wireCombobox(el) {
       tag.dataset.val = s.val;
       tag.innerHTML =
         '<span>' + escHtml(s.label) + '</span>' +
-        '<span class="dg-combobox-tag-remove" role="button" aria-label="Eliminar ' + escHtml(s.label) + '">✕</span>';
-      tag.querySelector('.dg-combobox-tag-remove').addEventListener('click', function(e) {
+        '<span class="dg-combobox-tag-remove" role="button" tabindex="0" aria-label="Eliminar ' + escHtml(s.label) + '">✕</span>';
+      var removeEl = tag.querySelector('.dg-combobox-tag-remove');
+      removeEl.addEventListener('click', function(e) {
         e.stopPropagation();
         removeTag(s.val);
+        input.focus({ preventScroll: true });
+      });
+      removeEl.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Backspace' || e.key === 'Delete') {
+          e.preventDefault();
+          e.stopPropagation();
+          removeEl.click();
+        }
       });
       control.insertBefore(tag, input);
     });
@@ -131,7 +164,10 @@ export function wireCombobox(el) {
     var vis = visibleOptions();
     if (idx >= 0 && idx < vis.length) {
       vis[idx].classList.add('is-focused');
-      vis[idx].scrollIntoView({ block: 'nearest' });
+      if (vis[idx].scrollIntoView) vis[idx].scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', vis[idx].id);
+    } else {
+      input.removeAttribute('aria-activedescendant');
     }
     focused = idx;
   }
@@ -162,6 +198,8 @@ export function wireCombobox(el) {
   /* ---- Events ---- */
   control.addEventListener('click', function(e) {
     if (e.target.closest('.dg-combobox-tag-remove')) return;
+    // Clicking into the search box of an open list must not close it.
+    if (e.target === input && el.classList.contains('is-open')) return;
     toggle();
     if (el.classList.contains('is-open')) input.focus();
   });
@@ -175,6 +213,7 @@ export function wireCombobox(el) {
     var vis = visibleOptions();
     if (e.key === 'ArrowDown') {
       e.preventDefault();
+      if (!el.classList.contains('is-open')) { open(); vis = visibleOptions(); }
       setFocus(Math.min(focused + 1, vis.length - 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
@@ -182,8 +221,12 @@ export function wireCombobox(el) {
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (focused >= 0 && vis[focused]) selectOption(vis[focused]);
+    } else if (e.key === 'Tab') {
+      // Leaving the field with Tab closes the list (focus moves on as usual).
+      if (el.classList.contains('is-open')) close();
     } else if (e.key === 'Escape') {
-      close();
+      // Handled here: Escape must not also close a modal around the field.
+      if (el.classList.contains('is-open')) { e.preventDefault(); e.stopPropagation(); close(); }
     } else if (e.key === 'Backspace' && !input.value && selected.length) {
       removeTag(selected[selected.length - 1].val);
     }
@@ -206,4 +249,7 @@ export function wireCombobox(el) {
   dropdown.setAttribute('hidden', '');
   renderTags();
   initFromNative();
+  syncSelectedAria();
 }
+
+var comboUid = 0;

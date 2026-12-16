@@ -10,8 +10,12 @@ const budgets = {
   'dgarz.min.css': 45,
   'dgarz.full.min.css': 49,
   'dgarz-app.min.css': 6,
-  'dgarz.min.js': 18,
-  'dgarz.esm.js': 24,
+  // 1.3.0 JS (+4 KB): keyboard-usable date picker in other languages,
+  // form-ready dropzone, combobox ARIA, locale-aware table sorting.
+  // 1.4.0 (+1 KB): alerts and lightbox on modals written in the HTML; the
+  // JS-built versions stay (deprecated) until 2.0, which frees this again.
+  'dgarz.min.js': 23,
+  'dgarz.esm.js': 30,
 };
 const importantBudget = 35; // !important in dgarz.css: only intentional state overrides.
 

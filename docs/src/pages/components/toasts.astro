@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
-const pageContent = `<div class="doc-sub">Demo en vivo — variantes</div>
+const pageContent = `<h2 class="doc-sub">Variantes</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Pulsa cada botón para ver un toast. Se lanzan con <code class="dg-code">data-dg-toast</code> y el tipo se elige con <code class="dg-code">data-dg-variant</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -15,7 +15,7 @@ const pageContent = `<div class="doc-sub">Demo en vivo — variantes</div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">API JavaScript</div>
+      <h2 class="doc-sub">API JavaScript</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Lanza toasts desde tu código con <code class="dg-code">dgarz.toast()</code>.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>// Toast básico
 dgarz.toast("Cambios guardados.");
@@ -26,7 +26,7 @@ dgarz.toast("Revisa la conexión.",  { variant: "warning", duration: 5000 });
 dgarz.toast("No se pudo completar.", { variant: "danger" });
 dgarz.toast("Actualización disponible.", { variant: "info" });</pre></div>
 
-      <div class="doc-sub">Estructura HTML manual (sin JS)</div>
+      <h2 class="doc-sub">HTML sin JavaScript</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Sin JavaScript, escribe el marcado directamente con <code class="dg-code">.dg-toast</code> dentro de <code class="dg-code">.dg-toast-stack</code>, que los fija abajo a la derecha de la pantalla. Aquí lleva <code class="dg-code">.dg-static</code> para mostrarse dentro de la página; en tu sitio, quítala.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">

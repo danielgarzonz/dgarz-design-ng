@@ -107,7 +107,7 @@
   background:
     linear-gradient(135deg,
       color-mix(in oklab, var(--dg-accent-warm) 20%, #fff 80%),
-      color-mix(in oklab, #f0f5f7 88%, var(--dg-accent-warm) 12%)
+      color-mix(in oklab, #e7ecfc 88%, var(--dg-accent-warm) 12%)
     );
   box-shadow:
     0 12px 28px color-mix(in oklab, var(--dg-accent-warm) 12%, transparent),
@@ -121,7 +121,7 @@
     radial-gradient(circle at 50% 100%, color-mix(in oklab, var(--dg-accent-mint) 24%, transparent) 0, transparent 36%),
     linear-gradient(145deg,
       color-mix(in oklab, #fff 92%, var(--dg-accent-3) 8%),
-      color-mix(in oklab, #f0f5f7 72%, #fff 28%)
+      color-mix(in oklab, #e7ecfc 72%, #fff 28%)
     );
   box-shadow:
     0 12px 30px color-mix(in oklab, var(--dg-accent-2) 10%, transparent),

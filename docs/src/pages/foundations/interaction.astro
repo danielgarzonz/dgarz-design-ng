@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
 const pageContent = `
-  <div class="doc-sub">Cursor</div>
+  <h2 class="doc-sub">Cursor</h2>
   <p class="dg-muted dg-text-sm dg-mb-4">Cambia el cursor para indicar qué se puede hacer con un elemento.</p>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;div class="dg-cursor-pointer"&gt;...&lt;/div&gt;    &lt;!-- cursor: pointer --&gt;
 &lt;div class="dg-cursor-default"&gt;...&lt;/div&gt;    &lt;!-- cursor: default --&gt;
@@ -9,12 +9,12 @@ const pageContent = `
 &lt;div class="dg-cursor-grab"&gt;...&lt;/div&gt;       &lt;!-- cursor: grab --&gt;
 &lt;div class="dg-cursor-text"&gt;...&lt;/div&gt;       &lt;!-- cursor: text --&gt;</pre></div>
 
-  <div class="doc-sub">Pointer events</div>
+  <h2 class="doc-sub">Pointer events</h2>
   <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-pointer-events-none</code> hace que un elemento ignore los clics y <code class="dg-code">.dg-pointer-events-auto</code> los recupera.</p>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;div class="dg-pointer-events-none"&gt;...&lt;/div&gt;   &lt;!-- pointer-events: none --&gt;
 &lt;div class="dg-pointer-events-auto"&gt;...&lt;/div&gt;   &lt;!-- pointer-events: auto --&gt;</pre></div>
 
-  <div class="doc-sub">Opacidad</div>
+  <h2 class="doc-sub">Opacidad</h2>
   <p class="dg-muted dg-text-sm dg-mb-4">Ajusta la transparencia del elemento y de todo su contenido, de <code class="dg-code">.dg-opacity-0</code> a <code class="dg-code">.dg-opacity-100</code>.</p>
   <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -29,13 +29,13 @@ const pageContent = `
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-  <div class="doc-sub">User select</div>
+  <h2 class="doc-sub">User select</h2>
   <p class="dg-muted dg-text-sm dg-mb-4">Controla si el texto se puede seleccionar y cómo.</p>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;div class="dg-select-none"&gt;...&lt;/div&gt;   &lt;!-- user-select: none --&gt;
 &lt;div class="dg-select-all"&gt;...&lt;/div&gt;    &lt;!-- user-select: all --&gt;
 &lt;div class="dg-select-text"&gt;...&lt;/div&gt;   &lt;!-- user-select: text --&gt;</pre></div>
 
-  <div class="doc-sub">Transición</div>
+  <h2 class="doc-sub">Transición</h2>
   <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-transition</code> aplica la duración y el easing del sistema. Las variantes limitan qué propiedades se animan.</p>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;div class="dg-transition"&gt;...&lt;/div&gt;         &lt;!-- transition: all --dg-dur --dg-ease --&gt;
 &lt;div class="dg-transition-colors"&gt;...&lt;/div&gt;  &lt;!-- transition: color, background, border --&gt;
@@ -43,7 +43,7 @@ const pageContent = `
 &lt;div class="dg-transition-opacity"&gt;...&lt;/div&gt; &lt;!-- transition: opacity --&gt;
 &lt;div class="dg-transition-none"&gt;...&lt;/div&gt;    &lt;!-- transition: none --&gt;</pre></div>
 
-  <div class="doc-sub">Scroll behavior</div>
+  <h2 class="doc-sub">Scroll behavior</h2>
   <p class="dg-muted dg-text-sm dg-mb-4">Activa el desplazamiento suave y el scroll snap para carruseles o listas horizontales.</p>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;html class="dg-scroll-smooth"&gt;...&lt;/html&gt;   &lt;!-- scroll-behavior: smooth --&gt;
 &lt;div class="dg-scroll-snap-x"&gt;...&lt;/div&gt;     &lt;!-- scroll-snap-type: x mandatory (+ overflow-x: auto) --&gt;

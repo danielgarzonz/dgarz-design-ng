@@ -177,8 +177,22 @@
 .doc-color-role-section.is-text .doc-color-role-chip:nth-child(2) { font-size: var(--dg-text-lg); }
 .doc-color-role-section.is-text .doc-color-role-chip:nth-child(3) { font-size: var(--dg-text-2xl); letter-spacing: -0.03em; }
 .doc-color-role-section.is-text .doc-color-role-chip:nth-child(4) { font-size: var(--dg-text-3xl); letter-spacing: -0.04em; }
-/* Neutrals have only two samples: both large. */
-.doc-color-role-section.is-text .doc-color-role-group:first-child .doc-color-role-chip { font-size: var(--dg-text-2xl); letter-spacing: -0.03em; }
+/* The text chart comes in three blocks: neutrals, intense tones (base and
+   dark) and subtle tones (subtle and light), each under a small title. */
+.doc-text-blocks { display: grid; gap: var(--dg-space-8); }
+.doc-text-blocks .doc-color-role-title { margin: 0 0 var(--dg-space-4); }
+/* Neutrals: four samples in a row, all large. */
+.doc-color-role-section.is-text.is-neutral .doc-color-role-chips { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); row-gap: var(--dg-space-3); }
+.doc-color-role-section.is-text.is-neutral .doc-color-role-chip { justify-self: start; text-align: left; font-size: var(--dg-text-2xl); letter-spacing: -0.03em; }
+/* Intense: base large, dark larger. Subtle: subtle on its tag, light medium. */
+.doc-color-role-section.is-text.is-strong .doc-color-role-chip:nth-child(1) { font-size: var(--dg-text-2xl); letter-spacing: -0.03em; }
+.doc-color-role-section.is-text.is-strong .doc-color-role-chip:nth-child(2) { font-size: var(--dg-text-3xl); letter-spacing: -0.04em; }
+/* Subtle tones are close to the page color: the whole block sits on one
+   contrasting panel (black in light, white in dark), with no tag per sample. */
+.doc-color-role-section.is-text.is-soft { padding: var(--dg-space-6); background: var(--dg-text); }
+.doc-color-role-section.is-text.is-soft .doc-color-role-chips { background: transparent; }
+.doc-color-role-section.is-text.is-soft .doc-color-role-chip:nth-child(1) { font-size: var(--dg-text-lg); }
+.doc-color-role-section.is-text.is-soft .doc-color-role-chip:nth-child(2) { font-size: var(--dg-text-xl); }
 
 /* Subtle text tones are very light (dark in the dark theme): show them on a
    contrasting tag. The tag sets only the background, so the chip's dg-text-*
@@ -193,7 +207,20 @@
   font-weight: inherit;
 }
 
+/* Fixed colors (dg-text-black, dg-text-white) keep the same tag in both
+   themes: black always on a light tag, white always on a dark one. */
+.doc-chip-mark.is-light { background: #f6f6f7; }
+.doc-chip-mark.is-dark { background: #0b0b0c; }
+
 /* ---- Border color preview ------------------------------------ */
+
+/* ---- Full-screen layouts inside an example ------------------ */
+/* .doc-demo-screen: the example's frame stands in for the browser window, so
+   a layout made for the whole screen (.dg-app) is shown with its real markup
+   (the code to copy) at a demo height. Docs-only: nothing here is copied. */
+.doc-demo-screen { padding: 0; contain: paint; }
+.doc-demo-screen > .dg-app { min-height: 0; height: 260px; }
+.doc-demo-screen .dg-app-aside { height: 260px; }
 
 /* ---- Responsive --------------------------------------------- */
 @media (max-width: 991px) {
@@ -205,3 +232,16 @@
   
 }
 
+
+/* ---- Group title inside a long page ---------------------------- */
+/* Splits a page in parts (Flex: container, children). Bigger than a section
+   title, no number, with the section rule above. */
+.doc-group {
+  margin: var(--dg-space-9, 6rem) 0 var(--dg-space-2);
+  padding-top: var(--dg-space-4);
+  background: linear-gradient(var(--doc-rule-strong, var(--dg-border-strong)), var(--doc-rule-strong, var(--dg-border-strong))) top / 100% 2px no-repeat;
+  font-family: var(--doc-font-display); font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1;
+  color: var(--dg-text); text-wrap: balance;
+  scroll-margin-top: calc(var(--doc-header-offset) + var(--dg-space-5));
+}
+.doc-main > .doc-group:first-child, .doc-hero + .doc-group { margin-top: 0; }

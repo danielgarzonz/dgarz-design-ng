@@ -1,0 +1,91 @@
+---
+import Layout from "../../layouts/DocsLayout.astro";
+const pageContent = `
+  <h2 class="doc-sub" id="modo-oscuro">Modo oscuro</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Por defecto, sin atributo, el tema es claro. Con <code class="dg-code">data-theme="dark"</code> en <code class="dg-code">&lt;html&gt;</code> todo el sistema cambia: fondos, texto, bordes y componentes. No hace falta una clase por elemento.</p>
+  <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;html data-theme="dark"&gt;</pre></div>
+
+  <h2 class="doc-sub">Botón de tema</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Añade <code class="dg-code">data-dg-theme-toggle</code> a un botón. <code class="dg-code">dgarz.js</code> alterna el tema, lo guarda en el navegador y lo recupera en la próxima visita. Al cambiar, lanza el evento <code class="dg-code">dg:themechange</code> con el tema nuevo en <code class="dg-code">detail.theme</code>.</p>
+  <div class="doc-example">
+    <div class="doc-demo is-plain">
+      <button type="button" class="dg-btn dg-btn-secondary" data-dg-theme-toggle>Cambiar tema</button>
+    </div>
+    <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+  </div>
+  <div class="doc-code dg-mt-4" data-lang="js"><button class="cp">Copiar</button><pre>document.addEventListener("dg:themechange", (event) =&gt; {
+  console.log(event.detail.theme); // "dark" o "light"
+});</pre></div>
+
+  <h2 class="doc-sub">Seguir al sistema</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.js</code> recuerda lo que elige el usuario, pero no lee la preferencia del sistema. Para empezar en oscuro cuando el sistema lo está, pon este script en el <code class="dg-code">&lt;head&gt;</code>, antes del CSS. Si el usuario ya eligió un tema, se respeta su elección.</p>
+  <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;script&gt;
+  try {
+    if (!localStorage.getItem("dg-theme") &amp;&amp; matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (error) {}
+&lt;/script&gt;</pre></div>
+
+  <h2 class="doc-sub" id="estilo-de-esquinas">Estilo de esquinas</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Tres opciones para todo el framework. Por defecto (semi), 5px en las piezas pequeñas y 10px en el resto; <code class="dg-code">data-radius="full"</code> redondea con botones y campos de una línea en cápsula (el aspecto de dgarz design antes de la 1.3), y <code class="dg-code">data-radius="none"</code> deja todas las esquinas rectas. Elige una opción para ver el resultado y su código. El atributo se pone en <code class="dg-code">&lt;html&gt;</code> o en cualquier contenedor. Lo que es un círculo de verdad (avatares, el radio, spinners) sigue siendo un círculo en los tres. Las tablas también siguen el estilo; con <code class="dg-code">.dg-table-square</code> quedan rectas en cualquiera.</p>
+  <div class="doc-example">
+<div class="doc-demo is-plain">
+    <div class="dg-segmented dg-mb-5" data-doc-skip data-doc-switch="data-radius" role="group" aria-label="Estilo de esquinas">
+          <button type="button" class="is-active" data-value="" aria-pressed="true">Semi (por defecto)</button>
+          <button type="button" data-value="full" aria-pressed="false">Redondo</button>
+          <button type="button" data-value="none" aria-pressed="false">Recto</button>
+        </div>
+    <div data-doc-target class="dg-max-w-md">
+        <div class="dg-card"><div class="dg-card-body dg-stack dg-gap-3">
+          <span class="dg-badge dg-badge-info dg-self-start">Nuevo</span>
+          <input class="dg-input" placeholder="nombre@correo.com" aria-label="Correo">
+          <div class="dg-input-group"><input class="dg-input" placeholder="Buscar" aria-label="Buscar"><button type="button" class="dg-btn-primary">Ir</button></div>
+          <div class="dg-cluster">
+            <button type="button" class="dg-btn-primary">Guardar</button>
+            <label class="dg-check"><input type="checkbox" checked><span class="dg-check-box"></span> Sí</label>
+            <label class="dg-switch"><input type="checkbox" checked><span class="dg-switch-track"></span></label>
+          </div>
+        </div></div>
+    </div>
+  </div>
+  <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+  <h2 class="doc-sub">Solo en una parte</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">data-theme</code> y <code class="dg-code">data-radius</code> también funcionan en cualquier contenedor. Lo de dentro sigue ese tema y esas esquinas; el resto de la página no cambia.</p>
+  <div class="doc-example">
+    <div class="doc-demo is-plain">
+      <div class="dg-grid dg-grid-2 dg-gap-4">
+        <div class="dg-card"><div class="dg-card-body dg-stack dg-gap-3">
+          <p class="dg-fw-semi dg-m-0">Tema de la página</p>
+          <div class="dg-cluster"><button type="button" class="dg-btn-primary">Guardar</button><button type="button" class="dg-btn dg-btn-secondary">Cancelar</button></div>
+        </div></div>
+        <div class="dg-card" data-theme="dark" data-radius="full"><div class="dg-card-body dg-stack dg-gap-3">
+          <p class="dg-fw-semi dg-m-0">Oscuro y redondo</p>
+          <div class="dg-cluster"><button type="button" class="dg-btn-primary">Guardar</button><button type="button" class="dg-btn dg-btn-secondary">Cancelar</button></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+  </div>
+
+  <h2 class="doc-sub">Tus propios valores</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Sobrescribe los tokens en tu CSS, después de cargar el framework. dgarz design vive en capas de cascada, así que tu CSS gana sin <code class="dg-code">!important</code>. Pon en <code class="dg-code">[data-theme="dark"]</code> los valores que cambian en oscuro. La paleta completa, con los colores de estado, está en <a href="/foundations/color">Color</a>; todos los tokens, en <a href="/foundations/tokens">Tokens</a>.</p>
+  <div class="doc-code" data-lang="css"><button class="cp">Copiar</button><pre>/* mi-tema.css, cargado después de dgarz.css */
+:root {
+  --dg-primary: #0f766e;
+  --dg-on-primary: #ffffff;
+  --dg-radius: 6px;
+}
+
+[data-theme="dark"] {
+  --dg-primary: #2dd4bf;
+  --dg-on-primary: #0d0d0d;
+}</pre></div>
+`;
+---
+
+<Layout title="Tema" lead="Modo oscuro, estilo de esquinas y tus propios valores, con atributos en el HTML y tokens CSS." currentHref="/foundations/theme">
+  <Fragment set:html={pageContent} />
+</Layout>

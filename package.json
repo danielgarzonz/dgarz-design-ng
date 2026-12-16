@@ -24,10 +24,13 @@
     "verify:wrappers": "npm run build && node scripts/verify-wrappers.mjs",
     "verify:button-classes": "npm run verify:button-classes --workspace=core",
     "verify:glass": "npm run verify:glass --workspace=core",
+    "verify:forms": "npm run verify:forms --workspace=core",
     "check:size": "node core/scripts/check-size.mjs",
     "verify:classes": "node docs/scripts/verify-classes.mjs",
+    "verify:examples": "node docs/scripts/verify-examples.mjs",
+    "verify:forms:all": "npm run verify:forms:all --workspace=core",
     "verify:styles": "node docs/scripts/verify-styles.mjs",
-    "ci": "npm run build --workspace=core && npm test && npm run check:size && npm run verify:package && npm run verify:hydrate && npm run verify:glass && npm run verify:button-classes && node docs/scripts/copy-core.mjs && npm run build:docs:only && npm run verify:classes",
+    "ci": "npm run build --workspace=core && npm test && npm run check:size && npm run verify:package && npm run verify:hydrate && npm run verify:glass && npm run verify:button-classes && npm run verify:forms && node docs/scripts/copy-core.mjs && npm run build:docs:only && npm run verify:classes && npm run verify:examples",
     "build:docs:only": "npm run build --workspace=docs --ignore-scripts"
   },
   "devDependencies": {

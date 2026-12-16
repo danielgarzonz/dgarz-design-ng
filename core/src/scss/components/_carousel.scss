@@ -138,11 +138,10 @@
   color: #fff;
   pointer-events: none;
 }
-.dg-carousel-caption h3,
 .dg-carousel-caption p,
 .dg-carousel-caption .dg-eyebrow { color: rgba(255,255,255,.85); }
-.dg-carousel-caption h3 { color: #fff; }
-.dg-carousel-caption h3 { margin: 0 0 .35rem; font-size: var(--dg-text-xl); }
+/* Any heading level: the caption title is h2 or h3 depending on the page outline. */
+.dg-carousel-caption :is(h2, h3, h4) { margin: 0 0 .35rem; font-size: var(--dg-text-xl); color: #fff; }
 .dg-carousel-caption p { margin: 0; max-width: 44ch; }
 .dg-carousel-caption .dg-eyebrow {
   display: inline-block;

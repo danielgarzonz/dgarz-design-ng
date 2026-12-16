@@ -65,6 +65,16 @@ describe('dgarz-input', () => {
     expect(onInput).not.toHaveBeenCalled();
   });
 
+  it('reflects its name for form submission and survives partial ElementInternals', async () => {
+    const { element, input } = await fixture('label="Correo" name="email" required');
+    expect(element.getAttribute('name')).toBe('email');
+    element.name = 'mail';
+    await waitFor(() => expect(element.getAttribute('name')).toBe('mail'));
+    await userEvent.type(input, 'a');
+    element.value = 'b';
+    await waitFor(() => expect(input.value).toBe('b'));
+  });
+
   it('exposes a textbox role for assistive technology', async () => {
     const { element } = await fixture('label="Buscar" type="search"');
     expect(getByRole(element.shadowRoot! as unknown as HTMLElement, 'searchbox')).toBeTruthy();

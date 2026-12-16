@@ -1,6 +1,6 @@
 # Documentación de dgarz design
 
-La entrada principal es **[Introducción](http://192.168.100.6:4321/getting-started/intro)**, en la ruta `/getting-started/intro`.
+La entrada principal es **Introducción**, en la ruta `/getting-started/intro` (en local, `http://localhost:4321/getting-started/intro`).
 
 Desde la raíz del monorepositorio:
 
@@ -10,7 +10,7 @@ npm run build
 npm run dev:docs
 ```
 
-Astro escucha en todas las interfaces (`0.0.0.0`) en el puerto `4321`. El puerto es estricto: si está ocupado, falla en lugar de cambiar la dirección del catálogo. La dirección `192.168.100.6` corresponde al equipo de desarrollo en la red local; el servidor debe estar ejecutándose para acceder desde otros dispositivos.
+Astro escucha en todas las interfaces (`0.0.0.0`) en el puerto `4321`. El puerto es estricto: si está ocupado, falla en lugar de cambiar la dirección del catálogo. Para abrirlo desde otro dispositivo de la misma red, usa la IP local del equipo con ese puerto mientras el servidor esté en marcha.
 
 Los enlaces internos usan `/getting-started/intro`, por lo que también funcionan en localhost o en el dominio de despliegue. La portada `/` se conserva; sus accesos a documentación y el botón «Empezar» llevan a la introducción. Dentro del catálogo, el logo y «Inicio» regresan a esa misma entrada.
 

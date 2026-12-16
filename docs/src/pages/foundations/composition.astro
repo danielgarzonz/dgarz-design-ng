@@ -167,7 +167,7 @@ const examples = [
 
   {examples.map((example) => (
     <>
-      <div class="doc-sub" id={example.id}>{example.title}</div>
+      <h2 class="doc-sub" id={example.id}>{example.title}</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">{example.desc}</p>
       <div class="doc-example">
         <div class="doc-demo is-plain"><Fragment set:html={example.html} /></div>

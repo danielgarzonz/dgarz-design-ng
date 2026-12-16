@@ -1,24 +1,24 @@
 import { $all, openStack, target, trapFocus, FOCUSABLE } from './utils.js';
-import { openOverlay, closeOverlay, closestOverlay, wireModalResize, fitModalTitles } from './overlays.js';
+import { openOverlay, closeOverlay, closestOverlay, wireModalResize, fitModalTitles, isStatic } from './overlays.js';
 import { toast } from './toast.js';
 import { dgConfirm, dgAlert, dgPrompt } from './confirm.js';
 import { applySavedTheme, toggleTheme } from './theme.js';
 import { applySavedRadius, setRadius, toggleRadius, getRadius } from './radius.js';
-import { wireDropdown, closeAllMenus } from './dropdown.js';
+import { wireDropdown, closeAllMenus, closeOpenMenus } from './dropdown.js';
 import { wireTabs } from './tabs.js';
 import { wireAccordion } from './accordion.js';
 import { wireSortable, wireTableSelect } from './sortable.js';
 import { wirePureFloatField, wirePasswordToggle } from './forms.js';
 import { wireCollapse } from './collapse.js';
 import { wireCarousel } from './carousel.js';
-import { wirePopover } from './popover.js';
+import { wirePopover, closeAllPopovers } from './popover.js';
 import { wireSegmented } from './segmented.js';
 import { wireDock } from './dock.js';
 import { wireReorder } from './reorder.js';
 import { wireProgressBars } from './progress.js';
 import { wireReveal } from './reveal.js';
 import { wireSteps } from './steps.js';
-import { wireDatePicker } from './datepicker.js';
+import { wireDatePicker, setDatepickerText } from './datepicker.js';
 import { wireDropzone } from './fileupload.js';
 import { wireCombobox } from './combobox.js';
 import { wireMask, wireCurrency } from './mask.js';
@@ -38,7 +38,7 @@ function bindGlobal() {
     var bd = e.target;
     if (bd.classList && (bd.classList.contains("dg-modal-backdrop") || bd.classList.contains("dg-drawer-backdrop"))) {
       var top = openStack[openStack.length - 1];
-      if (top && (top.el === bd || top.backdrop === bd) && !top.el.hasAttribute("data-dg-static")) closeOverlay(top.el);
+      if (top && (top.el === bd || top.backdrop === bd) && !isStatic(top.el)) closeOverlay(top.el);
       return;
     }
     var tt = e.target.closest("[data-dg-theme-toggle]");
@@ -55,10 +55,16 @@ function bindGlobal() {
     closeAllMenus(true);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      if (openStack.length) {
+    // Escape closes the innermost thing first: a popover, then a menu, then
+    // the top overlay. Fields that use Escape themselves (combobox, date
+    // picker, cell editing) stop it before it gets here.
+    if (e.key === "Escape" && !e.defaultPrevented) {
+      var back = closeAllPopovers() || closeOpenMenus();
+      if (back) {
+        if (back.focus) back.focus({ preventScroll: true });
+      } else if (openStack.length) {
         var topEl = openStack[openStack.length - 1].el;
-        if (!topEl.hasAttribute("data-dg-static")) closeOverlay(topEl);
+        if (!isStatic(topEl)) closeOverlay(topEl);
       } else closeAllMenus(true);
     }
     var top = openStack[openStack.length - 1];
@@ -107,9 +113,14 @@ function init(ctx) {
   wireNavbars(ctx);
 }
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); });
-else init();
+// In the browser the page is wired as soon as it is ready. On the server
+// (SSR: Next.js, Nuxt, Astro) there is no document, so importing the package
+// does nothing until init() runs in the browser.
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); });
+  else init();
+}
 
-export { init, toast, openOverlay, closeOverlay, fitModalTitles, toggleTheme, setRadius, toggleRadius, getRadius, dgConfirm, dgAlert, dgPrompt };
+export { init, toast, openOverlay, closeOverlay, fitModalTitles, toggleTheme, setRadius, toggleRadius, getRadius, dgConfirm, dgAlert, dgPrompt, setDatepickerText };
 export function goTo(carousel, n) { carousel.__dgGoTo && carousel.__dgGoTo(n); }
-export default { init, toast, openOverlay, closeOverlay, fitModalTitles, toggleTheme, setRadius, toggleRadius, getRadius, goTo, dgConfirm, dgAlert, dgPrompt };
+export default { init, toast, openOverlay, closeOverlay, fitModalTitles, toggleTheme, setRadius, toggleRadius, getRadius, goTo, dgConfirm, dgAlert, dgPrompt, setDatepickerText };

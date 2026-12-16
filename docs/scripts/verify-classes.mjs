@@ -17,7 +17,7 @@ const { aliases: deprecated } = JSON.parse(readFileSync(join(root, 'core/src/dep
 // Classes that are hooks for JavaScript or docs-only markers, not styles.
 const hooks = /^dg-(js-|is-|has-)/;
 // Files where style="" is forbidden (designs and examples built from classes).
-const noStyle = [/src\/data\/heroes\.ts$/, /src\/pages\/fundamentos\/(composicion|escalas)\.astro$/];
+const noStyle = [/src\/data\/heroes\.ts$/, /src\/pages\/foundations\/(composition|scales)\.astro$/];
 
 const files = [];
 (function walk(dir) {

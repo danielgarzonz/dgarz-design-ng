@@ -344,6 +344,11 @@
 .dg-border-primary   { border-color: var(--dg-primary); }
 .dg-border-secondary { border-color: var(--dg-secondary); }
 .dg-border-transparent { border-color: transparent; }
+/* Neutral greys of the system. They only change the color: under the flat
+   presentation (dg.flat) most elements have no border, so pair them with a
+   component that keeps one (fields, .dg-btn-outline…) or with .dg-border. */
+.dg-border-subtle { border-color: var(--dg-border); }
+.dg-border-strong { border-color: var(--dg-border-strong); }
 .dg-border-0   { border: none; }
 .dg-border-top { border-top: 1px solid var(--dg-border); }
 .dg-border-bottom { border-bottom: 1px solid var(--dg-border); }

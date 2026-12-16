@@ -28,8 +28,8 @@
   padding: 0.72em 1.4em;
   border-radius: var(--dg-radius-pill);
   border: none;
-  background: var(--dg-solid);
-  color: var(--dg-on-solid);
+  background: var(--dg-primary);
+  color: var(--dg-on-primary);
   cursor: pointer;
   white-space: nowrap;
   transition: #{button.$transition};
@@ -61,9 +61,13 @@
   #{button.$selector}:is(:hover, :focus-visible) { transform: none; }
 }
 
-/* Solid — alias, idéntico al base */
-.dg-btn-solid, .dg-btn-primary { background: var(--dg-solid); color: var(--dg-on-solid); border-color: transparent; opacity: 1; }
-.dg-btn-solid:hover, .dg-btn-primary:hover { opacity: .82; box-shadow: var(--dg-shadow-1); }
+/* Primary: the brand blue, same as the base. */
+.dg-btn-primary { background: var(--dg-primary); color: var(--dg-on-primary); border-color: transparent; opacity: 1; }
+.dg-btn-primary:hover { opacity: .82; box-shadow: var(--dg-shadow-1); }
+/* Secondary: the ink pair, black in light and inverted in dark. .dg-btn-solid
+   is its older name. */
+.dg-btn-secondary, .dg-btn-solid { background: var(--dg-secondary); color: var(--dg-on-secondary); border-color: transparent; opacity: 1; }
+.dg-btn-secondary:hover, .dg-btn-solid:hover { opacity: .82; box-shadow: var(--dg-shadow-1); }
 
 /* Subtle — same shape as solids, cream/light fill of each tone; label black on light, light on dark (--dg-btn-ink). */
 #{button.$subtle-selector} {
@@ -82,14 +86,15 @@
   box-shadow: var(--dg-shadow-1);
 }
 
-/* Cancel actions keep a dark gray fill in both themes. */
-.dg-btn-cancel { background: #404040; color: #fff; border-color: transparent; }
-.dg-btn-cancel:hover { background: #525252; color: #fff; opacity: 1; box-shadow: none; }
+/* Cancel is the secondary action: the same ink fill as .dg-btn-secondary
+   (black in light, inverted in dark), in every context. */
+.dg-btn-cancel { background: var(--dg-secondary); color: var(--dg-on-secondary); border-color: transparent; }
+.dg-btn-cancel:hover { opacity: .82; box-shadow: var(--dg-shadow-1); }
 
 /* Outline — solid colored border, no fill; subtle fill only on hover. */
 #{button.$outline-selector} {
   background: transparent;
-  color: var(--dg-primary);
+  color: var(--dg-primary-ink, var(--dg-primary));
   border-width: 1.5px;
   border-style: solid;
   border-color: var(--dg-primary);
@@ -274,7 +279,7 @@
 @each $tone in success, warning, danger, info {
   .dg-btn-#{$tone}.is-glass { --dg-btn-glass-fill: var(--dg-#{$tone}); }
 }
-.dg-btn-cancel.is-glass { --dg-btn-glass-fill: #404040; }
+.dg-btn-cancel.is-glass { --dg-btn-glass-fill: var(--dg-secondary); }
 .dg-btn-subtle.is-glass { --dg-btn-glass-fill: var(--dg-primary-subtle); }
 @each $tone in primary, success, warning, danger, info {
   .dg-btn-subtle-#{$tone}.is-glass { --dg-btn-glass-fill: var(--dg-#{$tone}-subtle); }
@@ -304,7 +309,7 @@
 
 .dg-btn-gradient {
   /* The brand light: from the deep tone to the accent and the light at the
-     base (ink → slate → steel in light; steel → mist in dark). */
+     base (the blue into its lighter tints). */
   background: linear-gradient(180deg, var(--dg-accent-violet) 0%, var(--dg-accent) 62%, var(--dg-accent-2) 100%);
   color: var(--dg-on-accent);
   border-color: transparent;
@@ -313,7 +318,7 @@
 .dg-btn-gradient:hover { opacity: .92; }
 
 .dg-btn-gradient-warm {
-  background: linear-gradient(135deg, var(--dg-accent-warm), color-mix(in oklab, #f0f5f7 60%, var(--dg-accent-warm) 40%));
+  background: linear-gradient(135deg, var(--dg-accent-warm), color-mix(in oklab, #e7ecfc 60%, var(--dg-accent-warm) 40%));
   color: #0b0b0c;
   border-color: transparent;
   box-shadow: 0 12px 28px color-mix(in oklab, var(--dg-accent-warm) 24%, transparent);

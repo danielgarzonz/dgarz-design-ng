@@ -44,11 +44,21 @@ export function wireCarousel(el) {
     });
   }
 
-  function goTo(n) {
+  function syncDots(positions) {
+    dots.forEach(function (d, i) {
+      d.hidden = i >= positions;
+      d.classList.toggle("is-active", i === current);
+      d.setAttribute('aria-current', String(i === current));
+    });
+  }
+
+  // silent: re-layout only (window resize), no "dg:slide" for an unchanged slide.
+  function goTo(n, silent) {
     if (focus) {
       current = ((n % total) + total) % total;
       layoutFocus();
-      el.dispatchEvent(new CustomEvent("dg:slide", { detail: { index: current }, bubbles: true }));
+      syncDots(total);
+      if (!silent) el.dispatchEvent(new CustomEvent("dg:slide", { detail: { index: current }, bubbles: true }));
       return;
     }
     var visible = visibleCount();
@@ -63,12 +73,8 @@ export function wireCarousel(el) {
       it.setAttribute('role', 'group');
       it.setAttribute('aria-label', (i + 1) + ' de ' + total);
     });
-    dots.forEach(function (d, i) {
-      d.hidden = i >= positions;
-      d.classList.toggle("is-active", i === current);
-      d.setAttribute('aria-current', String(i === current));
-    });
-    el.dispatchEvent(new CustomEvent("dg:slide", { detail: { index: current }, bubbles: true }));
+    syncDots(positions);
+    if (!silent) el.dispatchEvent(new CustomEvent("dg:slide", { detail: { index: current }, bubbles: true }));
   }
 
   var prevBtn = $(".dg-carousel-prev", el);
@@ -121,9 +127,9 @@ export function wireCarousel(el) {
     motion.addEventListener('change', syncTimer);
     syncTimer();
   }
-  window.addEventListener('resize', function () { goTo(current); });
+  window.addEventListener('resize', function () { goTo(current, true); });
 
-  el.__dgGoTo = goTo;
+  el.__dgGoTo = function (n) { goTo(n); };
   if (focus) {
     // Entrance: every slide starts stacked in the center and then spreads out
     // to its place (slower transition while .is-entering is on).

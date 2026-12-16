@@ -1,5 +1,5 @@
 ---
-import { NAV, getPrevNext, type NavItem } from "../data/nav";
+import { NAV, TOP_NAV, getPrevNext, type NavItem } from "../data/nav";
 import SiteHeader from "../components/SiteHeader.astro";
 import iconSpriteRaw from "../../../core/src/icons/dgarz-icons.svg?raw";
 import "../styles/doc-patterns.css";
@@ -26,7 +26,10 @@ const activeGroup = NAV.find((g) => g.items.some((i) => i.href === currentHref))
 const pad = (n: number) => String(n).padStart(2, "0");
 const groupNumber = activeGroup ? NAV.indexOf(activeGroup) + 1 : 0;
 const pageIndex = activeGroup ? activeGroup.items.findIndex((i) => i.href === currentHref) + 1 : 0;
-const pageCode = activeGroup ? `${pad(groupNumber)}.${pad(pageIndex)}` : "";
+// Pages of the top bar (Alertas, Animaciones) are not part of the docs:
+// they carry no numbers (page code, headings, page index).
+const unnumbered = TOP_NAV.some((item) => item.href === currentHref);
+const pageCode = activeGroup && !unnumbered ? `${pad(groupNumber)}.${pad(pageIndex)}` : "";
 
 // Cambiar a CDN después de publicar a npm:
 // const CDN = `https://cdn.jsdelivr.net/npm/dgarz-design@1.0.0/dist`;
@@ -41,16 +44,15 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" id="docThemeColor" />
+  <meta name="theme-color" content="#fafafa" id="docThemeColor" />
   <title>{title} — dgarz design</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600,601&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@1&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400i&display=swap" rel="stylesheet" />
   <!-- Layer order declared before the framework CSS. The framework layers are
        nested under one "dg" layer (dg.reset … dg.flat); a sublayer dg.docs sits
        between components and utilities, so a utility on a docs block (e.g.
@@ -63,10 +65,10 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
     /* Swiss editorial: one grid, one typeface family, one accent, hairline rules. */
     :root {
       /* Identity colors live in styles/swiss.css (shared with the landing). */
-      --doc-page-bg: #ffffff;
+      --doc-page-bg: #fafafa;
       --doc-panel-bg: #ffffff;
       --doc-demo-bg: #ffffff;
-      --doc-accent: #354b60;
+      --doc-accent: #3b5fe6;
       /* Lines are subtle, like every border of dgarz design; section openers
          keep their weight through thickness (2px), not color. */
       --doc-rule: color-mix(in oklab, var(--dg-text) 10%, transparent);
@@ -74,10 +76,10 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
       --doc-gutter: var(--dg-space-5);
     }
     [data-theme="dark"] {
-      --doc-page-bg: #000000;
-      --doc-panel-bg: #0d0b09;
-      --doc-demo-bg: #000000;
-      --doc-accent: #b8d0de;
+      --doc-page-bg: #0d0d0d;
+      --doc-panel-bg: #141414;
+      --doc-demo-bg: #0d0d0d;
+      --doc-accent: #3b5fe6;
     }
     body { --doc-header-offset: 60px; overflow-x: hidden; padding-top: 60px; background: var(--doc-page-bg); --dg-control-bg: var(--doc-page-bg); }
     body:has(.pub-nav.is-hidden) { --doc-header-offset: 0px; }
@@ -127,7 +129,7 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
     .doc-nav-label:first-child { margin-top: 0; }
     /* Groups are separated by space, not by rules. */
     .doc-sidebar > div + div { margin-top: var(--dg-space-7); }
-    .doc-nav-num { font-family: var(--dg-font-mono); font-weight: var(--dg-weight-normal); letter-spacing: 0; color: var(--doc-accent); }
+    .doc-nav-num { font-family: var(--dg-font-mono); font-weight: var(--dg-weight-normal); letter-spacing: 0; color: var(--doc-accent-text); }
     .doc-nav a {
       position: relative; display: block;
       padding: 0.32em 0 0.32em calc(2ch + var(--dg-space-3));
@@ -146,6 +148,11 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
 
     /* ---- main ---- */
     .doc-main { padding: 0 0 var(--dg-space-8); min-width: 0; counter-reset: doc-sub; }
+    /* Pages outside the docs: headings and their index without numbers. */
+    .doc-main.is-unnumbered .doc-sub { grid-template-columns: 1fr; }
+    .doc-main.is-unnumbered .doc-sub::before, .doc-main.is-unnumbered .doc-toc li::before { content: none; }
+    .doc-main.is-unnumbered .doc-sub + p { padding-left: 0; }
+    .doc-main.is-unnumbered .doc-toc li { grid-template-columns: 1fr; }
 
     /* ---- page header: kicker rule, display title, lead + metadata ---- */
     .doc-hero {
@@ -160,13 +167,17 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
       font-size: var(--dg-text-xs); font-weight: var(--dg-weight-semi);
       text-transform: uppercase; letter-spacing: 0.12em; color: var(--dg-text);
     }
-    .doc-hero-code { font-family: var(--dg-font-mono); font-weight: var(--dg-weight-normal); letter-spacing: 0; color: var(--doc-accent); }
+    .doc-hero-code { font-family: var(--dg-font-mono); font-weight: var(--dg-weight-normal); letter-spacing: 0; color: var(--doc-accent-text); }
     .doc-hero-tag { margin: 0; padding: 0; background: none; }
+    /* Headings written in the page text use the docs display face too;
+       the ones inside demos keep the framework's own fonts. */
+    .doc-main :is(h2, h3):not(.doc-sub, .doc-demo *, .doc-example *, .doc-code *) {
+      font-family: var(--doc-font-display); font-weight: 700; letter-spacing: var(--doc-display-ls); font-synthesis: none;
+    }
     .doc-hero-title {
-      font-family: var(--dg-font-sans);
-      font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5.75rem);
-      font-weight: var(--dg-weight-bold);
-      letter-spacing: -0.045em;
+      font-family: var(--doc-font-display); font-weight: 700; font-synthesis: none;
+      font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+      letter-spacing: var(--doc-display-ls);
       line-height: 0.95;
       color: var(--dg-text);
       text-wrap: balance;
@@ -256,8 +267,9 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
     .doc-sub {
       counter-increment: doc-sub;
       display: grid; grid-template-columns: 3.25rem 1fr; align-items: baseline;
-      font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem); font-weight: var(--dg-weight-semi);
-      line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance;
+      font-family: var(--doc-font-display); font-weight: 700; font-synthesis: none;
+      font-size: clamp(1.3rem, 1.05rem + 0.6vw, 1.65rem);
+      line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance;
       color: var(--dg-text);
       margin: var(--dg-space-8) 0 var(--dg-space-3);
       padding-top: var(--dg-space-4);
@@ -267,7 +279,7 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
     .doc-sub::before {
       content: counter(doc-sub, decimal-leading-zero);
       font-family: var(--dg-font-mono); font-size: var(--dg-text-sm); font-weight: var(--dg-weight-normal);
-      letter-spacing: 0; color: var(--doc-accent);
+      letter-spacing: 0; color: var(--doc-accent-text);
     }
     /* The text right under a heading lines up with the heading text, not the number. */
     .doc-sub + p { padding-left: 3.25rem; }
@@ -314,10 +326,18 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
       background: none; padding: 0;
     }
     .doc-main .dg-callout:not(.doc-demo *, .doc-example *) .dg-callout-title {
-      color: var(--doc-accent); font-size: var(--dg-text-xs); font-weight: var(--dg-weight-semi);
+      color: var(--doc-accent-text); font-size: var(--dg-text-xs); font-weight: var(--dg-weight-semi);
       text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: var(--dg-space-2);
     }
     .doc-main .dg-callout:not(.doc-demo *, .doc-example *) :is(a, code, strong) { color: var(--dg-text); }
+    /* Links inside the docs text: underlined, so they read as links without
+       relying on color (WCAG 1.4.1). Demos and examples keep the framework's own. */
+    .doc-main :is(p, li, td, dd) a:not([class]):not(.doc-demo *, .doc-example *, .doc-code *) {
+      color: var(--dg-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+      text-decoration-color: color-mix(in oklab, var(--dg-text) 35%, transparent);
+      transition: text-decoration-color var(--dg-dur) var(--dg-ease), color var(--dg-dur) var(--dg-ease);
+    }
+    .doc-main :is(p, li, td, dd) a:not([class]):not(.doc-demo *, .doc-example *, .doc-code *):hover { color: var(--doc-accent-text); text-decoration-color: currentColor; }
     .doc-main .dg-card:not(.doc-demo *, .doc-example *, [data-doc-scope] *) { border-radius: 0; }
     .doc-demo {
       border-radius: 0;
@@ -326,7 +346,7 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
       outline: 1px solid var(--doc-demo-line); outline-offset: -1px;
     }
     .doc-demo.is-plain { background-image: none; }
-    /* Glass demos sit on the brand light: frost glowing from the left into
+    /* Glass demos sit on the brand light: cloud glowing from the left into
        ink, so each glass shows its blur and tint. It is an "image", so it
        stays the same in both themes. */
     .doc-demo.glass-stage {
@@ -358,10 +378,11 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
     .doc-prevnext a.next { grid-column: 2; text-align: right; align-items: flex-end; }
     .doc-prevnext-dir { font-size: var(--dg-text-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--dg-text-faint); transition: color var(--dg-dur) var(--dg-ease); }
     .doc-prevnext .name {
-      font-size: clamp(1.4rem, 1rem + 1.4vw, 2.25rem); font-weight: var(--dg-weight-semi);
-      letter-spacing: -0.03em; line-height: 1.05; overflow-wrap: anywhere;
+      font-family: var(--doc-font-display); font-weight: 700; font-synthesis: none;
+      font-size: clamp(1.4rem, 1rem + 1.4vw, 2.25rem);
+      letter-spacing: var(--doc-display-ls); line-height: 1.05; overflow-wrap: anywhere;
     }
-    .doc-prevnext a:hover .doc-prevnext-dir { color: var(--doc-accent); }
+    .doc-prevnext a:hover .doc-prevnext-dir { color: var(--doc-accent-text); }
     .doc-prevnext a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
     /* ---- theme toggle ---- */
@@ -521,7 +542,7 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
   </script>
 
   <!-- Main -->
-  <main class="doc-main">
+  <main class:list={["doc-main", unnumbered && "is-unnumbered"]}>
     <!-- Hero -->
     <header class="doc-hero" data-dg-no-reveal>
       <div class="doc-hero-kicker">
@@ -714,19 +735,43 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
     return `${indent}${openTag}\n${children.join('\n')}\n${indent}</${tag}>`;
   }
 
+  // data-code-include="#id …" on a .doc-code adds those elements (e.g. the
+  // modal a demo button opens, which lives elsewhere on the page) after the
+  // demo's own markup. They are copied now, before dgarz.js wires them, so the
+  // code shows the markup to write, not the attributes the script adds.
+  function codeMarkup(codeBlock: HTMLElement) {
+    const demo = codeBlock.previousElementSibling as HTMLElement | null;
+    const parts: string[] = [];
+    // data-code-own="none": the demo is only a stage (e.g. a width preview);
+    // the code is just the included elements.
+    if (demo && codeBlock.dataset.codeOwn !== 'none') {
+      const own = Array.from(demo.childNodes).map((node) => serializeDemoNode(node, 0)).filter(Boolean).join('\n\n');
+      if (own) parts.push(own);
+    }
+    const included: HTMLElement[] = (codeBlock as any).__docIncluded || [];
+    included.forEach((el) => parts.push(serializeDemoNode(el, 0)));
+    return parts.join('\n\n');
+  }
+
   function syncExampleCodeBlocks() {
     document.querySelectorAll<HTMLElement>('.doc-demo + .doc-code').forEach((codeBlock) => {
       if (codeBlock.dataset.codeSource === 'manual') return;
 
-      const demo = codeBlock.previousElementSibling as HTMLElement | null;
       const pre = codeBlock.querySelector('pre');
-      if (!demo || !pre) return;
+      if (!pre) return;
 
-      const markup = Array.from(demo.childNodes)
-        .map((node) => serializeDemoNode(node, 0))
-        .filter(Boolean)
-        .join('\n\n');
+      const include = codeBlock.dataset.codeInclude;
+      if (include) {
+        (codeBlock as any).__docIncluded = include.split(/\s+/).filter(Boolean).map((sel) => {
+          const el = document.querySelector(sel);
+          // Reported (the docs checks fail on console errors), not thrown:
+          // the rest of the page's scripts must still run.
+          if (!el) console.error(`data-code-include: ${sel} not found`);
+          return el ? el.cloneNode(true) : null;
+        }).filter(Boolean);
+      }
 
+      const markup = codeMarkup(codeBlock);
       if (markup && !pre.textContent.trim()) {
         pre.textContent = markup;
       }
@@ -738,6 +783,18 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
   // change to its demo (see [data-doc-switch] below).
   (window as any).__docSerializeDemo = (demo: HTMLElement) => Array.from(demo.childNodes)
     .map((node) => serializeDemoNode(node, 0)).filter(Boolean).join('\n\n');
+  // For pages that change their examples live (e.g. solid ↔ glass modals):
+  // applies the same change to the included copies and returns the blocks
+  // whose code must be shown again, with their new markup.
+  (window as any).__docUpdateIncluded = (change: (el: HTMLElement) => void) => {
+    const updated: { block: HTMLElement; markup: string }[] = [];
+    document.querySelectorAll<HTMLElement>('.doc-code[data-code-include]').forEach((block) => {
+      const included: HTMLElement[] = (block as any).__docIncluded || [];
+      included.forEach(change);
+      updated.push({ block, markup: codeMarkup(block) });
+    });
+    return updated;
+  };
 
   // Copy buttons. navigator.clipboard only exists on secure origins (HTTPS or
   // localhost); opened from a phone over the LAN (http://192.168.x.x) it is
@@ -794,6 +851,19 @@ const jsHref  = import.meta.env.DEV ? "/__core/dgarz.js" : "/dist/dgarz.js";
   });
 
   Prism.highlightAll();
+
+  // Shows again the code of examples whose included markup changed (see
+  // __docUpdateIncluded), highlighted.
+  (window as any).__docRefreshIncluded = (change: (el: HTMLElement) => void) => {
+    const update = (window as any).__docUpdateIncluded;
+    if (!update) return;
+    update(change).forEach(({ block, markup }: { block: HTMLElement; markup: string }) => {
+      const code = block.querySelector<HTMLElement>('pre code');
+      if (!code) return;
+      code.textContent = markup;
+      Prism.highlightElement(code);
+    });
+  };
 
   // Live variants: a .dg-segmented with data-doc-switch="<attribute>" and
   // buttons with data-value sets that attribute on the [data-doc-target] of

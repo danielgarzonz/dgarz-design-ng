@@ -8,8 +8,8 @@
 <html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=block" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501&display=block" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=block" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../../public/dist/dgarz.full.min.css" />
   <style>
     body { margin: 0; padding: 24px; background: #0b0b0c; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
@@ -32,98 +32,162 @@
     .ws-small { font-size: 10px; }
     .ws .dg-btn { font-size: 11px; }
 
-    /* ---- Illustrations (stand-ins for photography) ---- */
-    .ws-art { position: relative; overflow: hidden; }
-    .art-arch { height: 200px; background: linear-gradient(180deg, #efe6da, #d8c6ae); }
-    .art-arch .sun { position: absolute; width: 54px; height: 54px; border-radius: 50%; right: 34px; top: 26px; background: radial-gradient(circle at 35% 35%, #ffd9a8, #f08a3e); }
-    .art-arch .arch { position: absolute; left: 50%; bottom: 0; width: 46%; height: 78%; transform: translateX(-50%); border-radius: 999px 999px 0 0; background: linear-gradient(180deg, #6b3f2a, #2c1810); }
-    .art-arch .arch::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 42%; height: 58%; transform: translateX(-50%); border-radius: 999px 999px 0 0; background: linear-gradient(180deg, #f6d7b0, #e6a96b); }
-    .art-arch .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #b89a7a; }
-    .art-event { height: 220px; display: grid; place-items: center;
-      background: radial-gradient(circle at 75% 25%, #8e7dff 0, transparent 46%), radial-gradient(circle at 20% 80%, #22c55e 0, transparent 46%), linear-gradient(135deg, #0f1a2e, #247cff); }
-    .art-bottle { height: 230px; background: radial-gradient(ellipse at 50% 30%, #f3f1ec, #dcd8cf); }
-    .art-bottle .shadow { position: absolute; left: 50%; bottom: 26px; width: 110px; height: 16px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .28), transparent); }
-    .art-bottle .glass { position: absolute; left: 50%; bottom: 32px; width: 74px; height: 128px; transform: translateX(-50%); border-radius: 16px 16px 12px 12px;
-      background: linear-gradient(90deg, rgb(255 255 255 / .0) 0 14%, rgb(255 255 255 / .35) 18% 24%, rgb(255 255 255 / 0) 30%), linear-gradient(180deg, #e3a157, #a8501b 70%, #7a3410); }
-    .art-bottle .neck { position: absolute; left: 50%; bottom: 158px; width: 28px; height: 14px; transform: translateX(-50%); background: linear-gradient(90deg, #9aa0a6, #e4e7ea 45%, #8a9096); }
-    .art-bottle .cap { position: absolute; left: 50%; bottom: 170px; width: 38px; height: 30px; transform: translateX(-50%); border-radius: 6px 6px 3px 3px; background: linear-gradient(90deg, #1c1c1f, #4a4a50 45%, #121214); }
-    .art-bottle .label { position: absolute; left: 50%; bottom: 70px; width: 50px; height: 34px; transform: translateX(-50%); border-radius: 3px; background: rgb(255 255 255 / .88); display: grid; place-items: center; font: 600 7px/1.2 var(--dg-font-sans); color: #2c1810; letter-spacing: .08em; }
-    .art-spheres { height: 120px; background: linear-gradient(135deg, #5b8f8a, #2f5d5a); }
-    .art-spheres i { position: absolute; border-radius: 50%; }
-    .art-spheres i:nth-child(1) { width: 92px; height: 92px; left: 18px; top: 16px; background: radial-gradient(circle at 32% 30%, #f5e9dc, #c98f6a 55%, #6b3a22); }
-    .art-spheres i:nth-child(2) { width: 56px; height: 56px; left: 128px; top: 46px; background: radial-gradient(circle at 32% 30%, #ffffff, #b9c3c7 55%, #4d5a5e); }
-    .art-spheres i:nth-child(3) { width: 74px; height: 74px; right: 22px; top: 8px; background: radial-gradient(circle at 32% 30%, #ffe0a3, #e0892b 55%, #7a3a0c); }
+    /* ---- Photos ---- */
+    /* Photos live in showcase/art/ (renamed copies of the images the user chose). */
+    .ws-photo { display: block; width: 100%; object-fit: cover; }
+    .ws-hero { position: relative; overflow: hidden; color: #fff; }
+    .ws-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ws-hero > :not(img) { position: relative; z-index: 2; }
+    .ws-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .ws-hero :is(h1, .ws-brand, .ws-brand-serif) { color: #fff; }
 
-    /* ---- Per-site details ---- */
-    .ws-rows { display: grid; grid-template-columns: 1.4fr 1fr; row-gap: 6px; column-gap: 12px; font-size: 10px; }
-    .ws-rows b { font-weight: 600; }
-    .ws-price { display: flex; justify-content: space-between; align-items: baseline; }
-    .ws-price strong { font-size: 13px; font-weight: 600; }
+    /* ---- Shared details ---- */
+    .ws-price { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .ws-price strong { font-size: 14px; font-weight: 600; }
     .ws .dg-segmented { gap: 14px; }
     .ws .dg-segmented button { font-size: 10px; }
     .ws .dg-tab { font-size: 10px; padding: .5em .9em; }
+    .ws .dg-badge { font-size: 9px; }
+    .ws .dg-input { font-size: 11px; padding: .6em .9em; }
+    .ws .dg-avatar { width: 24px; height: 24px; font-size: 8px; }
+    .ws-bag { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; }
+
+    /* 01 · Studio: photo cover + project grid */
+    .st-hero { height: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+    .st-hero::before { background: linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / .05) 30%, rgb(0 0 0 / .1) 45%, rgb(0 0 0 / .72)); }
+    .st-hero > img { object-position: 50% 60%; }
+    .st-hero .ws-links { color: rgb(255 255 255 / .8); }
+    .st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+    .st-grid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--dg-radius-sm); }
+    .st-grid b { display: block; margin-top: 6px; font-weight: 600; }
+
+    /* 02 · Event (dark): full-bleed photo + ticket list */
+    .ev-hero { height: 330px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ev-hero::before { background: linear-gradient(180deg, rgb(0 0 0 / .1) 30%, var(--dg-paper)); }
+    .ev-hero > img { object-position: 50% 35%; }
+    .ev-title { font-size: 64px; color: #fff; }
+    .ev-count { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--dg-border); }
+    .ev-count > div { background: var(--dg-paper); padding: 8px 0; text-align: center; }
+    .ev-count b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+    .ev-ticket { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: var(--dg-radius); background: var(--dg-surface-2); }
+    .ev-ticket.is-active { background: var(--dg-primary); color: #fff; }
+    .ev-ticket.is-active .ws-muted { color: rgb(255 255 255 / .75); }
+    .ev-ticket b { font-weight: 600; }
+
+    /* 03 · Shop: gallery + accordion */
+    .sh-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .sh-thumbs img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--dg-radius-sm); opacity: .55; }
+    .sh-thumbs img.is-active { opacity: 1; }
+    .ws .dg-rating { font-size: 12px; }
+    .ws .dg-accordion-trigger { font-size: 11px; padding: 10px 12px; }
+    .ws .dg-accordion-content { font-size: 10px; padding: 0 12px 10px; }
+    .ws .dg-accordion-chevron { width: 12px; height: 12px; }
+
+    /* 04 · Dashboard (dark): stats, bars and activity */
     .ws-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .ws-stat { padding: 10px; border-radius: var(--dg-radius); background: var(--dg-surface-2); }
     .ws-stat b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-    .ws-avatar { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e7d3c3, #9b6b52); }
-    .ws-bag { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; }
-    .ws .dg-badge { font-size: 9px; }
-    .ws .dg-input { font-size: 11px; padding: .6em .9em; }
-    .ws-footer { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 9px; color: var(--dg-text-muted); background: var(--dg-surface-2); }
+    .pl-chart { padding: 12px 10px 8px; border-radius: var(--dg-radius); background: var(--dg-surface-2); }
+    .pl-bars { display: flex; align-items: flex-end; gap: 6px; height: 72px; }
+    .pl-bars span { flex: 1; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--dg-text) 22%, transparent); }
+    .pl-bars span.is-active { background: var(--dg-primary); }
+    .pl-days { display: flex; gap: 6px; margin-top: 6px; font-size: 8px; color: var(--dg-text-muted); }
+    .pl-days span { flex: 1; text-align: center; }
+    .pl-row { display: flex; align-items: center; gap: 8px; }
+    .pl-row > div { flex: 1; min-width: 0; line-height: 1.3; }
+
+    /* 05 · Magazine: pure typography */
+    .mg { background: var(--dg-surface-2); }
+    .mg-title { font-size: 46px; line-height: .9; }
+    .mg-line { height: 1px; background: var(--dg-text); }
+    .mg-cols { column-count: 2; column-gap: 14px; font-size: 9.5px; line-height: 1.55; text-align: left; hyphens: auto; }
+    .mg-cols p { margin: 0 0 8px; }
+    .mg-cols p:first-child::first-letter { float: left; margin: 2px 5px 0 0; font-family: var(--dg-font-serif); font-size: 38px; line-height: .8; }
+    .mg-quote { margin: 0; padding: 12px 0; font-family: var(--dg-font-serif); font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; }
+    .mg-fig { margin: 0; }
+    .mg-fig img { display: block; width: 100%; height: 110px; object-fit: cover; object-position: 50% 40%; }
+    .mg-fig figcaption { margin-top: 5px; font-size: 8.5px; color: var(--dg-text-muted); }
+
+    /* 06 · Newsletter: brand blue surface */
+    .nl { background: var(--dg-primary); color: #fff; }
+    .nl .ws-muted { color: rgb(255 255 255 / .72); }
+    .nl-title { font-size: 40px; color: #fff; }
+    .nl .dg-input { background: #fff; color: #111; }
+    .nl .dg-check { color: #fff; --dg-switch-on: #111; }
+    .nl-issues { display: grid; gap: 0; }
+    .nl-issues > div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; background: linear-gradient(rgb(255 255 255 / .28), rgb(255 255 255 / .28)) top / 100% 1px no-repeat; font-size: 10px; }
+    .ws-footer { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 9px; }
   </style>
 </head>
 <body>
 
-<!-- 01 · Architecture studio -->
+<!-- 01 · Architecture studio: photo cover, project grid -->
 <article data-poster="01-estudio" class="ws">
-  <header class="ws-nav"><span class="ws-brand-serif">Estudio Norte</span><span class="ws-links"><span>Proyectos</span><span>Estudio</span></span></header>
-  <div class="ws-pad">
-    <p class="ws-kicker"><span class="ws-rule"></span> Arquitectura residencial</p>
-    <h1 class="ws-serif" style="font-size: 38px">Espacios que <em>respiran.</em></h1>
-    <p class="ws-muted dg-mt-3">Casas de luz natural, materiales honestos y silencio.</p>
+  <div class="ws-hero st-hero">
+    <img src="art/estudio-sala-luz-calida.jpg" alt="">
+    <header class="ws-nav"><span class="ws-brand-serif">Estudio Norte</span><span class="ws-links"><span>Proyectos</span><span>Estudio</span></span></header>
+    <div class="ws-pad">
+      <h1 class="ws-serif" style="font-size: 40px">Espacios que <em>respiran.</em></h1>
+      <p class="dg-mt-2" style="opacity: .85">Casas de luz natural y materiales honestos.</p>
+    </div>
   </div>
-  <div class="ws-art art-arch"><span class="sun"></span><span class="arch"></span><span class="floor"></span></div>
   <div class="ws-pad dg-mt-4">
-    <div class="ws-rows">
-      <b>Proyecto</b><b>Ciudad</b>
-      <span>Casa Lumen</span><span class="ws-muted">Oaxaca</span>
-      <span>Patio Gris</span><span class="ws-muted">Lisboa</span>
-      <span>Torre Calma</span><span class="ws-muted">Bogotá</span>
+    <p class="ws-kicker"><span class="ws-rule"></span> Proyectos recientes</p>
+    <div class="st-grid">
+      <div><img src="art/revista-sala-lampara.jpg" alt="" style="object-position: 40% 50%"><b>Casa Lumen</b><span class="ws-muted">Oaxaca — 2025</span></div>
+      <div><img src="art/tienda-mesa-baja.jpg" alt="" style="object-position: 70% 50%"><b>Patio Gris</b><span class="ws-muted">Lisboa — 2024</span></div>
     </div>
   </div>
 </article>
 
-<!-- 02 · Design conference -->
-<article data-poster="02-evento" class="ws">
-  <header class="ws-nav"><span class="ws-brand">Forma '26</span><span class="ws-burger"></span></header>
-  <div class="ws-pad">
-    <p class="ws-kicker">Conferencia <span class="ws-rule"></span> CDMX</p>
-    <h1 class="ws-display" style="font-size: 46px">Diseño<br>sin<br>ruido</h1>
-    <p class="ws-muted dg-mt-3">12—13 marzo • 18 charlas</p>
-  </div>
-  <div class="ws-art art-event">
-    <div class="dg-stack dg-gap-3" style="align-items: center">
-      <span class="dg-badge dg-badge-info is-glass">Últimos lugares</span>
-      <button type="button" class="dg-btn dg-btn-primary is-glass">Reservar lugar</button>
+<!-- 02 · Tennis event (dark): full-bleed photo, countdown, tickets -->
+<article data-poster="02-evento" class="ws" data-theme="dark">
+  <div class="ws-hero ev-hero">
+    <img src="art/evento-tenis-movimiento.jpg" alt="">
+    <header class="ws-nav"><span class="ws-brand" style="color: #fff">Forma '26</span><span class="dg-badge dg-badge-info is-glass">Últimos lugares</span></header>
+    <div class="ws-pad">
+      <p class="ws-kicker" style="color: rgb(255 255 255 / .8)">Torneo <span class="ws-rule"></span> CDMX</p>
+      <h1 class="ws-display ev-title">Juego<br>sin pausa</h1>
     </div>
+  </div>
+  <div class="ws-pad dg-stack dg-gap-3">
+    <div class="ev-count"><div><b>12</b><span class="ws-muted ws-small">días</span></div><div><b>04</b><span class="ws-muted ws-small">horas</span></div><div><b>32</b><span class="ws-muted ws-small">jugadores</span></div></div>
+    <div class="dg-stack dg-gap-2">
+      <div class="ev-ticket"><div><b>General</b><br><span class="ws-muted">Un día, gradas</span></div><b>$480</b></div>
+      <div class="ev-ticket is-active"><div><b>Pase 2 días</b><br><span class="ws-muted">12 y 13 de marzo</span></div><b>$820</b></div>
+      <div class="ev-ticket"><div><b>VIP</b><br><span class="ws-muted">Palco y sala</span></div><b>$2 100</b></div>
+    </div>
+    <button type="button" class="dg-btn dg-btn-primary dg-btn-block">Comprar entrada</button>
   </div>
 </article>
 
-<!-- 03 · Product page -->
+<!-- 03 · Product page: gallery, rating, accordion -->
 <article data-poster="03-tienda" class="ws">
   <header class="ws-nav"><span class="ws-brand">Atelier Mono</span><span class="ws-bag">Bolsa <span class="dg-badge dg-badge-solid">2</span></span></header>
-  <div class="ws-art art-bottle"><span class="shadow"></span><span class="glass"></span><span class="label">SÉRUM 02</span><span class="neck"></span><span class="cap"></span></div>
-  <div class="ws-pad dg-mt-4 dg-stack dg-gap-3">
-    <div class="ws-price"><span class="ws-serif" style="font-size: 20px">Sérum 02 — Ámbar</span><strong>$640</strong></div>
-    <div class="dg-segmented"><button type="button">30 ml</button><button type="button" class="is-active">50 ml</button><button type="button">100 ml</button></div>
+  <div class="ws-pad dg-stack dg-gap-2">
+    <img class="ws-photo" src="art/tienda-mesa-baja.jpg" alt="" style="height: 210px; object-position: 30% 70%; border-radius: var(--dg-radius)">
+    <div class="sh-thumbs">
+      <img class="is-active" src="art/tienda-mesa-baja.jpg" alt="" style="object-position: 30% 70%">
+      <img src="art/tienda-mesa-baja.jpg" alt="" style="object-position: 80% 30%">
+      <img src="art/estudio-sala-luz-calida.jpg" alt="" style="object-position: 50% 80%">
+      <img src="art/revista-sala-lampara.jpg" alt="" style="object-position: 30% 60%">
+    </div>
+  </div>
+  <div class="ws-pad dg-stack dg-gap-3">
+    <div class="dg-flex dg-items-center dg-gap-2"><div class="dg-rating" role="img" aria-label="5 de 5 estrellas"><input type="radio" id="rt1" name="rt" value="1" disabled><label for="rt1"></label><input type="radio" id="rt2" name="rt" value="2" disabled><label for="rt2"></label><input type="radio" id="rt3" name="rt" value="3" disabled><label for="rt3"></label><input type="radio" id="rt4" name="rt" value="4" disabled><label for="rt4"></label><input type="radio" id="rt5" name="rt" value="5" disabled checked><label for="rt5"></label></div><span class="ws-muted ws-small">4.9 · 126 reseñas</span></div>
+    <div class="ws-price"><span class="ws-serif" style="font-size: 22px">Mesa Plano</span><strong>$12 400</strong></div>
+    <div class="dg-segmented"><button type="button">80 cm</button><button type="button" class="is-active">100 cm</button><button type="button">120 cm</button></div>
     <button type="button" class="dg-btn dg-btn-primary dg-btn-block">Añadir a la bolsa</button>
-    <div class="dg-cluster"><span class="dg-badge dg-badge-success">Vegano</span><span class="dg-badge">Envío gratis</span></div>
+    <div class="dg-accordion dg-accordion-muted">
+      <div class="dg-accordion-item is-open"><button class="dg-accordion-trigger">Medidas<svg class="dg-icon dg-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="dg-accordion-panel"><div class="dg-accordion-content">100 × 60 × 35 cm. Nogal macizo con acabado en aceite.</div></div></div>
+      <div class="dg-accordion-item"><button class="dg-accordion-trigger">Envío y devoluciones<svg class="dg-icon dg-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="dg-accordion-panel"><div class="dg-accordion-content">Gratis en 5 días.</div></div></div>
+    </div>
   </div>
 </article>
 
-<!-- 04 · Analytics dashboard (dark) -->
+<!-- 04 · Analytics dashboard (dark): stats, bar chart, activity -->
 <article data-poster="04-panel" class="ws" data-theme="dark">
-  <header class="ws-nav"><span class="ws-brand">Pulso</span><span class="ws-avatar"></span></header>
+  <header class="ws-nav"><span class="ws-brand">Pulso</span><span class="dg-avatar">AL</span></header>
   <div class="ws-pad dg-stack dg-gap-3">
     <h1 class="ws-serif" style="font-size: 26px">Buenos días, <em>Ana.</em></h1>
     <div class="dg-tabs dg-tabs-pill"><button type="button" class="dg-tab is-active">Semana</button><button type="button" class="dg-tab">Mes</button><button type="button" class="dg-tab">Año</button></div>
@@ -131,37 +195,53 @@
       <div class="ws-stat"><span class="ws-muted ws-small">Visitas</span><b>12.4k</b><span class="dg-badge dg-badge-success">+8%</span></div>
       <div class="ws-stat"><span class="ws-muted ws-small">Conversión</span><b>3.1%</b><span class="dg-badge dg-badge-warning">−0.4</span></div>
     </div>
+    <div class="pl-chart">
+      <div class="ws-price ws-small dg-mb-2"><span>Ventas por día</span><span class="ws-muted">$48.2k</span></div>
+      <div class="pl-bars"><span style="height: 45%"></span><span style="height: 62%"></span><span style="height: 38%"></span><span style="height: 70%"></span><span class="is-active" style="height: 100%"></span><span style="height: 56%"></span><span style="height: 30%"></span></div>
+      <div class="pl-days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    </div>
     <div class="dg-stack dg-gap-2">
-      <div class="ws-price ws-small"><span>Orgánico</span><span class="ws-muted">62%</span></div>
-      <div class="dg-progress"><div class="dg-progress-bar" style="width: 62%"></div></div>
-      <div class="ws-price ws-small"><span>Campañas</span><span class="ws-muted">27%</span></div>
-      <div class="dg-progress"><div class="dg-progress-bar" style="width: 27%"></div></div>
+      <p class="ws-muted ws-small dg-m-0">Actividad</p>
+      <div class="pl-row"><span class="dg-avatar">MR</span><div><b>Marta R.</b> compró Plan anual<br><span class="ws-muted ws-small">Hace 4 min</span></div><span class="dg-badge dg-badge-success">$240</span></div>
+      <div class="pl-row"><span class="dg-avatar">JC</span><div><b>Jorge C.</b> abrió un ticket<br><span class="ws-muted ws-small">Hace 12 min</span></div><span class="dg-badge">Nuevo</span></div>
     </div>
   </div>
 </article>
 
-<!-- 05 · Magazine article -->
-<article data-poster="05-revista" class="ws">
-  <header class="ws-nav"><span class="ws-brand">Revista Gris</span><span class="ws-links"><span>Edición 07</span></span></header>
-  <div class="ws-pad">
-    <p class="ws-kicker"><span class="ws-rule"></span> Ensayo</p>
-    <h1 class="ws-display" style="font-size: 52px; font-weight: 400">Luz—<br>y—<br>forma.</h1>
-    <p class="ws-muted dg-mt-3">Cómo la sombra ordena una habitación antes que cualquier mueble.</p>
-    <p class="ws-kicker dg-mt-3">Texto <span class="ws-rule"></span> Lucía Ferrer</p>
+<!-- 05 · Magazine article: typography only -->
+<article data-poster="05-revista" class="ws mg">
+  <header class="ws-nav"><span class="ws-brand">Revista Gris</span><span class="ws-links"><span>Edición 07</span><span>Ensayo</span></span></header>
+  <div class="ws-pad dg-stack dg-gap-3">
+    <div class="mg-line"></div>
+    <h1 class="ws-serif mg-title">La sombra también <em>amuebla.</em></h1>
+    <div class="dg-flex dg-items-center dg-gap-2"><span class="dg-avatar">LF</span><span class="ws-small">Lucía Ferrer<br><span class="ws-muted">8 min de lectura</span></span></div>
+    <div class="mg-cols">
+      <p>Antes que la mesa o el sofá, una habitación la ordena la luz. Entra por una ventana, cae sobre el suelo y deja zonas que nadie decide habitar.</p>
+      <p>Los arquitectos lo saben: un muro en penumbra pesa más que cualquier mueble. La sombra marca el paso, el descanso y el silencio.</p>
+    </div>
+    <div class="mg-line"></div>
+    <blockquote class="mg-quote">“Un cuarto vacío no está vacío: está lleno de luz que espera.”</blockquote>
+    <div class="mg-line"></div>
+    <figure class="mg-fig"><img src="art/revista-sala-lampara.jpg" alt=""><figcaption>Fig. 1 — Sala en penumbra, Ciudad de México.</figcaption></figure>
   </div>
-  <div class="ws-art art-spheres"><i></i><i></i><i></i></div>
 </article>
 
-<!-- 06 · Newsletter -->
-<article data-poster="06-cuaderno" class="ws">
+<!-- 06 · Newsletter: brand blue surface -->
+<article data-poster="06-cuaderno" class="ws nl">
   <header class="ws-nav"><span class="ws-brand-serif">Cuaderno</span><span class="ws-burger"></span></header>
   <div class="ws-pad dg-stack dg-gap-3">
-    <h1 class="ws-serif" style="font-size: 28px">Una carta al mes sobre <em>diseño tranquilo.</em></h1>
+    <p class="ws-kicker ws-muted dg-m-0"><span class="ws-rule"></span> Carta mensual · Nº 42</p>
+    <h1 class="ws-serif nl-title">Diseño <em>tranquilo,</em> una vez al mes.</h1>
+    <p class="ws-muted dg-m-0">Ensayos cortos, una lista de lecturas y nada más. 8&nbsp;400 lectores.</p>
     <input class="dg-input" type="email" value="tu@correo.com" aria-label="Correo">
     <label class="dg-check ws-small"><input type="checkbox" checked><span class="dg-check-box"></span> Acepto recibir correos</label>
-    <button type="button" class="dg-btn dg-btn-primary dg-btn-block">Suscribirme</button>
+    <button type="button" class="dg-btn dg-btn-secondary dg-btn-block">Suscribirme</button>
+    <div class="nl-issues dg-mt-2">
+      <div><span>Nº 41 — El valor del margen</span><span class="ws-muted">Nov</span></div>
+      <div><span>Nº 40 — Menos botones</span><span class="ws-muted">Oct</span></div>
+      <div><span>Nº 39 — Escribir para pantallas</span><span class="ws-muted">Sep</span></div>
+    </div>
   </div>
-  <footer class="ws-footer"><span>© Cuaderno</span><span>Archivo · Contacto</span></footer>
 </article>
 
 </body>

@@ -20,7 +20,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Build framework (components + CSS + JS)
         run: npm run build --workspace=core
@@ -29,12 +29,17 @@ jobs:
         working-directory: core
       - name: Size budget and !important budget
         run: node core/scripts/check-size.mjs
-      - name: Package, hydration, glass and button checks
+      - name: Package, hydration, glass, button and form checks
         run: |
           npm run verify:package --workspace=core
           npm run verify:hydrate --workspace=core
           npm run verify:glass --workspace=core
           npm run verify:button-classes --workspace=core
+          npm run verify:forms --workspace=core
+      - name: Forms in Firefox and WebKit (Safari)
+        run: |
+          BROWSER=firefox npm run verify:forms --workspace=core
+          BROWSER=webkit npm run verify:forms --workspace=core
 
       - name: Build docs
         run: |
@@ -44,6 +49,8 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: 1
       - name: Every dg-* class used in the docs exists, no style="" in designs
         run: node docs/scripts/verify-classes.mjs
+      - name: Every docs example matches its copyable code
+        run: node docs/scripts/verify-examples.mjs
 
   styles:
     name: Style regression vs base branch

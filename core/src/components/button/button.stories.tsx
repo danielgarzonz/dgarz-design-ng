@@ -42,7 +42,7 @@ export const Glass: Story = {
   args: { glass: true },
   decorators: [(story) => {
     const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'display:flex;gap:1rem;padding:3rem 2rem;background:radial-gradient(circle at 20% 30%,#ff7a1a,transparent 40%),radial-gradient(circle at 80% 20%,#8e7dff,transparent 40%),linear-gradient(135deg,#0f1a2e,#247cff)';
+    wrapper.style.cssText = 'display:flex;gap:1rem;padding:3rem 2rem;background:radial-gradient(circle at 20% 30%,#ff7a1a,transparent 40%),radial-gradient(circle at 80% 20%,#3b5fe6,transparent 40%),linear-gradient(135deg,#0f1a2e,#3b5fe6)';
     const secondary = story() as HTMLDgarzButtonElement;
     wrapper.append(story() as Node);
     secondary.variant = 'secondary';

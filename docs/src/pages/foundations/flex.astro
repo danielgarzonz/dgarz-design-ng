@@ -21,6 +21,7 @@ const justifyValues = [
   ["dg-justify-center",  "center"],
   ["dg-justify-between", "space-between"],
   ["dg-justify-around",  "space-around"],
+  ["dg-justify-evenly",  "space-evenly"],
 ];
 
 const alignContentValues = [
@@ -33,10 +34,13 @@ const alignContentValues = [
 ];
 ---
 
-<Layout title="Flex" lead="Utilidades completas de flexbox: dirección, alineación, wrap, orden y más." currentHref="/foundations/flex">
+<Layout title="Flex" lead="Utilidades de flexbox, separadas en las que van en el contenedor y las que van en cada hijo." currentHref="/foundations/flex">
+
+  <h2 class="doc-group">Contenedor</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Estas clases van en el elemento padre y afectan a todos sus hijos.</p>
 
   <!-- ══ 1. ENABLE FLEX ══════════════════════════════════════════════════── -->
-  <div class="doc-sub">Activar flex</div>
+  <h3 class="doc-sub">Activar flex</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
     Convierte cualquier elemento en un contenedor flex o inline-flex. Sus hijos directos pasan a ser flex items.
   </p>
@@ -65,7 +69,7 @@ const alignContentValues = [
 </div>
 
   <!-- ══ 2. DIRECTION ════════════════════════════════════════════════════── -->
-  <div class="doc-sub">Dirección</div>
+  <h3 class="doc-sub">Dirección</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
     Establece la dirección del eje principal con <code class="dg-code">flex-direction</code>.
   </p>
@@ -109,9 +113,9 @@ const alignContentValues = [
 </div>
 
   <!-- ══ 3. JUSTIFY CONTENT ══════════════════════════════════════════════── -->
-  <div class="doc-sub">Justify content</div>
+  <h3 class="doc-sub">Justify content</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
-    Distribuye los flex items en el eje principal.
+    Va en el contenedor. Reparte los hijos en el eje principal: en horizontal con <code class="dg-code">dg-flex-row</code>, en vertical con <code class="dg-code">dg-flex-col</code>.
   </p>
 
   <div class="doc-example">
@@ -131,7 +135,7 @@ const alignContentValues = [
 </div>
 
   <!-- ══ 4. ALIGN ITEMS ══════════════════════════════════════════════════── -->
-  <div class="doc-sub">Align items</div>
+  <h3 class="doc-sub">Align items</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
     Alinea los items en el eje cruzado. El contenedor tiene altura fija para que el efecto sea visible.
   </p>
@@ -182,8 +186,81 @@ const alignContentValues = [
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
+  <!-- ══ 7. WRAP ══════════════════════════════════════════════════════════── -->
+  <h3 class="doc-sub">Wrap</h3>
+  <p class="dg-muted dg-text-sm dg-mb-4">
+    Controla si los items pueden saltar de línea cuando no caben.
+  </p>
+
+  <div class="doc-example">
+<div class="doc-demo is-plain">
+    <div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">nowrap (default)</div>
+      <div class={`${track} dg-nowrap dg-overflow-hidden`}>
+        {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
+      </div>
+    </div>
+    <div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">wrap</div>
+      <div class={`${track} dg-wrap`}>
+        {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
+      </div>
+    </div>
+    <div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">wrap-reverse</div>
+      <div class={`${track} dg-wrap-reverse`}>
+        {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
+      </div>
+    </div>
+  </div>
+  <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+  <!-- ══ 10. ALIGN CONTENT ═══════════════════════════════════════════════── -->
+  <h3 class="doc-sub">Align content</h3>
+  <p class="dg-muted dg-text-sm dg-mb-4">
+    Alinea las líneas wrap en el eje cruzado. Requiere <code class="dg-code">dg-wrap</code> y altura fija.
+  </p>
+
+  <div class="doc-example">
+<div class="doc-demo is-plain">
+    {alignContentValues.map(([cls, val]) => (
+      <div>
+        <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">{val}</div>
+        <div class={`${track} dg-wrap ${cls} dg-h-140`}>
+          {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+  <!-- ══ GAP ═════════════════════════════════════════════════════════════── -->
+  <h3 class="doc-sub">Gap</h3>
+  <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-gap-*</code> separa los items sin añadir márgenes.</p>
+
+  <div class="doc-example">
+<div class="doc-demo is-plain">
+    <div class="dg-stack dg-gap-3 dg-p-4">
+      {[2,4,6].map(n => (
+        <div class="dg-flex dg-items-center dg-gap-5">
+          <code class="dg-font-mono dg-text-xs dg-muted dg-w-80 dg-shrink-0">.dg-gap-{n}</code>
+          <div class={`dg-flex dg-gap-${n}`}>
+            {['A','B','C','D','E'].map(l => <div class="dg-flex dg-items-center dg-justify-center dg-w-40 dg-h-40 dg-bg-surface-3 dg-rounded-sm dg-font-mono dg-text-xs">{l}</div>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+  <h2 class="doc-group">Hijos</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Estas clases van en un hijo y solo le afectan a él.</p>
+
   <!-- ══ 5. ALIGN SELF ═══════════════════════════════════════════════════── -->
-  <div class="doc-sub">Align self</div>
+  <h3 class="doc-sub">Align self</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
     Sobrescribe <code class="dg-code">align-items</code> en un item individual.
   </p>
@@ -235,7 +312,7 @@ const alignContentValues = [
 </div>
 
   <!-- ══ 6. AUTO MARGINS ═════════════════════════════════════════════════── -->
-  <div class="doc-sub">Auto margins</div>
+  <h3 class="doc-sub">Auto margins</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
     Combina <code class="dg-code">dg-ml-auto</code> o <code class="dg-code">dg-mr-auto</code> con flex para empujar items hacia un lado.
   </p>
@@ -270,30 +347,45 @@ const alignContentValues = [
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-  <!-- ══ 7. WRAP ══════════════════════════════════════════════════════════── -->
-  <div class="doc-sub">Wrap</div>
+  <!-- ══ FILL ═════════════════════════════════════════════════════════════── -->
+  <h3 class="doc-sub">Repartir el espacio</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
-    Controla si los items pueden saltar de línea cuando no caben.
+    En cada hijo. <code class="dg-code">dg-flex-1</code> reparte el espacio en partes iguales, mida lo que mida el contenido.
+    <code class="dg-code">dg-flex-auto</code> también crece, pero parte del tamaño del contenido. <code class="dg-code">dg-flex-none</code> no crece ni se encoge.
+    <code class="dg-code">dg-basis-full</code> ocupa toda la línea y empuja a los demás a la siguiente (con <code class="dg-code">dg-wrap</code>).
   </p>
 
   <div class="doc-example">
 <div class="doc-demo is-plain">
     <div>
-      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">nowrap (default)</div>
-      <div class={`${track} dg-nowrap dg-overflow-hidden`}>
-        {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1"><code>.dg-flex-1</code></div>
+      <div class={track}>
+        <div class={`${item} dg-flex-1`}>Corto</div>
+        <div class={`${item} dg-flex-1`}>Un texto bastante más largo</div>
+        <div class={`${item} dg-flex-1`}>Medio</div>
       </div>
     </div>
     <div>
-      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">wrap</div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1"><code>.dg-flex-auto</code></div>
+      <div class={track}>
+        <div class={`${item} dg-flex-auto`}>Corto</div>
+        <div class={`${item} dg-flex-auto`}>Un texto bastante más largo</div>
+        <div class={`${item} dg-flex-auto`}>Medio</div>
+      </div>
+    </div>
+    <div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1"><code>.dg-flex-none</code> + <code>.dg-flex-1</code></div>
+      <div class={track}>
+        <div class={`${item} dg-flex-none`}>Fijo</div>
+        <div class={`${item} dg-flex-1`}>Llena el resto</div>
+      </div>
+    </div>
+    <div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1"><code>.dg-basis-full</code></div>
       <div class={`${track} dg-wrap`}>
-        {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
-      </div>
-    </div>
-    <div>
-      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">wrap-reverse</div>
-      <div class={`${track} dg-wrap-reverse`}>
-        {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
+        <div class={`${item} dg-basis-full`}>Toda la línea</div>
+        <div class={item}>Debajo</div>
+        <div class={item}>Debajo</div>
       </div>
     </div>
   </div>
@@ -301,15 +393,15 @@ const alignContentValues = [
 </div>
 
   <!-- ══ 8. GROW & SHRINK ════════════════════════════════════════════════── -->
-  <div class="doc-sub">Grow y shrink</div>
+  <h3 class="doc-sub">Grow y shrink</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
-    Controla si un item puede crecer o encogerse dentro del contenedor.
+    <code class="dg-code">dg-grow</code> deja que un hijo crezca para ocupar el espacio libre. <code class="dg-code">dg-shrink-0</code> impide que se encoja cuando falta sitio, útil para avatares e iconos.
   </p>
 
   <div class="doc-example">
 <div class="doc-demo is-plain">
     <div>
-      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">flex: 1 1 auto</div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1"><code>.dg-grow</code></div>
       <div class={track}>
         <div class={`${item} dg-grow`}>Búsqueda</div>
         <div class={item}>Buscar</div>
@@ -317,7 +409,7 @@ const alignContentValues = [
       </div>
     </div>
     <div>
-      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">flex-shrink: 0</div>
+      <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1"><code>.dg-shrink-0</code></div>
       <div class={`${track} dg-overflow-hidden dg-w-320`}>
         <div class={`${item} dg-shrink-0`}>Avatar</div>
         <div class={item}>Contenido principal</div>
@@ -329,9 +421,9 @@ const alignContentValues = [
 </div>
 
   <!-- ══ 9. ORDER ════════════════════════════════════════════════════════── -->
-  <div class="doc-sub">Order</div>
+  <h3 class="doc-sub">Order</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
-    Cambia el orden visual sin modificar el DOM.
+    Cambia el orden visual sin tocar el HTML. Además de los números, <code class="dg-code">dg-order-first</code> y <code class="dg-code">dg-order-last</code> llevan un hijo al principio o al final.
   </p>
 
   <div class="doc-example">
@@ -347,41 +439,41 @@ const alignContentValues = [
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-  <!-- ══ 10. ALIGN CONTENT ═══════════════════════════════════════════════── -->
-  <div class="doc-sub">Align content</div>
+  <h2 class="doc-group">Responsive y ejemplos</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4">Las mismas clases por tamaño de pantalla, y un patrón completo.</p>
+
+  <!-- ══ RESPONSIVE ═══════════════════════════════════════════════════════── -->
+  <h3 class="doc-sub">Responsive</h3>
   <p class="dg-muted dg-text-sm dg-mb-4">
-    Alinea las líneas wrap en el eje cruzado. Requiere <code class="dg-code">dg-wrap</code> y altura fija.
+    Todas las clases de flex tienen versión por pantalla: <code class="dg-code">dg-sm-</code>, <code class="dg-code">dg-md-</code>, <code class="dg-code">dg-lg-</code> y <code class="dg-code">dg-xl-</code> delante del nombre.
+    Aquí los hijos se apilan en móvil y se ponen en fila, separados a los lados, desde 768px.
   </p>
 
   <div class="doc-example">
 <div class="doc-demo is-plain">
-    {alignContentValues.map(([cls, val]) => (
-      <div>
-        <div class="dg-text-xs dg-pt-2 dg-px-4 dg-pb-1">{val}</div>
-        <div class={`${track} dg-wrap ${cls} dg-h-140`}>
-          {['HTML','CSS','JS','React','Astro','Node','TS'].map(t => <div class={itemS}>{t}</div>)}
-        </div>
-      </div>
-    ))}
+    <div class={`${track} dg-flex-col dg-md-flex-row dg-md-justify-between dg-md-items-center`}>
+      <div class={item}>Logo</div>
+      <div class={item}>Navegación</div>
+      <div class={item}>Acción</div>
+    </div>
   </div>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-  <!-- ══ GAP ═════════════════════════════════════════════════════════════── -->
-  <div class="doc-sub">Gap</div>
-  <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-gap-*</code> separa los items sin añadir márgenes.</p>
+  <!-- ══ MEDIA OBJECT ═════════════════════════════════════════════════════── -->
+  <h3 class="doc-sub">Imagen y texto</h3>
+  <p class="dg-muted dg-text-sm dg-mb-4">
+    El patrón más común: una imagen que no se encoge (<code class="dg-code">dg-shrink-0</code>) y un texto que llena el resto (<code class="dg-code">dg-flex-1</code>).
+  </p>
 
   <div class="doc-example">
-<div class="doc-demo is-plain">
-    <div class="dg-stack dg-gap-3 dg-p-4">
-      {[2,4,6].map(n => (
-        <div class="dg-flex dg-items-center dg-gap-5">
-          <code class="dg-font-mono dg-text-xs dg-muted dg-w-80 dg-shrink-0">.dg-gap-{n}</code>
-          <div class={`dg-flex dg-gap-${n}`}>
-            {['A','B','C','D','E'].map(l => <div class="dg-flex dg-items-center dg-justify-center dg-w-40 dg-h-40 dg-bg-surface-3 dg-rounded-sm dg-font-mono dg-text-xs">{l}</div>)}
-          </div>
-        </div>
-      ))}
+<div class="doc-demo">
+    <div class="dg-flex dg-items-start dg-gap-4">
+      <div class="dg-shrink-0 dg-w-80 dg-h-80 dg-bg-surface-3 dg-rounded-sm"></div>
+      <div class="dg-flex-1">
+        <p class="dg-fw-semi dg-m-0">Ana López</p>
+        <p class="dg-muted dg-text-sm dg-mt-1 dg-mb-0">El texto ocupa todo el ancho que queda y pasa a otra línea si hace falta. La imagen conserva su tamaño.</p>
+      </div>
     </div>
   </div>
   <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>

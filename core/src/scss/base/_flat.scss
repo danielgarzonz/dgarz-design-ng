@@ -46,12 +46,12 @@
 /* Hidden native controls transfer keyboard focus to their visible indicator. */
 .dg-check input:focus-visible + .dg-check-box,
 .dg-switch input:focus-visible + .dg-switch-track {
-  outline: 2px solid var(--dg-accent);
+  outline: 2px solid var(--dg-focus-color, var(--dg-accent));
   outline-offset: 3px;
 }
 
 :root body :focus-visible {
-  outline: 2px solid var(--dg-accent);
+  outline: 2px solid var(--dg-focus-color, var(--dg-accent));
   outline-offset: 3px;
 }
 /* Text fields already show focus with their own border (it turns to the

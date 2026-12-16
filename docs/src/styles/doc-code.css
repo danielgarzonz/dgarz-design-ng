@@ -15,9 +15,9 @@
   --code-btn-hover-bg: #d4d4d8;
   --code-btn-hover-fg: #24292f;
   --code-scroll: #c8c8ce;
-  --tk-comment: #5f6872; /* 5.2:1 on #f6f6f7 (was 4.2) */ --tk-tag: #116329; --tk-punct: #57606a; --tk-attr: #0550ae;
-  --tk-string: #0a3069; --tk-keyword: #cf222e; --tk-selector: #953800; --tk-property: #0550ae;
-  --tk-number: #0550ae; --tk-function: #8250df;
+  --tk-comment: #5f6872; /* 5.2:1 on #f6f6f7 (was 4.2) */ --tk-tag: #116329; --tk-punct: #57606a; --tk-attr: #8250df;
+  --tk-string: #24292f; --tk-keyword: #cf222e; --tk-selector: #953800; --tk-property: #8250df;
+  --tk-number: #953800; --tk-function: #8250df;
   position: relative;
   background: var(--code-bg);
   color: var(--code-fg);
@@ -39,8 +39,8 @@
   --code-btn-hover-bg: #2e2e33;
   --code-btn-hover-fg: #f4f4f5;
   --code-scroll: #2e2e33;
-  --tk-comment: #848d97; /* 5.6:1 on #0d1117 (was 4.1) */ --tk-tag: #7dd3fc; --tk-punct: #7dd3fc; --tk-attr: #7ee787;
-  --tk-string: #a5d6ff; --tk-keyword: #ff7b72; --tk-selector: #ffa657; --tk-property: #79c0ff;
+  --tk-comment: #848d97; /* 5.6:1 on #0d1117 (was 4.1) */ --tk-tag: #6c87ec; --tk-punct: #6c87ec; --tk-attr: #7ee787;
+  --tk-string: #b1bff5; --tk-keyword: #ff7b72; --tk-selector: #ffa657; --tk-property: #6c87ec;
   --tk-number: #f2cc60; --tk-function: #d2a8ff;
 }
 /* macOS chrome bar */

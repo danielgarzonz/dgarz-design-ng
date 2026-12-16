@@ -185,7 +185,7 @@ function is(name: string) {
                     <img class="dg-carousel-slide" src={s.src} alt={s.title} loading="lazy" />
                     <div class="dg-carousel-caption">
                       <span class="dg-eyebrow">{s.eyebrow}</span>
-                      <h3>{s.title}</h3>
+                      <h2>{s.title}</h2>
                     </div>
                   </div>
                 ))}
@@ -253,7 +253,7 @@ function is(name: string) {
             <aside class="dg-col-12 dg-col-lg-4">
               <div class="dg-card dg-surface-glass">
                 <div class="dg-card-header dg-card-header-row">
-                  <h3 class="dg-card-title">Inbox</h3>
+                  <h2 class="dg-card-title">Inbox</h2>
                   <span class="dg-glass-pill">8 chats</span>
                 </div>
                 <div class="dg-list dg-border-0 dg-rounded-0">
@@ -349,6 +349,13 @@ function is(name: string) {
                   <div class="dg-gallery-item-overlay"><svg class="dg-icon"><use href={icon("search")} /></svg></div>
                 </div>
               ))}
+            </div>
+            <div class="dg-lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+              <button type="button" class="dg-lightbox-close" aria-label="Close">✕</button>
+              <button type="button" class="dg-lightbox-nav is-prev" aria-label="Previous">‹</button>
+              <img class="dg-lightbox-img" alt="" />
+              <button type="button" class="dg-lightbox-nav is-next" aria-label="Next">›</button>
+              <div class="dg-lightbox-caption"></div>
             </div>
           </>
         )}
@@ -613,6 +620,13 @@ function is(name: string) {
                 <div class="dg-gallery-item"><img src={photo.fashion} alt="Fashion" loading="lazy" /></div>
                 <div class="dg-gallery-item"><img src={photo.interior} alt="Interior" loading="lazy" /></div>
               </div>
+              <div class="dg-lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+                <button type="button" class="dg-lightbox-close" aria-label="Close">✕</button>
+                <button type="button" class="dg-lightbox-nav is-prev" aria-label="Previous">‹</button>
+                <img class="dg-lightbox-img" alt="" />
+                <button type="button" class="dg-lightbox-nav is-next" aria-label="Next">›</button>
+                <div class="dg-lightbox-caption"></div>
+              </div>
             </>
           )}
 
@@ -701,7 +715,7 @@ function is(name: string) {
     )}
   </div>
 
-  <div class="doc-sub">En qué pensar</div>
+  <h2 class="doc-sub">En qué pensar</h2>
   <div class="dg-grid dg-grid-2">
     <article class="dg-card dg-surface-glass">
       <div class="dg-card-body">

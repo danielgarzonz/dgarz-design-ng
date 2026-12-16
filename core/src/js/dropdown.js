@@ -58,6 +58,7 @@ export function wireDropdown(dd) {
     } else finish();
   }
   menu.__dgClose = close;
+  menu.__dgTrigger = trigger;
   trigger.addEventListener("click", function (e) {
     e.stopPropagation();
     var willOpen = menu.hidden;
@@ -86,4 +87,15 @@ export function closeAllMenus(animate) {
   $all("[data-dg-dropdown-trigger],.dg-dropdown button[aria-expanded]").forEach(function (trigger) {
     trigger.setAttribute("aria-expanded", "false");
   });
+}
+
+// Escape: closes the open menus and returns the trigger of one of them (to
+// put focus back on it), or null when no menu was open.
+export function closeOpenMenus() {
+  var trigger = null;
+  $all(".dg-dropdown .dg-menu").forEach(function (menu) {
+    if (!menu.hidden && !menu.classList.contains("is-closing")) trigger = menu.__dgTrigger || trigger;
+  });
+  if (trigger) closeAllMenus(true);
+  return trigger;
 }

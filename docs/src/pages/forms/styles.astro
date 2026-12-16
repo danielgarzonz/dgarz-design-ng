@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
 const pageContent = `
-      <div class="doc-sub">Estilos de presentación de campos</div>
+      <h2 class="doc-sub">Estilos de presentación de campos</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Hay dos formas de presentar un campo. Elige una en el selector para ver el resultado y su código.</p>
 
       <!-- Selector -->
@@ -61,24 +61,28 @@ const pageContent = `
       </div><!-- /doc-demo -->
 
       <!-- Código que cambia -->
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre id="fieldStyleCode">&lt;!-- Estático — el comportamiento por defecto de .dg-field, sin atributos extra --&gt;
-&lt;div class="dg-field"&gt;
-  &lt;label class="dg-label" for="nombre"&gt;Nombre completo&lt;/label&gt;
-  &lt;input class="dg-input" id="nombre" type="text" placeholder="Ana Rivas" /&gt;
-  &lt;span class="dg-help"&gt;Texto de ayuda opcional.&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;div class="dg-field"&gt;
-  &lt;label class="dg-label" for="msg"&gt;Mensaje&lt;/label&gt;
-  &lt;textarea class="dg-textarea" id="msg" placeholder="Tu mensaje…"&gt;&lt;/textarea&gt;
-&lt;/div&gt;
-
-&lt;div class="dg-field"&gt;
-  &lt;label class="dg-label" for="plan"&gt;Plan&lt;/label&gt;
-  &lt;select class="dg-select" id="plan"&gt;
-    &lt;option value=""&gt;Selecciona&lt;/option&gt;
-    &lt;option&gt;Pro&lt;/option&gt;
-  &lt;/select&gt;
+      <div class="doc-code" data-code-source="manual" data-code-shows="visible"><button class="cp">Copiar</button><pre id="fieldStyleCode">&lt;!-- Label visible: estilo por defecto de .dg-field --&gt;
+&lt;div class="dg-stack dg-gap-5 dg-max-w-md"&gt;
+  &lt;div class="dg-field"&gt;
+    &lt;label class="dg-label" for="fs2a"&gt;Nombre completo&lt;/label&gt;
+    &lt;input class="dg-input" id="fs2a" type="text" placeholder="Ana Rivas" /&gt;
+  &lt;/div&gt;
+  &lt;div class="dg-field"&gt;
+    &lt;label class="dg-label" for="fs2b"&gt;Correo electrónico&lt;/label&gt;
+    &lt;input class="dg-input" id="fs2b" type="email" placeholder="ana@correo.com" /&gt;
+    &lt;span class="dg-help"&gt;Nunca compartiremos tu correo.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="dg-field"&gt;
+    &lt;label class="dg-label" for="fs2c"&gt;Mensaje&lt;/label&gt;
+    &lt;textarea class="dg-textarea" id="fs2c" placeholder="Escribe tu mensaje…"&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+  &lt;div class="dg-field"&gt;
+    &lt;label class="dg-label" for="fs2d"&gt;Plan&lt;/label&gt;
+    &lt;select class="dg-select" id="fs2d"&gt;
+      &lt;option value=""&gt;Elige una opción&lt;/option&gt;
+      &lt;option&gt;Free&lt;/option&gt;&lt;option&gt;Pro&lt;/option&gt;&lt;option&gt;Studio&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</pre></div>
       </div><!-- /doc-example -->
 
@@ -86,8 +90,8 @@ const pageContent = `
       <script>
       (function() {
         var CODES = {
-          static: '&lt;!-- Estático — el comportamiento por defecto de .dg-field, sin atributos extra --&gt;\\n&lt;div class="dg-field"&gt;\\n  &lt;label class="dg-label" for="nombre"&gt;Nombre completo&lt;/label&gt;\\n  &lt;input class="dg-input" id="nombre" type="text" placeholder="Ana Rivas" /&gt;\\n&lt;/div&gt;\\n\\n&lt;div class="dg-field"&gt;\\n  &lt;label class="dg-label" for="msg"&gt;Mensaje&lt;/label&gt;\\n  &lt;textarea class="dg-textarea" id="msg" placeholder="Tu mensaje…"&gt;&lt;/textarea&gt;\\n&lt;/div&gt;\\n\\n&lt;div class="dg-field"&gt;\\n  &lt;label class="dg-label" for="plan"&gt;Plan&lt;/label&gt;\\n  &lt;select class="dg-select" id="plan"&gt;\\n    &lt;option value=""&gt;Elige una opción&lt;/option&gt;\\n    &lt;option&gt;Pro&lt;/option&gt;\\n  &lt;/select&gt;\\n&lt;/div&gt;',
-          placeholder: '&lt;!-- Sin .dg-field — no hay label, usa aria-label para accesibilidad --&gt;\\n&lt;input class="dg-input" type="text"\\n       placeholder="Nombre completo"\\n       aria-label="Nombre completo" /&gt;\\n\\n&lt;input class="dg-input" type="email"\\n       placeholder="Correo electrónico"\\n       aria-label="Correo electrónico" /&gt;\\n\\n&lt;textarea class="dg-textarea"\\n          placeholder="Mensaje…"\\n          aria-label="Mensaje"&gt;&lt;/textarea&gt;\\n\\n&lt;select class="dg-select" aria-label="Plan"&gt;\\n  &lt;option value=""&gt;Elige un plan&lt;/option&gt;\\n  &lt;option&gt;Pro&lt;/option&gt;\\n&lt;/select&gt;'
+          static: '&lt;!-- Label visible: estilo por defecto de .dg-field --&gt;\\n&lt;div class="dg-stack dg-gap-5 dg-max-w-md"&gt;\\n  &lt;div class="dg-field"&gt;\\n    &lt;label class="dg-label" for="fs2a"&gt;Nombre completo&lt;/label&gt;\\n    &lt;input class="dg-input" id="fs2a" type="text" placeholder="Ana Rivas" /&gt;\\n  &lt;/div&gt;\\n  &lt;div class="dg-field"&gt;\\n    &lt;label class="dg-label" for="fs2b"&gt;Correo electrónico&lt;/label&gt;\\n    &lt;input class="dg-input" id="fs2b" type="email" placeholder="ana@correo.com" /&gt;\\n    &lt;span class="dg-help"&gt;Nunca compartiremos tu correo.&lt;/span&gt;\\n  &lt;/div&gt;\\n  &lt;div class="dg-field"&gt;\\n    &lt;label class="dg-label" for="fs2c"&gt;Mensaje&lt;/label&gt;\\n    &lt;textarea class="dg-textarea" id="fs2c" placeholder="Escribe tu mensaje…"&gt;&lt;/textarea&gt;\\n  &lt;/div&gt;\\n  &lt;div class="dg-field"&gt;\\n    &lt;label class="dg-label" for="fs2d"&gt;Plan&lt;/label&gt;\\n    &lt;select class="dg-select" id="fs2d"&gt;\\n      &lt;option value=""&gt;Elige una opción&lt;/option&gt;\\n      &lt;option&gt;Free&lt;/option&gt;&lt;option&gt;Pro&lt;/option&gt;&lt;option&gt;Studio&lt;/option&gt;\\n    &lt;/select&gt;\\n  &lt;/div&gt;\\n&lt;/div&gt;',
+          placeholder: '&lt;!-- Solo placeholder: sin label visible, con aria-label --&gt;\\n&lt;div class="dg-stack dg-gap-3 dg-max-w-md"&gt;\\n  &lt;input class="dg-input" type="text"  placeholder="Nombre completo"   aria-label="Nombre completo" /&gt;\\n  &lt;input class="dg-input" type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" /&gt;\\n  &lt;textarea class="dg-textarea" placeholder="Escribe tu mensaje…" aria-label="Mensaje"&gt;&lt;/textarea&gt;\\n  &lt;select class="dg-select" aria-label="Plan"&gt;\\n    &lt;option value=""&gt;Elige un plan&lt;/option&gt;\\n    &lt;option&gt;Free&lt;/option&gt;&lt;option&gt;Pro&lt;/option&gt;&lt;option&gt;Studio&lt;/option&gt;\\n  &lt;/select&gt;\\n&lt;/div&gt;'
         };
         var DESCS = {
           static: 'Label siempre visible encima del input — el estilo por defecto de <code class="dg-code">.dg-field</code>.',
@@ -145,13 +149,13 @@ const pageContent = `
         </table>
       </div>
 
-      <div class="doc-sub">Estilo de esquinas</div>
+      <h2 class="doc-sub">Estilo de esquinas</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">El estilo de esquinas es general: un solo ajuste cambia todos los componentes a la vez (botones, campos, checkbox, badges, cards, menús, modales, alertas, toasts…), así nunca conviven botones redondeados con campos rectos. Hay tres: <strong>semi</strong> (por defecto, 10px y 5px en piezas pequeñas), <strong>redondeado</strong> (<code class="dg-code">data-radius="full"</code>: botones y campos de una línea en cápsula, cards más suaves) y <strong>recto</strong> (<code class="dg-code">data-radius="none"</code>). Ponlo en <code class="dg-code">&lt;html&gt;</code> para todo el sitio, o en un contenedor para una sola zona. Este selector es el mismo que el botón de esquinas de la barra superior: al cambiarlo cambia toda la documentación.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
         <div class="dg-segmented dg-mb-5" data-doc-skip data-doc-switch="data-radius" role="group" aria-label="Estilo de esquinas">
           <button type="button" class="is-active" data-value="" aria-pressed="true">Semi (por defecto)</button>
-          <button type="button" data-value="full" aria-pressed="false">Redondeado</button>
+          <button type="button" data-value="full" aria-pressed="false">Redondo</button>
           <button type="button" data-value="none" aria-pressed="false">Recto</button>
         </div>
         <div data-doc-target class="dg-grid dg-grid-cols-1 dg-md-grid-cols-2 dg-gap-6">
@@ -194,13 +198,13 @@ const pageContent = `
 </div>
 
 
-      <div class="doc-sub">Cambiar las esquinas desde la página</div>
+      <h2 class="doc-sub">Cambiar las esquinas desde la página</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Igual que el modo claro y oscuro, el estilo de esquinas se puede dejar en manos del visitante. <code class="dg-code">data-dg-radius-toggle</code> en un botón pasa de semi a redondeado y a recto, y <code class="dg-code">data-dg-radius-set="none"</code> fija uno concreto. Sin más, cambia toda la página y la elección se recuerda en la próxima visita, como el tema. Con <code class="dg-code">data-dg-target</code> cambia solo ese contenedor, como en este ejemplo. El cambio se anima, salvo con <em>reducir movimiento</em>, y lanza el evento <code class="dg-code">dg:radiuschange</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
         <div class="dg-cluster dg-mb-5">
           <button type="button" class="dg-btn dg-btn-subtle dg-btn-sm" data-dg-radius-set="semi" data-dg-target="#radius-panel">Semi</button>
-          <button type="button" class="dg-btn dg-btn-subtle dg-btn-sm" data-dg-radius-set="full" data-dg-target="#radius-panel">Redondeado</button>
+          <button type="button" class="dg-btn dg-btn-subtle dg-btn-sm" data-dg-radius-set="full" data-dg-target="#radius-panel">Redondo</button>
           <button type="button" class="dg-btn dg-btn-subtle dg-btn-sm" data-dg-radius-set="none" data-dg-target="#radius-panel">Recto</button>
           <button type="button" class="dg-btn dg-btn-primary dg-btn-sm" data-dg-radius-toggle data-dg-target="#radius-panel">Siguiente estilo</button>
         </div>
@@ -221,7 +225,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Esquinas desde JavaScript</div>
+      <h2 class="doc-sub">Esquinas desde JavaScript</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Las mismas acciones existen como funciones. <code class="dg-code">setRadius</code> y <code class="dg-code">toggleRadius</code> aceptan un contenedor como segundo argumento; sin él actúan sobre <code class="dg-code">&lt;html&gt;</code> y guardan la elección.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>dgarz.setRadius("none");        // "semi", "full" o "none"
 dgarz.toggleRadius();           // semi → full → none → semi
@@ -233,7 +237,7 @@ dgarz.setRadius("full", document.querySelector("#panel"));
 // Reaccionar al cambio
 document.addEventListener("dg:radiuschange", (e) =&gt; console.log(e.detail.radius));</pre></div>
 
-      <div class="doc-sub">Campos glass</div>
+      <h2 class="doc-sub">Campos glass</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Los campos no tienen relleno, así que sobre una imagen no se leen. <code class="dg-code">.is-glass</code> les da una superficie translúcida que se vuelve más sólida mientras escribes. Aplica a <code class="dg-code">.dg-input</code>, <code class="dg-code">.dg-textarea</code>, <code class="dg-code">.dg-select</code> y <code class="dg-code">.dg-input-group</code>. Si el usuario activa <em>reducir transparencia</em> o el navegador no soporta <code class="dg-code">backdrop-filter</code>, vuelve a su color sólido.</p>
       <div class="doc-example">
 <div class="doc-demo glass-stage">

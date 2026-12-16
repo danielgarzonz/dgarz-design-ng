@@ -15,8 +15,9 @@
 .dg-table tbody tr:hover,
 .dg-table-hover tbody tr:hover,
 :where(.dg-auto) table:not([class]) tbody tr:hover { background: var(--dg-surface-3); }
-/* Swiss: tables are square (radius 0). */
-.dg-table-card { max-width: 100%; min-width: 0; border: 1px solid var(--dg-border); border-radius: 0; overflow-x: auto; }
+/* The table box follows the corner style (--dg-radius: 10px semi, 14px full,
+   0 none); cells, header and rules stay square inside, clipped by the box. */
+.dg-table-card { max-width: 100%; min-width: 0; border: 1px solid var(--dg-border); border-radius: var(--dg-radius); overflow-x: auto; }
 .dg-table-card .dg-table { border: 0; }
 .dg-table-card .dg-table tr:last-child td { border-bottom: none; }
 
@@ -64,7 +65,7 @@
 .dg-table-rowcard {
   border: 1px solid var(--dg-border);
   background: var(--dg-surface);
-  border-radius: 0;
+  border-radius: var(--dg-radius);
   padding: var(--dg-space-4);
   box-shadow: var(--dg-shadow-1);
 }
@@ -89,7 +90,7 @@
 .dg-table-bordered th, .dg-table-bordered td { border: 1px solid var(--dg-border); }
 .dg-table th.dg-cell-num, .dg-table td.dg-cell-num { text-align: right; }
 
-/* Square corners are now the default; .dg-table-square stays as a no-op alias. */
+/* .dg-table-square keeps a table square in any corner style. */
 .dg-table-square,
 .dg-table-card:has(> .dg-table-square) { border-radius: 0; }
 

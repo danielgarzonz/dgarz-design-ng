@@ -223,7 +223,7 @@
       }
     }
     /* Very narrow phones: a smaller corner radius (and inset) leaves room for the
-       centered Gambetta wordmark between the side columns. */
+       centered serif wordmark between the side columns. */
     /* (El radio baja a 32px en ≤380px desde el token --dg-bar-radius.) */
     @media (prefers-reduced-motion: reduce) {
       .pub-nav, .pub-menu, .pub-menu-backdrop { transition: none; }

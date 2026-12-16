@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
-const pageContent = `<div class="doc-sub">Display</div>
+const pageContent = `<h2 class="doc-sub">Display</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Define cómo se muestra un elemento.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-flex         → display: flex
 .dg-inline-flex  → display: inline-flex
@@ -9,7 +9,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-hidden       → display: none
 .dg-sr-only      → visually hidden (solo accesible por lectores)</pre></div>
 
-      <div class="doc-sub">Flexbox</div>
+      <h2 class="doc-sub">Flexbox</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Alineación, distribución y crecimiento de elementos flex.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>/* Alineación */
 .dg-items-center   → align-items: center
@@ -41,7 +41,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-gap-7 → gap: 48px    .dg-gap-8 → gap: 64px    .dg-gap-9 → gap: 96px
 .dg-gap-x-* / .dg-gap-y-* → solo columnas / solo filas</pre></div>
 
-      <div class="doc-sub">Espaciado (margin y padding)</div>
+      <h2 class="doc-sub">Espaciado</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Margin y padding basados en la escala de espaciado.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>/* Margin: todos los lados, 0–9, auto y negativos (n1–n9) */
 .dg-m-{0-9}  .dg-mt-  .dg-mr-  .dg-mb-  .dg-ml-  .dg-mx-  .dg-my-
@@ -54,7 +54,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 /* Responsivo: dg-md-p-6, dg-lg-mt-8… (ver Fundamentos › Escalas) */
 /* Escala: 1=4px · 2=8px · 3=12px · 4=16px · 5=24px · 6=32px · 7=48px · 8=64px · 9=96px */</pre></div>
 
-      <div class="doc-sub">Tipografía</div>
+      <h2 class="doc-sub">Tipografía</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Tamaños, pesos y estilos de texto.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>/* Tamaños */
 .dg-text-xs    → 12px    .dg-text-sm   → 14px
@@ -76,16 +76,16 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-text-left   .dg-text-center   .dg-text-right
 
 /* Familias */
-.dg-font-sans  → Geist
-.dg-font-serif → Gambetta
-.dg-font-mono  → Geist Mono
+.dg-font-sans  → Satoshi
+.dg-font-serif → Bespoke Serif
+.dg-font-mono  → monoespaciada del sistema
 
 /* Colores */
 .dg-muted         → color: --dg-text-muted
 .dg-faint         → color: --dg-text-faint
 .dg-text-success  .dg-text-warning  .dg-text-danger  .dg-text-info</pre></div>
 
-      <div class="doc-sub">Colores de fondo</div>
+      <h2 class="doc-sub">Colores de fondo</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Fondos basados en los tokens de superficie y semánticos.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-surface     → background: --dg-surface
 .dg-surface-2   → background: --dg-surface-2
@@ -93,7 +93,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-bg-surface-3 → background: --dg-surface-3
 .dg-bg-success  .dg-bg-warning  .dg-bg-danger  .dg-bg-info</pre></div>
 
-      <div class="doc-sub">Bordes y radios</div>
+      <h2 class="doc-sub">Bordes y radios</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Bordes por lado y radios de esquina.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-border        → 1px solid --dg-border
 .dg-border-0      → sin borde
@@ -102,19 +102,19 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-rounded-lg    → --dg-radius-lg (22px)
 .dg-rounded-pill  → 999px</pre></div>
 
-      <div class="doc-sub">Sombras</div>
+      <h2 class="doc-sub">Sombras</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Tres niveles de elevación.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-shadow-1   → sutil     (cards en reposo)
 .dg-shadow-2   → media     (cards flotantes)
 .dg-shadow-3   → fuerte    (modales, popovers)</pre></div>
 
-      <div class="doc-sub">Posición y z-index</div>
+      <h2 class="doc-sub">Posición y z-index</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Posicionamiento y orden de apilado.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-relative   .dg-absolute  .dg-fixed  .dg-sticky
 .dg-inset-0   → inset: 0 (cubre el padre)
 .dg-z-10  .dg-z-20  .dg-z-30  .dg-z-40  .dg-z-50</pre></div>
 
-      <div class="doc-sub">Tamaño</div>
+      <h2 class="doc-sub">Tamaño</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Ancho, alto y proporción.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-w-full      → width: 100%
 .dg-h-full      → height: 100%
@@ -130,7 +130,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 /* Object fit */
 .dg-object-cover    .dg-object-contain</pre></div>
 
-      <div class="doc-sub">Overflow y visibilidad</div>
+      <h2 class="doc-sub">Overflow y visibilidad</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Desbordamiento y visibilidad de elementos.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-overflow-hidden   .dg-overflow-auto   .dg-overflow-scroll
 .dg-overflow-x-auto   .dg-overflow-y-auto
@@ -140,7 +140,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-hidden-mobile     → oculto en &lt; 992px
 .dg-hidden-desktop    → oculto en ≥ 992px</pre></div>
 
-      <div class="doc-sub">Float y alineación vertical</div>
+      <h2 class="doc-sub">Float y alineación vertical</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Float y alineación vertical de elementos en línea.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>/* Float (usar con .dg-clearfix en el padre) */
 .dg-float-start   → float: left
@@ -152,7 +152,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-align-baseline  .dg-align-top     .dg-align-middle
 .dg-align-bottom    .dg-align-text-top .dg-align-text-bottom</pre></div>
 
-      <div class="doc-sub">Interacción y cursor</div>
+      <h2 class="doc-sub">Interacción y cursor</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Cursor, eventos, selección y opacidad.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>.dg-cursor-pointer      → cursor: pointer
 .dg-cursor-default      → cursor: default
@@ -166,7 +166,7 @@ const pageContent = `<div class="doc-sub">Display</div>
 .dg-transition  → transition: all 0.18s ease
 .dg-transition-none</pre></div>
 
-      <div class="doc-sub">Helpers especiales</div>
+      <h2 class="doc-sub">Helpers especiales</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Utilidades puntuales: regla vertical, enlace estirado y colores de enlace.</p>
       <div class="doc-code"><button class="cp">Copiar</button><pre>/* Regla vertical entre elementos flex */
 &lt;div class="dg-vr"&gt;&lt;/div&gt;

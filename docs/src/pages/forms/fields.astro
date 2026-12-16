@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
 const pageContent = `
-<div class="doc-sub">Tamaños de input</div>
+<h2 class="doc-sub">Tamaños de input</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Usa <code class="dg-code">.dg-input-sm</code> o <code class="dg-code">.dg-input-lg</code> para ajustar la altura del campo.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain dg-stack">
@@ -14,7 +14,7 @@ const pageContent = `
 &lt;input class="dg-input dg-input-lg" type="text" placeholder="Grande" /&gt;</pre></div>
 </div>
 
-      <div class="doc-sub">Input con icono</div>
+      <h2 class="doc-sub">Input con icono</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-input-icon</code> reserva espacio para el icono a la izquierda. Añade <code class="dg-code">.dg-input-icon-right</code> para colocarlo a la derecha.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain dg-stack dg-max-w-sm">
@@ -30,7 +30,7 @@ const pageContent = `
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Input group — input + addon o botón</div>
+      <h2 class="doc-sub">Input group</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">
         <code class="dg-code">.dg-input-group</code> une el input con un elemento adicional sin espacio.
         Úsalo para prefijos de URL, dominios, botones de acción o unidades.
@@ -55,7 +55,7 @@ const pageContent = `
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Contraseña con mostrar/ocultar</div>
+      <h2 class="doc-sub">Contraseña con mostrar/ocultar</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">
         <code class="dg-code">.dg-password-wrap</code> se wirea solo — no hace falta escribir el toggle a mano.
       </p>
@@ -85,7 +85,7 @@ const pageContent = `
      (#dg-eye ↔ #dg-eye-off) al hacer clic. No requiere configuración. --&gt;</pre></div>
 </div>
 
-      <div class="doc-sub">Número con − / +</div>
+      <h2 class="doc-sub">Número con − / +</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-number</code> envuelve un input numérico con dos botones. Usan el <code class="dg-code">min</code>, <code class="dg-code">max</code> y <code class="dg-code">step</code> del propio input, y se desactivan al llegar al límite. Útil para cantidades, huéspedes o unidades.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -101,7 +101,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Máscaras de entrada</div>
+      <h2 class="doc-sub">Máscaras de entrada</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">data-mask</code> el campo da formato mientras se escribe y pone el placeholder solo: <code class="dg-code">phone</code>, <code class="dg-code">phone_co</code>, <code class="dg-code">card</code>, <code class="dg-code">cvv</code>, <code class="dg-code">date_exp</code>, <code class="dg-code">zip</code> y <code class="dg-code">ssn</code>. Para otro formato usa <code class="dg-code">data-mask-pattern</code> (9 = número, A = letra, * = cualquiera), y para importes <code class="dg-code">data-currency</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -116,7 +116,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Código de verificación</div>
+      <h2 class="doc-sub">Código de verificación</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-otp</code> agrupa una casilla por carácter. Al escribir pasa sola a la siguiente, al borrar vuelve atrás y al pegar un código lo reparte entre todas. Al completarse lanza el evento <code class="dg-code">dg:complete</code> con el código; con <code class="dg-code">data-otp-type="text"</code> admite letras.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -135,7 +135,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Área de texto con contador</div>
+      <h2 class="doc-sub">Área de texto con contador</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">data-autosize</code> el área crece con el texto, hasta un máximo, y luego hace scroll. <code class="dg-code">.dg-counter</code> con <code class="dg-code">data-counter-for</code> cuenta los caracteres del campo y toma el límite de su <code class="dg-code">maxlength</code>. Se resalta al pasar del 90 %. Va en <code class="dg-code">.dg-field-foot</code>, junto a la ayuda.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -151,7 +151,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Etiquetas libres</div>
+      <h2 class="doc-sub">Etiquetas libres</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-tags</code> convierte lo que se escribe en etiquetas al pulsar Enter, una coma o Tab. Retroceso con el campo vacío quita la última, y al pegar una lista separada por comas se crean todas. Si la etiqueta ya existe, destella en lugar de repetirse. Las iniciales van en <code class="dg-code">data-value</code>, el tope en <code class="dg-code">data-max</code>. El valor llega al input oculto y al evento <code class="dg-code">dg:change</code>. Si las opciones son fijas, usa la <a href="/forms/selection">opción múltiple</a>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -167,7 +167,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Validación de campos</div>
+      <h2 class="doc-sub">Validación de campos</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Muestra el resultado de la validación bajo el campo con un mensaje <code class="dg-code">.dg-field-success</code> o <code class="dg-code">.dg-field-error</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -191,7 +191,46 @@ const pageContent = `
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Formulario completo de ejemplo</div>
+      <h2 class="doc-sub">Mensaje que se oculta</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">.is-collapsed</code> el mensaje no ocupa espacio y el campo de abajo queda pegado. Al quitar la clase, el mensaje se abre y empuja el contenido hacia abajo; al ponerla, se cierra igual. Vale para <code class="dg-code">.dg-field-error</code> y <code class="dg-code">.dg-field-success</code>. No uses <code class="dg-code">hidden</code>: con <code class="dg-code">display: none</code> no hay animación. Escribe menos de 4 letras para verlo.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <div class="dg-stack dg-gap-4 dg-max-w-md">
+          <div class="dg-field">
+            <label class="dg-label" for="usuarioNuevo">Usuario</label>
+            <input class="dg-input" id="usuarioNuevo" placeholder="Al menos 4 letras" />
+            <span class="dg-field-error is-collapsed" id="usuarioError">Usa al menos 4 letras, sin espacios.</span>
+          </div>
+          <div class="dg-field">
+            <label class="dg-label" for="correoNuevo">Correo</label>
+            <input class="dg-input" id="correoNuevo" type="email" placeholder="ana@ejemplo.com" />
+          </div>
+        </div>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-lang="html"><button class="cp">Copiar</button><pre>&lt;div class="dg-stack dg-gap-4 dg-max-w-md"&gt;
+  &lt;div class="dg-field"&gt;
+    &lt;label class="dg-label" for="usuarioNuevo"&gt;Usuario&lt;/label&gt;
+    &lt;input class="dg-input" id="usuarioNuevo" placeholder="Al menos 4 letras" /&gt;
+    &lt;span class="dg-field-error is-collapsed" id="usuarioError"&gt;Usa al menos 4 letras, sin espacios.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="dg-field"&gt;
+    &lt;label class="dg-label" for="correoNuevo"&gt;Correo&lt;/label&gt;
+    &lt;input class="dg-input" id="correoNuevo" type="email" placeholder="ana@ejemplo.com" /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const usuario = document.getElementById('usuarioNuevo');
+  const error = document.getElementById('usuarioError');
+  usuario.addEventListener('input', () =&gt; {
+    const mal = usuario.value !== '' &amp;&amp; !/^\S{4,}$/.test(usuario.value);
+    usuario.classList.toggle('is-invalid', mal);
+    error.classList.toggle('is-collapsed', !mal);
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Formulario completo de ejemplo</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Combina campos, texto de ayuda, select, textarea, checkbox y botones en un formulario real.</p>
       <div class="doc-example">
 <div class="doc-demo">
@@ -271,3 +310,13 @@ const pageContent = `
 <Layout title="Campos" lead="Inputs, selects y textareas: tamaños, iconos, grupos, contraseña, número, máscaras, código, contador, etiquetas y validación. Los estilos (presentación, esquinas y glass) están en Estilos." currentHref="/forms/fields">
   <Fragment set:html={pageContent} />
 </Layout>
+
+<script>
+  const usuario = document.getElementById('usuarioNuevo');
+  const error = document.getElementById('usuarioError');
+  usuario.addEventListener('input', () => {
+    const mal = usuario.value !== '' && !/^\S{4,}$/.test(usuario.value);
+    usuario.classList.toggle('is-invalid', mal);
+    error.classList.toggle('is-collapsed', !mal);
+  });
+</script>

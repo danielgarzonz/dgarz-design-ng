@@ -13,7 +13,7 @@ import Layout from "../../layouts/DocsLayout.astro";
   lead="Diálogos accesibles con header, body y footer. Variantes, posiciones y estados."
   currentHref="/components/modals"
 >
-  <p class="dg-muted dg-mb-4">Los modales son sólidos por defecto: usan la superficie del tema (clara u oscura), con header y footer opacos. Las esquinas del contenedor son squircle (<code>corner-shape: squircle</code>, radio 45px) en Chrome y Edge; en Safari se ve la esquina redondeada de 30px. Entran como un círculo que crece desde el centro y se transforma en el rectángulo redondeado del modal (al cerrar, vuelve a círculo y se cierra). Para glass, añade <code>is-glass</code> al modal o <code>data-surface="glass"</code> a <code>&lt;html&gt;</code>: fondo al 90% de opacidad con <code>backdrop-filter: saturate(1.8) blur(20px)</code>, header y footer translúcidos, y el blur animado al entrar y salir. Dentro de <code>data-surface="glass"</code>, <code>is-solid</code> mantiene un modal sólido. Con <em>reducir transparencia</em> activado, el glass vuelve a sólido automáticamente.</p>
+  <p class="dg-muted dg-mb-4">Los modales son sólidos por defecto: usan la superficie del tema (clara u oscura). El header tiene el mismo fondo que el modal y el título va a la izquierda; el footer flotante lleva un gris claro para separar las acciones del contenido. Las esquinas del contenedor son squircle (<code>corner-shape: squircle</code>, radio 45px) en Chrome y Edge; en Safari se ve la esquina redondeada de 30px. Entran como un círculo que crece desde el centro y se transforma en el rectángulo redondeado del modal (al cerrar, vuelve a círculo y se cierra). Para glass, añade <code>is-glass</code> al modal o <code>data-surface="glass"</code> a <code>&lt;html&gt;</code>: fondo al 90% de opacidad con <code>backdrop-filter: saturate(1.8) blur(20px)</code>, header y footer translúcidos, y el blur animado al entrar y salir. Dentro de <code>data-surface="glass"</code>, <code>is-solid</code> mantiene un modal sólido. Con <em>reducir transparencia</em> activado, el glass vuelve a sólido automáticamente.</p>
   <p class="dg-callout dg-callout-info">Los círculos de estado muestran ondas sólidas y translúcidas que se expanden suavemente. El botón de acción es negro primario. Las ondas permanecen estáticas con movimiento reducido.</p>
   <Fragment set:html={`
       <div class="dg-flex dg-items-center dg-gap-4 dg-mb-6">
@@ -33,212 +33,105 @@ import Layout from "../../layouts/DocsLayout.astro";
         Para cerrarlo, usa <code class="dg-code">data-dg-close</code> en el botón cancelar o la X.
       </div>
 
-      <div class="doc-sub" id="modal-basic-label">1. Modal básico</div>
+      <h2 class="doc-sub" id="modal-basic-label">Modal básico</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Estructura mínima: <code class="dg-code">.dg-modal-header</code>, <code class="dg-code">.dg-modal-body</code> y <code class="dg-code">.dg-modal-footer</code>. El botón lo abre con <code class="dg-code">data-dg-open</code>.</p>
       <section data-modal-basic-tabs>
         <div class="dg-segmented doc-modal-size-tabs" role="tablist" aria-labelledby="modal-basic-label">
           <button type="button" class="is-active" role="tab" id="modal-basic-tab-0" aria-controls="modal-basic-panel-0" aria-selected="true" tabindex="0">Básico</button>
           <button type="button" class="" role="tab" id="modal-basic-tab-1" aria-controls="modal-basic-panel-1" aria-selected="false" tabindex="-1">Con formulario</button>
+          <button type="button" class="" role="tab" id="modal-basic-tab-2" aria-controls="modal-basic-panel-2" aria-selected="false" tabindex="-1">Con color</button>
         </div>
 
         <div role="tabpanel" id="modal-basic-panel-0" aria-labelledby="modal-basic-tab-0" tabindex="0">
           <p class="dg-muted dg-text-sm dg-mt-3">Título, contenido y footer con las acciones.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
-            <button class="dg-btn" data-dg-open="#jsModal">Ver modal</button>
+            <button class="dg-btn" data-dg-open="#mdBasic">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#mi-modal"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="mi-modal" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal" role="dialog" aria-modal="true"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;
-      &lt;h3 class="dg-modal-title"&gt;Título&lt;/h3&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;Contenido aquí.&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Confirmar&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdBasic"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
         <div role="tabpanel" id="modal-basic-panel-1" aria-labelledby="modal-basic-tab-1" tabindex="0" hidden>
-          <p class="dg-muted dg-text-sm dg-mt-3">Formulario en dos columnas dentro de un modal amplio (<code class="dg-code">.dg-modal-xl</code>).</p>
+          <p class="dg-muted dg-text-sm dg-mt-3">Formulario en dos columnas con <code class="dg-code">.dg-modal-grid</code>.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdForm" aria-label="Ver modal con formulario">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#mi-form"&gt;Ver modal&lt;/button&gt;
+          <div class="doc-code" data-code-include="#mdForm"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
 
-&lt;div class="dg-modal-backdrop" id="mi-form" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-xl" role="dialog" aria-modal="true"&gt;
-    &lt;div class="dg-modal-header dg-modal-header-row"&gt;
-      &lt;h3 class="dg-modal-title"&gt;Nuevo cliente&lt;/h3&gt;
-      &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;&lt;/button&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;div class="dg-row"&gt;
-        &lt;div class="dg-col-12 dg-col-md-6"&gt;
-          &lt;div class="dg-field dg-mb-4"&gt;
-            &lt;label class="dg-label" for="nombre"&gt;Nombre&lt;/label&gt;
-            &lt;input id="nombre" class="dg-input" placeholder="Ana Rivas" /&gt;
-          &lt;/div&gt;
-          &lt;div class="dg-field dg-mb-4"&gt;
-            &lt;label class="dg-label" for="correo"&gt;Correo&lt;/label&gt;
-            &lt;input id="correo" class="dg-input" type="email" placeholder="ana@correo.com" /&gt;
-          &lt;/div&gt;
-          &lt;div class="dg-field"&gt;
-            &lt;label class="dg-label" for="plan"&gt;Plan&lt;/label&gt;
-            &lt;select id="plan" class="dg-select"&gt;
-              &lt;option&gt;Free&lt;/option&gt;
-              &lt;option&gt;Pro&lt;/option&gt;
-              &lt;option&gt;Studio&lt;/option&gt;
-            &lt;/select&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div class="dg-col-12 dg-col-md-6"&gt;
-          &lt;div class="dg-field dg-mb-4"&gt;
-            &lt;label class="dg-label" for="tel"&gt;Teléfono&lt;/label&gt;
-            &lt;input id="tel" class="dg-input" placeholder="+52 55 1234 5678" /&gt;
-          &lt;/div&gt;
-          &lt;div class="dg-field"&gt;
-            &lt;label class="dg-label" for="notas"&gt;Notas&lt;/label&gt;
-            &lt;textarea id="notas" class="dg-textarea" placeholder="Observaciones…"&gt;&lt;/textarea&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Crear cliente&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+        <div role="tabpanel" id="modal-basic-panel-2" aria-labelledby="modal-basic-tab-2" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3">El header no lleva fondo y el footer lleva un gris claro. Para cambiar cualquiera de los dos, añade una clase <code class="dg-code">dg-bg-*</code>.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#mdColor" aria-label="Ver modal con color">Ver modal</button>
+          </div>
+          <div class="doc-code" data-code-include="#mdColor"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
       </section>
 
-      <div class="doc-sub" id="modal-size-label">2. Tamaños: chico, mediano y full</div>
+      <h2 class="doc-sub" id="modal-size-label">Tamaños</h2>
       <section data-modal-size-tabs>
         <div class="dg-segmented doc-modal-size-tabs" role="tablist" aria-labelledby="modal-size-label">
-          <button type="button" class="is-active" role="tab" id="modal-size-tab-0" aria-controls="modal-size-panel-0" aria-selected="true" tabindex="0">Chico</button>
-          <button type="button" class="" role="tab" id="modal-size-tab-1" aria-controls="modal-size-panel-1" aria-selected="false" tabindex="-1">Mediano</button>
+          <button type="button" class="" role="tab" id="modal-size-tab-0" aria-controls="modal-size-panel-0" aria-selected="false" tabindex="-1">Chico</button>
+          <button type="button" class="is-active" role="tab" id="modal-size-tab-1" aria-controls="modal-size-panel-1" aria-selected="true" tabindex="0">Mediano</button>
           <button type="button" class="" role="tab" id="modal-size-tab-2" aria-controls="modal-size-panel-2" aria-selected="false" tabindex="-1">Full</button>
         </div>
-        <div role="tabpanel" id="modal-size-panel-0" aria-labelledby="modal-size-tab-0" tabindex="0">
-          <p class="dg-muted dg-text-sm dg-mt-3">Una columna · 360px</p>
+        <div role="tabpanel" id="modal-size-panel-0" aria-labelledby="modal-size-tab-0" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-modal-sm</code> · 360px · siempre una columna. Para avisos, confirmaciones y formularios cortos.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdSm">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploSize0"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploSize0" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm" role="dialog" aria-modal="true"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;&lt;svg class="dg-icon dg-icon-sm"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title"&gt;Modal pequeño&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;&lt;div class="dg-field"&gt;&lt;label class="dg-label" for="smallName"&gt;Nombre&lt;/label&gt;&lt;input class="dg-input" id="smallName" placeholder="Nombre completo" /&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;&lt;button class="dg-btn" data-dg-close&gt;Entendido&lt;/button&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdSm"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
-        <div role="tabpanel" id="modal-size-panel-1" aria-labelledby="modal-size-tab-1" tabindex="0" hidden>
-          <p class="dg-muted dg-text-sm dg-mt-3">Dos columnas · 720px; se apilan en móvil</p>
+        <div role="tabpanel" id="modal-size-panel-1" aria-labelledby="modal-size-tab-1" tabindex="0">
+          <p class="dg-muted dg-text-sm dg-mt-3">Por defecto, sin clase. 720px · hasta dos columnas con <code class="dg-code">.dg-modal-grid</code>; en pantallas de menos de 640px se apilan en una.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#jsModal">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploSize1"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploSize1" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal" role="dialog" aria-modal="true" aria-labelledby="ejemploSize1Title"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;&lt;svg class="dg-icon dg-icon-sm"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="ejemploSize1Title"&gt;Modal accesible&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;&lt;div class="dg-modal-grid"&gt;&lt;div class="dg-field"&gt;&lt;label class="dg-label" for="modalName"&gt;Nombre&lt;/label&gt;&lt;input class="dg-input" id="modalName" placeholder="Nombre completo" /&gt;&lt;/div&gt;&lt;div class="dg-field"&gt;&lt;label class="dg-label" for="modalEmail"&gt;Correo&lt;/label&gt;&lt;input class="dg-input" id="modalEmail" type="email" placeholder="nombre@ejemplo.com" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Entendido&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#jsModal"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
         <div role="tabpanel" id="modal-size-panel-2" aria-labelledby="modal-size-tab-2" tabindex="0" hidden>
-          <p class="dg-muted dg-text-sm dg-mt-3">Pantalla completa · contenido centrado</p>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-modal-full</code> · toda la pantalla · hasta dos columnas, como el mediano, con el contenido centrado (máximo 1100px).</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdFull">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploSize2"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploSize2" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-full" role="dialog" aria-modal="true" aria-labelledby="ejemploSize2Title"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;×&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="ejemploSize2Title"&gt;Modal full&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;&lt;div class="dg-modal-content"&gt;&lt;div class="dg-modal-grid"&gt;&lt;div class="dg-field"&gt;&lt;label class="dg-label" for="fullName"&gt;Nombre&lt;/label&gt;&lt;input class="dg-input" id="fullName" placeholder="Nombre completo" /&gt;&lt;/div&gt;&lt;div class="dg-field"&gt;&lt;label class="dg-label" for="fullEmail"&gt;Correo&lt;/label&gt;&lt;input class="dg-input" id="fullEmail" type="email" placeholder="nombre@ejemplo.com" /&gt;&lt;/div&gt;&lt;div class="dg-field"&gt;&lt;label class="dg-label" for="fullNotes"&gt;Notas&lt;/label&gt;&lt;textarea class="dg-textarea" id="fullNotes" placeholder="Contenido centrado en la pantalla completa"&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Aceptar&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdFull"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
       </section>
 
-      <div class="doc-sub">Botón opcional: mediano ↔ pantalla completa</div>
+      <h2 class="doc-sub">Ampliar a pantalla completa</h2>
       <p class="dg-muted dg-mb-4">Agrega <code>data-dg-modal-resize</code> a un botón dentro del modal. Las flechas diagonales alternan entre 720px y pantalla completa con una transición suave, sin cerrar el diálogo ni perder los datos. Se respeta el movimiento reducido. Los controles de cerrar y cambiar tamaño usan iconos blancos sobre círculos negros pequeños.</p>
       <div class="doc-example">
 <div class="doc-demo"><button class="dg-btn" data-dg-open="#mdResizable" aria-label="Ver modal adaptable">Ver modal</button></div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;div class="dg-modal-backdrop" id="mdResizable" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-md" role="dialog" aria-modal="true" aria-labelledby="mdResizableTitle"&gt;
-    &lt;button type="button" class="dg-modal-resize" data-dg-modal-resize aria-label="Ampliar a pantalla completa" aria-pressed="false"&gt;&lt;svg class="dg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path data-dg-modal-size-icon d="M14 10l7-7m-6 0h6v6M10 14l-7 7m0-6v6h6"/&gt;&lt;/svg&gt;&lt;/button&gt;
-    &lt;button type="button" class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;&lt;svg class="dg-icon" aria-hidden="true"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="mdResizableTitle"&gt;Modal adaptable&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;&lt;div class="dg-modal-content"&gt;
-      &lt;p class="dg-mb-4"&gt;Usa el botón junto a la X para alternar entre mediano y pantalla completa. El contenido y tus cambios se conservan.&lt;/p&gt;
-      &lt;div class="dg-field"&gt;&lt;label class="dg-label" for="resizeNotes"&gt;Notas&lt;/label&gt;&lt;textarea class="dg-textarea" id="resizeNotes" placeholder="Escribe y cambia el tamaño del modal"&gt;&lt;/textarea&gt;&lt;/div&gt;
-    &lt;/div&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Aceptar&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+      <div class="doc-code" data-code-include="#mdResizable"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub" id="modal-footer-label">3. Variantes de footer</div>
+      <h2 class="doc-sub" id="modal-footer-label">Variantes de footer</h2>
       <section data-modal-footer-tabs>
         <div class="dg-segmented doc-modal-size-tabs" role="tablist" aria-labelledby="modal-footer-label">
-          <button type="button" class="is-active" role="tab" id="modal-footer-tab-0" aria-controls="modal-footer-panel-0" aria-selected="true" tabindex="0">Flotante estándar</button>
+          <button type="button" class="is-active" role="tab" id="modal-footer-tab-0" aria-controls="modal-footer-panel-0" aria-selected="true" tabindex="0">Flotante</button>
           <button type="button" class="" role="tab" id="modal-footer-tab-1" aria-controls="modal-footer-panel-1" aria-selected="false" tabindex="-1">Flotante ampliado</button>
           <button type="button" class="" role="tab" id="modal-footer-tab-2" aria-controls="modal-footer-panel-2" aria-selected="false" tabindex="-1">Tradicional (flush)</button>
           <button type="button" class="" role="tab" id="modal-footer-tab-3" aria-controls="modal-footer-panel-3" aria-selected="false" tabindex="-1">Solo iconos</button>
         </div>
 
         <div role="tabpanel" id="modal-footer-panel-0" aria-labelledby="modal-footer-tab-0" tabindex="0">
-          <p class="dg-muted dg-text-sm dg-mt-3">Por defecto · centrado y ajustado al ancho de los botones con esquinas redondeadas</p>
+          <p class="dg-muted dg-text-sm dg-mt-3">Por defecto, sin clase. Centrado y ajustado al ancho de los botones.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdDefaultFooter">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploFooterDefault"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploFooterDefault" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal" role="dialog" aria-modal="true" aria-labelledby="ejemploFooterDefaultTitle"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;×&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="ejemploFooterDefaultTitle"&gt;Footer flotante estándar&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;El footer es flotante por defecto, centrado y ajustado al ancho de los botones.&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Aceptar&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdDefaultFooter"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -248,19 +141,7 @@ import Layout from "../../layouts/DocsLayout.astro";
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdWideFooter">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploFooterWide"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploFooterWide" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal" role="dialog" aria-modal="true" aria-labelledby="ejemploFooterWideTitle"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;×&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="ejemploFooterWideTitle"&gt;Footer flotante ampliado&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;El footer se expande a lo ancho del diálogo manteniendo su margen y esquinas redondeadas.&lt;/div&gt;
-    &lt;div class="dg-modal-footer dg-modal-footer-wide is-between"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Guardar cambios&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdWideFooter"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -270,19 +151,7 @@ import Layout from "../../layouts/DocsLayout.astro";
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdFlushFooter">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploFooterFlush"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploFooterFlush" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal" role="dialog" aria-modal="true" aria-labelledby="ejemploFooterFlushTitle"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;×&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="ejemploFooterFlushTitle"&gt;Footer tradicional (flush)&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;El footer se extiende al ancho completo del modal y queda adherido al borde inferior.&lt;/div&gt;
-    &lt;div class="dg-modal-footer dg-modal-footer-flush"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn" data-dg-close&gt;Aceptar&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdFlushFooter"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -292,58 +161,12 @@ import Layout from "../../layouts/DocsLayout.astro";
 <div class="doc-demo is-plain">
             <button class="dg-btn" data-dg-open="#mdIconFooter">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#ejemploIconFooter"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="ejemploIconFooter" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm" role="dialog" aria-modal="true" aria-labelledby="ejemploIconFooterTitle"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;×&lt;/button&gt;
-    &lt;div class="dg-modal-header"&gt;&lt;h3 class="dg-modal-title" id="ejemploIconFooterTitle"&gt;Acciones rápidas&lt;/h3&gt;&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;El footer flotante se ajusta automáticamente a los botones redondos con solo iconos.&lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-ghost dg-btn-icon" data-dg-close aria-label="Cerrar"&gt;
-        &lt;svg class="dg-icon"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;
-      &lt;/button&gt;
-      &lt;button class="dg-btn dg-btn-ghost dg-btn-icon" aria-label="Destacar"&gt;
-        &lt;svg class="dg-icon"&gt;&lt;use href="#dg-star"/&gt;&lt;/svg&gt;
-      &lt;/button&gt;
-      &lt;button class="dg-btn dg-btn-danger dg-btn-icon" aria-label="Eliminar"&gt;
-        &lt;svg class="dg-icon"&gt;&lt;use href="#dg-trash"/&gt;&lt;/svg&gt;
-      &lt;/button&gt;
-      &lt;button class="dg-btn dg-btn-icon" data-dg-close aria-label="Confirmar"&gt;
-        &lt;svg class="dg-icon"&gt;&lt;use href="#dg-check"/&gt;&lt;/svg&gt;
-      &lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdIconFooter"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
       </section>
 
-      <div class="doc-sub">4. Confirmación con icono</div>
-      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-modal-confirm</code> destaca un icono y pide una decisión. Úsalo antes de acciones difíciles de deshacer.</p>
-      <div class="doc-example">
-<div class="doc-demo is-plain">
-        <button class="dg-btn dg-btn-danger" data-dg-open="#mdConfirm" aria-label="Ver modal de confirmación">Ver modal</button>
-      </div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn dg-btn-danger" data-dg-open="#mi-confirm"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="mi-confirm" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm dg-modal-confirm" role="dialog" aria-modal="true" aria-labelledby="mi-confirm-title"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;…&lt;/button&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;span class="dg-modal-icon is-danger"&gt;…&lt;/span&gt;
-      &lt;h3 class="dg-modal-title" id="mi-confirm-title"&gt;¿Eliminar proyecto?&lt;/h3&gt;
-      &lt;p&gt;Esta acción es permanente y no se puede deshacer.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
-      &lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Eliminar&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
-</div>
-
-      <div class="doc-sub" id="modal-pos-label">5. Efectos de entrada</div>
+      <h2 class="doc-sub" id="modal-pos-label">Efectos de entrada</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Cinco formas de aparecer, todas de 1 s y con la salida inversa. El fondo oscuro se funde a la vez. Añade la clase al <code class="dg-code">.dg-modal</code>; sin clase se usa el círculo. Pensados para modales sólidos; con <em>reducir movimiento</em> no se animan.</p>
       <section data-modal-pos-tabs>
         <div class="dg-segmented doc-modal-size-tabs" role="tablist" aria-labelledby="modal-pos-label">
@@ -355,14 +178,12 @@ import Layout from "../../layouts/DocsLayout.astro";
         </div>
 
         <div role="tabpanel" id="modal-pos-panel-0" aria-labelledby="modal-pos-tab-0" tabindex="0">
-          <p class="dg-muted dg-text-sm dg-mt-3">Por defecto. Un círculo crece desde el centro y se transforma en el rectángulo redondeado del modal; al cerrar, vuelve a ser círculo y se cierra hacia el centro.</p>
+          <p class="dg-muted dg-text-sm dg-mt-3">Por defecto, sin clase. Un círculo crece desde el centro y se transforma en el rectángulo redondeado del modal; al cerrar, vuelve a ser círculo y se cierra hacia el centro.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
-            <button class="dg-btn" data-effect-demo="" data-effect-label="Círculo" aria-label="Ver modal con efecto círculo">Ver modal</button>
+            <button class="dg-btn" data-dg-open="#mdEffectCircle" aria-label="Ver modal con efecto círculo">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;div class=&quot;dg-modal-backdrop&quot; id=&quot;mi-modal&quot; data-dg-backdrop=&quot;&quot; hidden&gt;
-  &lt;div class=&quot;dg-modal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;...&lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdEffectCircle"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -370,11 +191,9 @@ import Layout from "../../layouts/DocsLayout.astro";
           <p class="dg-muted dg-text-sm dg-mt-3"><code>.dg-modal-zoom</code> · Crece desde un poco más pequeño mientras aparece; al cerrar se encoge y se desvanece.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
-            <button class="dg-btn" data-effect-demo="dg-modal-zoom" data-effect-label="Zoom" aria-label="Ver modal con efecto zoom">Ver modal</button>
+            <button class="dg-btn" data-dg-open="#mdEffectZoom" aria-label="Ver modal con efecto zoom">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;div class=&quot;dg-modal-backdrop&quot; id=&quot;mi-modal&quot; data-dg-backdrop=&quot;&quot; hidden&gt;
-  &lt;div class=&quot;dg-modal dg-modal-zoom&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;...&lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdEffectZoom"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -382,11 +201,9 @@ import Layout from "../../layouts/DocsLayout.astro";
           <p class="dg-muted dg-text-sm dg-mt-3"><code>.dg-modal-blur</code> · Aparece desenfocado y se enfoca; al cerrar vuelve a desenfocarse.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
-            <button class="dg-btn" data-effect-demo="dg-modal-blur" data-effect-label="Desenfoque" aria-label="Ver modal con efecto desenfoque">Ver modal</button>
+            <button class="dg-btn" data-dg-open="#mdEffectBlur" aria-label="Ver modal con efecto desenfoque">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;div class=&quot;dg-modal-backdrop&quot; id=&quot;mi-modal&quot; data-dg-backdrop=&quot;&quot; hidden&gt;
-  &lt;div class=&quot;dg-modal dg-modal-blur&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;...&lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdEffectBlur"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -394,11 +211,9 @@ import Layout from "../../layouts/DocsLayout.astro";
           <p class="dg-muted dg-text-sm dg-mt-3"><code>.dg-modal-flip</code> · Gira hacia el frente en perspectiva desde su borde superior.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
-            <button class="dg-btn" data-effect-demo="dg-modal-flip" data-effect-label="Giro 3D" aria-label="Ver modal con efecto giro 3D">Ver modal</button>
+            <button class="dg-btn" data-dg-open="#mdEffectFlip" aria-label="Ver modal con efecto giro 3D">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;div class=&quot;dg-modal-backdrop&quot; id=&quot;mi-modal&quot; data-dg-backdrop=&quot;&quot; hidden&gt;
-  &lt;div class=&quot;dg-modal dg-modal-flip&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;...&lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdEffectFlip"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
 
@@ -406,127 +221,22 @@ import Layout from "../../layouts/DocsLayout.astro";
           <p class="dg-muted dg-text-sm dg-mt-3"><code>.dg-modal-curtain</code> · Se abre desde la línea central hacia los lados, como una cortina.</p>
           <div class="doc-example">
 <div class="doc-demo is-plain">
-            <button class="dg-btn" data-effect-demo="dg-modal-curtain" data-effect-label="Cortina" aria-label="Ver modal con efecto cortina">Ver modal</button>
+            <button class="dg-btn" data-dg-open="#mdEffectCurtain" aria-label="Ver modal con efecto cortina">Ver modal</button>
           </div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;div class=&quot;dg-modal-backdrop&quot; id=&quot;mi-modal&quot; data-dg-backdrop=&quot;&quot; hidden&gt;
-  &lt;div class=&quot;dg-modal dg-modal-curtain&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;...&lt;/div&gt;
-&lt;/div&gt;</pre></div>
+          <div class="doc-code" data-code-include="#mdEffectCurtain"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
       </section>
 
-      <div class="doc-sub" id="modal-status-label">6. Modales de estado</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Éxito, aviso, error e información. Cada icono tiene una onda sólida y translúcida, y el botón de acción es negro primario.</p>
-      <section data-modal-status-tabs>
-        <div class="dg-segmented doc-modal-size-tabs" role="tablist" aria-labelledby="modal-status-label">
-          <button type="button" role="tab" id="modal-status-tab-success" aria-controls="modal-status-panel-success" aria-selected="true" tabindex="0" class="is-active">Éxito</button>
-          <button type="button" role="tab" id="modal-status-tab-warning" aria-controls="modal-status-panel-warning" aria-selected="false" tabindex="-1" class="">Aviso</button>
-          <button type="button" role="tab" id="modal-status-tab-danger" aria-controls="modal-status-panel-danger" aria-selected="false" tabindex="-1" class="">Error</button>
-          <button type="button" role="tab" id="modal-status-tab-info" aria-controls="modal-status-panel-info" aria-selected="false" tabindex="-1" class="">Información</button>
-        </div>
-        <div role="tabpanel" id="modal-status-panel-success" aria-labelledby="modal-status-tab-success" tabindex="0">
-          <p class="dg-muted dg-text-sm dg-mt-3">Todo salió bien. Puedes continuar.</p>
-          <div class="doc-example">
-<div class="doc-demo is-plain"><button class="dg-btn" data-status="success" aria-label="Ver modal de éxito">Ver modal</button></div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#modal-success"&gt;Ver modal&lt;/button&gt;
-&lt;div class="dg-modal-backdrop" id="modal-success" data-dg-backdrop="" data-dg-static hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="dialog" aria-modal="true" aria-labelledby="modal-success-title"&gt;
-    &lt;div class="dg-modal-status-hero"&gt;
-      &lt;span class="dg-modal-icon is-success"&gt;&lt;svg class="dg-icon" aria-hidden="true"&gt;&lt;use href="#dg-check"/&gt;&lt;/svg&gt;&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;h3 class="dg-modal-title" id="modal-success-title"&gt;Operación exitosa&lt;/h3&gt;
-      &lt;p&gt;Todo salió bien. Puedes continuar.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;&lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Aceptar&lt;/button&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
-</div>
-        </div>
-        <div role="tabpanel" id="modal-status-panel-warning" aria-labelledby="modal-status-tab-warning" tabindex="0" hidden>
-          <p class="dg-muted dg-text-sm dg-mt-3">Revisa los datos antes de continuar.</p>
-          <div class="doc-example">
-<div class="doc-demo is-plain"><button class="dg-btn" data-status="warning" aria-label="Ver modal de aviso">Ver modal</button></div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#modal-warning"&gt;Ver modal&lt;/button&gt;
-&lt;div class="dg-modal-backdrop" id="modal-warning" data-dg-backdrop="" data-dg-static hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm dg-modal-accent is-warning" role="dialog" aria-modal="true" aria-labelledby="modal-warning-title"&gt;
-    &lt;div class="dg-modal-status-hero"&gt;
-      &lt;span class="dg-modal-icon is-warning"&gt;&lt;svg class="dg-icon" aria-hidden="true"&gt;&lt;use href="#dg-alert-tri"/&gt;&lt;/svg&gt;&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;h3 class="dg-modal-title" id="modal-warning-title"&gt;Atención requerida&lt;/h3&gt;
-      &lt;p&gt;Revisa los datos antes de continuar.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;&lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Continuar&lt;/button&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
-</div>
-        </div>
-        <div role="tabpanel" id="modal-status-panel-danger" aria-labelledby="modal-status-tab-danger" tabindex="0" hidden>
-          <p class="dg-muted dg-text-sm dg-mt-3">Algo salió mal. Intenta de nuevo.</p>
-          <div class="doc-example">
-<div class="doc-demo is-plain"><button class="dg-btn" data-status="danger" aria-label="Ver modal de error">Ver modal</button></div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#modal-danger"&gt;Ver modal&lt;/button&gt;
-&lt;div class="dg-modal-backdrop" id="modal-danger" data-dg-backdrop="" data-dg-static hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm dg-modal-accent is-danger" role="dialog" aria-modal="true" aria-labelledby="modal-danger-title"&gt;
-    &lt;div class="dg-modal-status-hero"&gt;
-      &lt;span class="dg-modal-icon is-danger"&gt;&lt;svg class="dg-icon" aria-hidden="true"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;h3 class="dg-modal-title" id="modal-danger-title"&gt;Error inesperado&lt;/h3&gt;
-      &lt;p&gt;Algo salió mal. Intenta de nuevo.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;&lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Reintentar&lt;/button&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
-</div>
-        </div>
-        <div role="tabpanel" id="modal-status-panel-info" aria-labelledby="modal-status-tab-info" tabindex="0" hidden>
-          <p class="dg-muted dg-text-sm dg-mt-3">Ten en cuenta este detalle antes de seguir.</p>
-          <div class="doc-example">
-<div class="doc-demo is-plain"><button class="dg-btn" data-status="info" aria-label="Ver modal de información">Ver modal</button></div>
-          <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#modal-info"&gt;Ver modal&lt;/button&gt;
-&lt;div class="dg-modal-backdrop" id="modal-info" data-dg-backdrop="" data-dg-static hidden&gt;
-  &lt;div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="dialog" aria-modal="true" aria-labelledby="modal-info-title"&gt;
-    &lt;div class="dg-modal-status-hero"&gt;
-      &lt;span class="dg-modal-icon is-info"&gt;&lt;svg class="dg-icon" aria-hidden="true"&gt;&lt;use href="#dg-info"/&gt;&lt;/svg&gt;&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;h3 class="dg-modal-title" id="modal-info-title"&gt;Información&lt;/h3&gt;
-      &lt;p&gt;Ten en cuenta este detalle antes de seguir.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;&lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Entendido&lt;/button&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
-</div>
-        </div>
-      </section>
+      <p class="dg-muted dg-text-sm dg-mb-6">Los modales de estado (éxito, aviso, error e información) y la confirmación con icono están en <a href="/alerts">Alertas</a>.</p>
 
-      <div class="doc-sub">7. Onboarding</div>
+      <h2 class="doc-sub">Onboarding</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-modal-onboard</code> presenta una función nueva, con una imagen en <code class="dg-code">.dg-onboard-media</code> y un indicador de paso en <code class="dg-code">.dg-onboard-step</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
         <button class="dg-btn" data-dg-open="#mdOnboard" aria-label="Ver modal de onboarding">Ver modal</button>
       </div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" data-dg-open="#mi-onboard"&gt;Ver modal&lt;/button&gt;
-
-&lt;div class="dg-modal-backdrop" id="mi-onboard" data-dg-backdrop="" hidden&gt;
-  &lt;div class="dg-modal dg-modal-onboard" role="dialog" aria-modal="true"&gt;
-    &lt;button class="dg-modal-close" data-dg-close aria-label="Cerrar"&gt;…&lt;/button&gt;
-    &lt;div class="dg-onboard-media"&gt;…&lt;/div&gt;
-    &lt;div class="dg-modal-body"&gt;
-      &lt;span class="dg-onboard-step"&gt;Paso 1 de 3&lt;/span&gt;
-      &lt;h3 class="dg-modal-title"&gt;Te damos la bienvenida&lt;/h3&gt;
-      &lt;p&gt;Descripción del paso.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="dg-modal-footer"&gt;
-      &lt;!-- Desactiva Anterior en el primer paso; en los demás vuelve al paso previo --&gt;
-      &lt;button type="button" class="dg-btn dg-btn-ghost" id="onboardPrev" disabled&gt;Anterior&lt;/button&gt;
-      &lt;div class="dg-onboard-dots"&gt;&lt;i class="is-active"&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
-      &lt;button class="dg-btn"&gt;Siguiente&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre></div>
+      <div class="doc-code" data-code-include="#mdOnboard"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
 `} />
@@ -536,53 +246,99 @@ import Layout from "../../layouts/DocsLayout.astro";
   MODAL BACKDROPS — deben estar en el DOM para que data-dg-open funcione
   ============================================================ -->
 
+<div class="dg-modal-backdrop" id="mdBasic" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-md" role="dialog" aria-modal="true" aria-labelledby="mdBasicTitle">
+    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdBasicTitle">Modal básico</h3></div>
+    <div class="dg-modal-body"><p>El contenido va en <code>.dg-modal-body</code>. Si es más alto que la pantalla, hace scroll y el título y las acciones se quedan fijos.</p></div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="mdColor" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-md" role="dialog" aria-modal="true" aria-labelledby="mdColorTitle">
+    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+    <div class="dg-modal-header dg-bg-surface-3"><h3 class="dg-modal-title" id="mdColorTitle">Header con color</h3></div>
+    <div class="dg-modal-body"><p>Aquí el header y el footer llevan <code>.dg-bg-surface-3</code>. Sirve cualquier clase <code>dg-bg-*</code>.</p></div>
+    <div class="dg-modal-footer dg-bg-surface-3">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
 <div class="dg-modal-backdrop" id="jsModal" data-dg-backdrop="" hidden>
   <div class="dg-modal" role="dialog" aria-modal="true" aria-labelledby="jsModalTitle">
     <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
-    <div class="dg-modal-header"><h3 class="dg-modal-title" id="jsModalTitle">Modal accesible</h3></div>
-    <div class="dg-modal-body"><div class="dg-modal-grid"><div class="dg-field"><label class="dg-label" for="modalName">Nombre</label><input class="dg-input" id="modalName" placeholder="Nombre completo" /></div><div class="dg-field"><label class="dg-label" for="modalEmail">Correo</label><input class="dg-input" id="modalEmail" type="email" placeholder="nombre@ejemplo.com" /></div></div></div>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="jsModalTitle">Modal mediano</h3></div>
+    <div class="dg-modal-body"><div class="dg-modal-grid">
+      <div class="dg-field"><label class="dg-label" for="mdName">Nombre</label><input class="dg-input" id="mdName" placeholder="Ana" /></div>
+      <div class="dg-field"><label class="dg-label" for="mdLast">Apellidos</label><input class="dg-input" id="mdLast" placeholder="Rivas Soto" /></div>
+      <div class="dg-field"><label class="dg-label" for="mdEmail">Correo</label><input class="dg-input" id="mdEmail" type="email" placeholder="ana@ejemplo.com" /></div>
+      <div class="dg-field"><label class="dg-label" for="mdPhone">Teléfono</label><input class="dg-input" id="mdPhone" type="tel" placeholder="+52 55 1234 5678" /></div>
+      <div class="dg-field"><label class="dg-label" for="mdCompany">Empresa</label><input class="dg-input" id="mdCompany" placeholder="Estudio Norte" /></div>
+      <div class="dg-field"><label class="dg-label" for="mdJob">Cargo</label><input class="dg-input" id="mdJob" placeholder="Diseñadora" /></div>
+      <div class="dg-field"><label class="dg-label" for="mdCountry">País</label><select class="dg-select" id="mdCountry"><option>México</option><option>Colombia</option><option>España</option><option>Argentina</option><option>Chile</option></select></div>
+      <div class="dg-field"><label class="dg-label" for="mdCity">Ciudad</label><input class="dg-input" id="mdCity" placeholder="Ciudad de México" /></div>
+      <div class="dg-field dg-span-full"><label class="dg-label" for="mdMsg">Mensaje</label><textarea class="dg-textarea" id="mdMsg" placeholder="Cuéntanos qué necesitas"></textarea></div>
+      <label class="dg-check dg-span-full"><input type="checkbox" /><span class="dg-check-box"></span> Acepto la política de privacidad</label>
+    </div></div>
     <div class="dg-modal-footer">
       <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
-      <button class="dg-btn" data-dg-close>Entendido</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Enviar</button>
     </div>
   </div>
 </div>
 
 <div class="dg-modal-backdrop" id="mdSm" data-dg-backdrop="" hidden>
-  <div class="dg-modal dg-modal-sm" role="dialog" aria-modal="true">
+  <div class="dg-modal dg-modal-sm" role="dialog" aria-modal="true" aria-labelledby="mdSmTitle">
     <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
-    <div class="dg-modal-header"><h3 class="dg-modal-title">Modal pequeño</h3></div>
-    <div class="dg-modal-body"><div class="dg-field"><label class="dg-label" for="smallName">Nombre</label><input class="dg-input" id="smallName" placeholder="Nombre completo" /></div></div>
-    <div class="dg-modal-footer"><button class="dg-btn" data-dg-close>Entendido</button></div>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdSmTitle">Modal chico</h3></div>
+    <div class="dg-modal-body"><div class="dg-modal-grid">
+      <div class="dg-field"><label class="dg-label" for="smName">Nombre</label><input class="dg-input" id="smName" placeholder="Nombre completo" /></div>
+      <div class="dg-field"><label class="dg-label" for="smEmail">Correo</label><input class="dg-input" id="smEmail" type="email" placeholder="nombre@ejemplo.com" /></div>
+      <div class="dg-field"><label class="dg-label" for="smRole">Rol</label><select class="dg-select" id="smRole"><option>Lectura</option><option>Edición</option><option>Administración</option></select></div>
+      <div class="dg-field"><label class="dg-label" for="smMsg">Mensaje</label><textarea class="dg-textarea" id="smMsg" placeholder="Opcional"></textarea></div>
+      <label class="dg-check"><input type="checkbox" /><span class="dg-check-box"></span> Enviar una copia a mi correo</label>
+    </div></div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Enviar</button>
+    </div>
   </div>
 </div>
 
 <div class="dg-modal-backdrop" id="mdFull" data-dg-backdrop="" hidden>
   <div class="dg-modal dg-modal-full" role="dialog" aria-modal="true" aria-labelledby="mdFullTitle">
-    <button class="dg-modal-close" data-dg-close aria-label="Cerrar">×</button>
-    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdFullTitle">Modal full</h3></div>
-    <div class="dg-modal-body"><div class="dg-modal-content"><div class="dg-modal-grid"><div class="dg-field"><label class="dg-label" for="fullName">Nombre</label><input class="dg-input" id="fullName" placeholder="Nombre completo" /></div><div class="dg-field"><label class="dg-label" for="fullEmail">Correo</label><input class="dg-input" id="fullEmail" type="email" placeholder="nombre@ejemplo.com" /></div><div class="dg-field"><label class="dg-label" for="fullNotes">Notas</label><textarea class="dg-textarea" id="fullNotes" placeholder="Contenido centrado en la pantalla completa"></textarea></div></div></div></div>
-    <div class="dg-modal-footer">
-      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
-      <button class="dg-btn" data-dg-close>Aceptar</button>
-    </div>
-  </div>
-</div>
-
-<div class="dg-modal-backdrop" id="mdLg" data-dg-backdrop="" hidden>
-  <div class="dg-modal dg-modal-lg" role="dialog" aria-modal="true">
     <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
-    <div class="dg-modal-header"><h3 class="dg-modal-title">Modal grande</h3></div>
-    <div class="dg-modal-body">Con <code>.dg-modal-lg</code>. El cuerpo hace scroll si el contenido excede la altura disponible.</div>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdFullTitle">Modal full</h3></div>
+    <div class="dg-modal-body"><div class="dg-modal-content"><div class="dg-modal-grid">
+      <div class="dg-field"><label class="dg-label" for="fullName">Nombre</label><input class="dg-input" id="fullName" placeholder="Ana" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullLast">Apellidos</label><input class="dg-input" id="fullLast" placeholder="Rivas Soto" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullEmail">Correo</label><input class="dg-input" id="fullEmail" type="email" placeholder="ana@ejemplo.com" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullPhone">Teléfono</label><input class="dg-input" id="fullPhone" type="tel" placeholder="+52 55 1234 5678" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullCompany">Empresa</label><input class="dg-input" id="fullCompany" placeholder="Estudio Norte" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullJob">Cargo</label><input class="dg-input" id="fullJob" placeholder="Diseñadora" /></div>
+      <div class="dg-field dg-span-full"><label class="dg-label" for="fullStreet">Dirección</label><input class="dg-input" id="fullStreet" placeholder="Calle, número e interior" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullCity">Ciudad</label><input class="dg-input" id="fullCity" placeholder="Ciudad de México" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullZip">Código postal</label><input class="dg-input" id="fullZip" inputmode="numeric" placeholder="06700" /></div>
+      <div class="dg-field"><label class="dg-label" for="fullCountry">País</label><select class="dg-select" id="fullCountry"><option>México</option><option>Colombia</option><option>España</option><option>Argentina</option><option>Chile</option></select></div>
+      <div class="dg-field"><label class="dg-label" for="fullPlan">Plan</label><select class="dg-select" id="fullPlan"><option>Free</option><option>Pro</option><option>Studio</option></select></div>
+      <div class="dg-field dg-span-full"><label class="dg-label" for="fullNotes">Notas</label><textarea class="dg-textarea" id="fullNotes" placeholder="Observaciones"></textarea></div>
+      <label class="dg-check dg-span-full"><input type="checkbox" /><span class="dg-check-box"></span> Recibir novedades por correo</label>
+    </div></div></div>
     <div class="dg-modal-footer">
       <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
-      <button class="dg-btn" data-dg-close>Guardar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Guardar</button>
     </div>
   </div>
 </div>
 
 <div class="dg-modal-backdrop" id="mdForm" data-dg-backdrop="" hidden>
-  <div class="dg-modal dg-modal-xl" role="dialog" aria-modal="true" aria-labelledby="mdFormTitle">
+  <div class="dg-modal dg-modal-md" role="dialog" aria-modal="true" aria-labelledby="mdFormTitle">
     <div class="dg-modal-header dg-modal-header-row">
       <h3 class="dg-modal-title" id="mdFormTitle">Nuevo cliente</h3>
       <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
@@ -607,45 +363,51 @@ import Layout from "../../layouts/DocsLayout.astro";
   </div>
 </div>
 
-<div class="dg-modal-backdrop" id="mdConfirm" data-dg-backdrop="" hidden>
-  <div class="dg-modal dg-modal-sm dg-modal-confirm" role="dialog" aria-modal="true" aria-labelledby="mdConfirmTitle">
+<div class="dg-modal-backdrop" id="mdEffectCircle" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-sm" role="dialog" aria-modal="true" aria-labelledby="mdEffectCircleTitle">
     <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
-    <div class="dg-modal-body">
-      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-lg"><use href="#dg-x"/></svg></span>
-      <h3 class="dg-modal-title" id="mdConfirmTitle">¿Eliminar proyecto?</h3>
-      <p>Esta acción es permanente y no se puede deshacer.</p>
-    </div>
-    <div class="dg-modal-footer">
-      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
-      <button class="dg-btn dg-btn-primary" data-dg-close>Eliminar</button>
-    </div>
-
-  </div>
-</div>
-
-<div class="dg-modal-backdrop" id="mdPos" data-dg-backdrop="" hidden>
-  <div class="dg-modal dg-modal-sm" id="mdPosCard" role="dialog" aria-modal="true" aria-labelledby="mdPosTitle">
-    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
-    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdPosTitle">Efecto de entrada</h3></div>
-    <div class="dg-modal-body" id="mdPosBody">Ciérralo para ver también la salida.</div>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdEffectCircleTitle">Círculo</h3></div>
+    <div class="dg-modal-body">Ciérralo para ver también la salida.</div>
     <div class="dg-modal-footer"><button class="dg-btn" data-dg-close>Entendido</button></div>
   </div>
 </div>
 
-<div class="dg-modal-backdrop" id="mdStatus" data-dg-backdrop="" data-dg-static hidden>
-  <div class="dg-modal dg-modal-sm dg-modal-accent" id="mdStatusCard" role="dialog" aria-modal="true">
-    <div class="dg-modal-status-hero">
-      <span class="dg-modal-icon" id="mdStatusIcon"><svg class="dg-icon dg-icon-sm"><use href="#dg-check"/></svg></span>
-    </div>
-    <div class="dg-modal-body">
-      <h3 class="dg-modal-title" id="mdStatusTitle">Estatus</h3>
-      <p id="mdStatusBody">Mensaje de estatus.</p>
-    </div>
-    <div class="dg-modal-footer">
-      <button class="dg-btn dg-btn-primary" data-dg-close id="mdStatusAccept">Aceptar</button>
-    </div>
+<div class="dg-modal-backdrop" id="mdEffectZoom" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-zoom" role="dialog" aria-modal="true" aria-labelledby="mdEffectZoomTitle">
+    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdEffectZoomTitle">Zoom</h3></div>
+    <div class="dg-modal-body">Ciérralo para ver también la salida.</div>
+    <div class="dg-modal-footer"><button class="dg-btn" data-dg-close>Entendido</button></div>
   </div>
 </div>
+
+<div class="dg-modal-backdrop" id="mdEffectBlur" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-blur" role="dialog" aria-modal="true" aria-labelledby="mdEffectBlurTitle">
+    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdEffectBlurTitle">Desenfoque</h3></div>
+    <div class="dg-modal-body">Ciérralo para ver también la salida.</div>
+    <div class="dg-modal-footer"><button class="dg-btn" data-dg-close>Entendido</button></div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="mdEffectFlip" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-flip" role="dialog" aria-modal="true" aria-labelledby="mdEffectFlipTitle">
+    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdEffectFlipTitle">Giro 3D</h3></div>
+    <div class="dg-modal-body">Ciérralo para ver también la salida.</div>
+    <div class="dg-modal-footer"><button class="dg-btn" data-dg-close>Entendido</button></div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="mdEffectCurtain" data-dg-backdrop="" hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-curtain" role="dialog" aria-modal="true" aria-labelledby="mdEffectCurtainTitle">
+    <button class="dg-modal-close" data-dg-close aria-label="Cerrar"><svg class="dg-icon dg-icon-sm"><use href="#dg-x"/></svg></button>
+    <div class="dg-modal-header"><h3 class="dg-modal-title" id="mdEffectCurtainTitle">Cortina</h3></div>
+    <div class="dg-modal-body">Ciérralo para ver también la salida.</div>
+    <div class="dg-modal-footer"><button class="dg-btn" data-dg-close>Entendido</button></div>
+  </div>
+</div>
+
 
 <div class="dg-modal-backdrop" id="mdOnboard" data-dg-backdrop="" hidden>
   <div class="dg-modal dg-modal-onboard" role="dialog" aria-modal="true">
@@ -666,7 +428,7 @@ import Layout from "../../layouts/DocsLayout.astro";
 
 <script>
 
-  document.querySelectorAll<HTMLElement>('[data-modal-basic-tabs], [data-modal-size-tabs], [data-modal-footer-tabs], [data-modal-pos-tabs], [data-modal-status-tabs]').forEach((group) => {
+  document.querySelectorAll<HTMLElement>('[data-modal-basic-tabs], [data-modal-size-tabs], [data-modal-footer-tabs], [data-modal-pos-tabs]').forEach((group) => {
     const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panels = Array.from(group.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
     const select = (index: number) => {
@@ -704,50 +466,9 @@ import Layout from "../../layouts/DocsLayout.astro";
       document.querySelectorAll('.dg-modal').forEach(modal => {
         modal.classList.toggle('is-glass', surface === 'glass');
       });
-    });
-  }
-
-  // Entrance effects
-  const mdPos = document.getElementById('mdPos');
-  if (mdPos && window.dgarz) {
-    document.querySelectorAll<HTMLElement>('[data-effect-demo]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const effect = btn.dataset.effectDemo || '';
-        const card = document.getElementById('mdPosCard');
-        if (card) card.className = 'dg-modal dg-modal-sm' + (effect ? ' ' + effect : '');
-        const title = document.getElementById('mdPosTitle');
-        if (title) title.textContent = btn.dataset.effectLabel || 'Efecto de entrada';
-        window.dgarz.openOverlay(mdPos);
-      });
-    });
-  }
-
-  // Status modal
-  const statusMap = {
-    success: { title: 'Operación exitosa', body: 'Todo salió bien. Puedes continuar.',          use: '#dg-check' },
-    warning: { title: 'Revisa esto',       body: 'Hay algo que requiere tu atención.',           use: '#dg-alert-tri' },
-    danger:  { title: 'Algo falló',        body: 'No pudimos completar la acción.',              use: '#dg-x' },
-    info:    { title: 'Buenas noticias',   body: 'Una actualización con mejoras está disponible.',use: '#dg-info' }
-  };
-  const mdStatus = document.getElementById('mdStatus');
-  if (mdStatus && window.dgarz) {
-    document.querySelectorAll('[data-status]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = btn.getAttribute('data-status'), c = statusMap[s];
-        const statusCard = document.getElementById('mdStatusCard');
-        const glass = statusCard.classList.contains('is-glass');
-        statusCard.className = 'dg-modal dg-modal-sm dg-modal-accent is-' + s + (glass ? ' is-glass' : '');
-        document.getElementById('mdStatusAccept').className = 'dg-btn dg-btn-primary';
-        const ic = document.getElementById('mdStatusIcon');
-        ic.className = 'dg-modal-icon is-' + s;
-        if (s === 'success') {
-          ic.innerHTML = '<svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/></svg>';
-        } else {
-          ic.innerHTML = '<svg class="dg-icon dg-icon-sm"><use href="' + c.use + '"/></svg>';
-        }
-        document.getElementById('mdStatusTitle').textContent = c.title;
-        document.getElementById('mdStatusBody').textContent = c.body;
-        window.dgarz.openOverlay(mdStatus);
+      // The code to copy shows the same surface as the modals on screen.
+      (window as any).__docRefreshIncluded?.((el: HTMLElement) => {
+        el.querySelectorAll('.dg-modal').forEach(modal => modal.classList.toggle('is-glass', surface === 'glass'));
       });
     });
   }

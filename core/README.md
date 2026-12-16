@@ -1,98 +1,116 @@
 # dgarz design
 
-Component Design System (CDS) corporativo, omnicanal y agnóstico. Su misión es unificar diseño y desarrollo mediante componentes universales, accesibles y de alto rendimiento. El paquete principal es **`dgarz-design`**.
+Framework CSS monocromo, sin dependencias, con modo oscuro nativo, capas de cascada y escalas completas. Un CSS y un JS opcional: sin build obligatorio.
 
-**[Entrar a la documentación local →](http://192.168.100.6:4321/getting-started/intro)**.
+- Doce grises y un azul. Todo combina.
+- Modo oscuro y estilo de esquinas con un atributo en `<html>`.
+- Vive en capas de cascada (`@layer`): tu CSS gana sin `!important`.
+- Todo lleva el prefijo `dg-` y convive con cualquier otro CSS.
+- 49 KB gzip el CSS completo; el CI falla si se pasa.
 
-## Estado de la migración
+## Instalación
 
-La primera etapa incorpora un Core con **Stencil.js y TypeScript**, CSS estándar encapsulado en Shadow DOM, tokens `--dgarz-*`, el componente `dgarz-button`, pruebas con Vitest y Testing Library, e historias de Storybook.
+### CDN
 
-El CSS/JavaScript de la versión 1 sigue disponible como implementación heredada. Los adaptadores de React 19, Vue 3.5 y Angular 20.3 ya se generan desde Stencil en paquetes separados. Los demás componentes y la integración SSR/DSD con hidratación se incorporarán en etapas posteriores; Next.js aún requiere validación específica. Esta etapa no declara compatibilidad SSR integral ni certificación WCAG.
+```html
+<!-- Fuente: Satoshi (sin ella se usa la del sistema) -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
 
-## Uso del nuevo Core
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dgarz-design@1/dist/dgarz.full.min.css">
+<script src="https://cdn.jsdelivr.net/npm/dgarz-design@1/dist/dgarz.min.js" defer></script>
+
+<button class="dg-btn">Guardar</button>
+```
+
+### npm
 
 ```bash
 npm install dgarz-design
 ```
 
-Este ejemplo corresponde al código de esta rama; hasta su publicación npm puede seguir entregando la versión anterior.
+```js
+import "dgarz-design/full/min"; // el CSS completo
+import "dgarz-design";          // el JS opcional; se inicializa solo
+```
+
+Con React, Vue o Angular las clases son las mismas. El tema, los modales y los toasts funcionan solos; tabs, acordeones, menús y el resto de piezas se conectan con `init()` después de pintar. Puedes llamarlo varias veces: cada pieza se conecta una sola vez.
 
 ```js
-import 'dgarz-design/tokens';
-import 'dgarz-design/core'; // registra los Custom Elements disponibles
+import { init } from "dgarz-design";
+
+useEffect(() => { init(); }, []);   // React
+onMounted(() => { init(); });       // Vue
+ngAfterViewInit() { init(); }       // Angular
+```
+
+En el servidor (SSR en Next.js, Nuxt o Astro) importar el paquete no hace nada; se activa en el navegador.
+
+En Angular, el CSS va en `angular.json`:
+
+```json
+"styles": ["node_modules/dgarz-design/dist/dgarz.full.min.css"]
+```
+
+## Archivos
+
+| Import | Archivo | Contenido |
+| --- | --- | --- |
+| `dgarz-design/full` · `/full/min` | `dist/dgarz.full(.min).css` | Todo el CSS: base, componentes y app pack |
+| `dgarz-design/css` · `/css/min` | `dist/dgarz(.min).css` | Base y componentes |
+| `dgarz-design/app` · `/app/min` | `dist/dgarz-app(.min).css` | App pack: sidebar, drawer, acordeón, pasos… |
+| `dgarz-design` | `dist/dgarz.esm.js` | JS como módulo ES (`import`) |
+| `dgarz-design/js` · `/js/min` | `dist/dgarz(.min).js` | JS para `<script>` |
+| `dgarz-design/icons` | `dist/dgarz-icons.svg` | Sprite de iconos |
+| `dgarz-design/tokens` | `dist/tokens.css` | Tokens `--dgarz-*` de los Web Components |
+| `dgarz-design/core` | `dist/index.mjs` | Web Components: `<dgarz-button>`, `<dgarz-input>` |
+| `dgarz-design/hydrate` | `dist/hydrate` | Render en servidor de los Web Components |
+
+Solo estas rutas son públicas. Una ruta interna como `dgarz-design/dist/…` falla en los bundlers que respetan `exports` (Vite, webpack, Node).
+
+## Tema
+
+```html
+<html data-theme="dark" data-radius="full">
+```
+
+- `data-theme="dark"`: modo oscuro. Un botón con `data-dg-theme-toggle` lo alterna y lo recuerda.
+- `data-radius`: estilo de esquinas. Por defecto, sin atributo, semi; `full` redondo; `none` recto.
+- Los dos funcionan también en cualquier contenedor.
+
+Para tus propios valores, sobrescribe los tokens después de cargar el framework:
+
+```css
+:root {
+  --dg-primary: #0f766e;
+  --dg-on-primary: #ffffff;
+}
+[data-theme="dark"] {
+  --dg-primary: #2dd4bf;
+  --dg-on-primary: #0d0d0d;
+}
+```
+
+## Web Components
+
+`dgarz-design/core` registra `<dgarz-button>` y `<dgarz-input>`, hechos con Stencil y Shadow DOM, con sus propios tokens `--dgarz-*`.
+
+```js
+import "dgarz-design/tokens";
+import "dgarz-design/core";
 ```
 
 ```html
 <dgarz-button>Continuar</dgarz-button>
 <dgarz-button variant="secondary">Cancelar</dgarz-button>
-<dgarz-button loading>Guardando</dgarz-button>
-<dgarz-button disabled>No disponible</dgarz-button>
+<dgarz-input label="Correo" type="email"></dgarz-input>
 ```
 
-El slot contiene la etiqueta visible y accesible. `disabled` y `loading` son atributos booleanos: elimina el atributo para desactivarlo. Stencil interpreta `disabled="false"` como falso; para portabilidad usa la presencia o ausencia del atributo. El botón es de acción (`type="button"`), sin envío de formularios en esta etapa. Emite `dgarz-click` al activarse, con propagación y `composed: true` para atravesar el Shadow DOM.
+Los paquetes con componentes para React, Vue y Angular están en desarrollo.
 
-```js
-document.querySelector('dgarz-button').addEventListener('dgarz-click', () => {
-  console.log('Continuar');
-});
-```
+## Cambios
 
-## Adaptadores generados
-
-| Ecosistema | Paquete | Evento |
-| --- | --- | --- |
-| React 19 | `dgarz-design-react` | `onDgarzClick` |
-| Vue 3.5 | `dgarz-design-vue` | `@dgarz-click` |
-| Angular 20.3 | `dgarz-design-angular` | `(dgarz-click)` |
-
-El Core se publica en `dgarz-design/core` desde la 1.2.0 (la raíz del paquete sigue siendo el JS clásico); los adaptadores siguen sin publicar. El Core no incorpora los frameworks a su runtime. La guía está en [Frameworks](http://192.168.100.6:4321/getting-started/frameworks), accesible desde [la entrada de documentación](http://192.168.100.6:4321/getting-started/intro).
-
-Desde la raíz: `npm run build` genera y compila Core y wrappers; `npm run verify:wrappers` instala sus tarballs en un consumidor limpio y verifica tipos, plantillas Angular y comportamiento en Chromium. Instala previamente el navegador de Playwright. La instalación del consumidor puede necesitar la red; `DGARZ_OFFLINE=1` exige una caché completa. Las carpetas temporales se conservan si hay un fallo.
-
-## Identidad
-
-```css
-:root {
-  --dgarz-color-primary: #0b0b0c;
-  --dgarz-color-on-primary: #ffffff;
-  --dgarz-spacing-md: 1rem;
-}
-```
-
-Los tokens son CSS Custom Properties heredables. El tema oscuro se activa con `data-theme="dark"` en un contenedor. Shadow DOM encapsula selectores; el contenido de slots y las propiedades heredables participan deliberadamente en la integración visual.
-
-## Compatibilidad con la versión 1
-
-El punto de entrada raíz pasa al Core de Web Components (ESM), un cambio incompatible que requiere una versión mayor antes de publicar. El comportamiento anterior se importa explícitamente:
-
-```js
-import dgarz from 'dgarz-design/legacy';
-import 'dgarz-design/full';
-dgarz.toast('Hola');
-```
-
-Los subpaths `/css`, `/full`, `/app`, `/js`, `/esm` y `/icons`, y los archivos CDN anteriores se conservan. Los tokens `--dg-*` pertenecen al sistema heredado y no son alias de `--dgarz-*`. Los nuevos componentes no requieren el reset ni las hojas globales heredadas.
-
-En la API CSS heredada, cada variante incluye ahora la base: `<button class="dg-btn-primary dg-btn-sm">Guardar</button>`. `dg-btn` por sí solo crea el botón primario de tamaño mediano; tamaños, ancho y efectos siguen siendo modificadores. El marcado anterior con `dg-btn` más variante sigue siendo compatible. Para una acción de menor énfasis usa `dg-btn-subtle`: fondo gris claro y texto negro en tema claro, colores adaptados en oscuro. Funciona sin `dg-btn` y admite `dg-btn-sm`/`dg-btn-lg`. Para borde semántico usa `dg-btn-subtle-primary`, `dg-btn-subtle-success`, `dg-btn-subtle-warning`, `dg-btn-subtle-danger` o `dg-btn-subtle-info`.
-
-
-## Desarrollo
-
-Desde la raíz del monorepositorio, consulta [la guía de contribución](https://github.com/dgarzonz/dgarz-design/blob/main/CONTRIBUTING.md) y [el plan de arquitectura](https://github.com/dgarzonz/dgarz-design/blob/main/ARCHITECTURE.md).
-
-```bash
-npm install
-npm run build
-npm test
-npm run typecheck
-npm run storybook
-npm run build:storybook
-npm run verify:package # paquete instalado, tipos y Chromium
-```
+Cada versión, con lo que cambia y cómo migrar, en el [CHANGELOG](https://github.com/danielgarzonz/dgarz-design-ng/blob/main/CHANGELOG.md).
 
 ## Licencia
 
 [MIT](./LICENSE).
-
-Para `verify:package`, instala Chromium previamente: `npx playwright install chromium --only-shell`. La prueba usa un consumidor temporal del tarball e inicia un servidor local; no publica el paquete.

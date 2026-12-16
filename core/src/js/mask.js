@@ -48,23 +48,33 @@ export function wireMask(input) {
   var phChar = input.dataset.maskChar || '_';
   var ph     = maskStr.replace(/[9A*]/g, phChar);
   if (!input.placeholder) input.placeholder = ph;
-  input.setAttribute('inputmode', /^[9]/.test(maskStr) ? 'numeric' : 'text');
-  input.setAttribute('autocomplete', 'off');
+  // Numeric keyboard when every slot of the mask is a digit, whatever the
+  // literals around them: "(999) 999-9999" starts with "(" and is still digits.
+  var onlyDigits = /9/.test(maskStr) && !/[A*]/.test(maskStr);
+  input.setAttribute('inputmode', onlyDigits ? 'numeric' : 'text');
+  if (!input.hasAttribute('autocomplete')) input.setAttribute('autocomplete', 'off');
+
+  // Caret position after masking: right after the same number of typed
+  // characters that were before it, so editing in the middle stays in place.
+  function caretAfter(masked, typedBefore) {
+    if (typedBefore <= 0) return 0;
+    var seen = 0;
+    for (var i = 0; i < masked.length; i++) {
+      if (/[A-Za-z0-9]/.test(masked[i]) && TOKENS[maskStr[i]] && ++seen === typedBefore) return i + 1;
+    }
+    return masked.length;
+  }
 
   function update(e) {
-    var raw    = stripLiterals(input.value);
-    // Add just-typed char to raw if it came via keypress
-    if (e && e.data) {
-      var last = e.data;
-      // already included via input.value
-    }
-    var masked = applyMask(raw, maskStr);
     var oldVal = input.value;
+    var caret  = typeof input.selectionStart === 'number' ? input.selectionStart : oldVal.length;
+    var atEnd  = caret >= oldVal.length;
+    var typedBefore = stripLiterals(oldVal.slice(0, caret)).length;
+    var masked = applyMask(stripLiterals(oldVal), maskStr);
     input.value = masked;
 
-    // Restore caret after literal insertion
-    if (e && e.type === 'input' && input.setSelectionRange) {
-      var pos = masked.length;
+    if (e && e.type === 'input' && input.setSelectionRange && document.activeElement === input) {
+      var pos = atEnd ? masked.length : caretAfter(masked, typedBefore);
       input.setSelectionRange(pos, pos);
     }
 
@@ -80,8 +90,9 @@ export function wireMask(input) {
   input.addEventListener('keydown', function(e) {
     if (e.key === 'Backspace') {
       var pos = input.selectionStart;
-      // Skip over trailing literals
-      if (pos > 0 && !TOKENS[maskStr[pos - 1]]) {
+      // Skip over a literal before the caret. With a selection, Backspace
+      // must delete it as usual.
+      if (pos === input.selectionEnd && pos > 0 && !TOKENS[maskStr[pos - 1]]) {
         e.preventDefault();
         input.setSelectionRange(pos - 1, pos - 1);
       }
@@ -101,13 +112,15 @@ export function wireCurrency(input) {
   var decimal = input.dataset.decimal || '.';
   var sep     = input.dataset.sep     || ',';
   var places  = parseInt(input.dataset.places || '2', 10);
+  if (isNaN(places) || places < 0) places = 2;
 
   function format(cents) {
     var s = String(cents).padStart(places + 1, '0');
     var intPart = s.slice(0, s.length - places);
     var decPart = s.slice(s.length - places);
     intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-    return symbol + intPart + decimal + decPart;
+    // Whole amounts (data-places="0") have no decimal separator.
+    return symbol + intPart + (places ? decimal + decPart : '');
   }
 
   function getDigits() {
@@ -122,7 +135,7 @@ export function wireCurrency(input) {
   });
 
   input.addEventListener('focus', function() {
-    if (!input.value) input.placeholder = symbol + '0' + decimal + '0'.repeat(places);
+    if (!input.value) input.placeholder = symbol + '0' + (places ? decimal + '0'.repeat(places) : '');
   });
 
   if (input.value) {

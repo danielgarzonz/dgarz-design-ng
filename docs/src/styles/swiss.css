@@ -1,31 +1,41 @@
 /* Swiss editorial system shared by the docs and the landing:
    tokens (one accent, hairline rules) and the flat top bar (SiteHeader variant="swiss"). */
 :root {
-  /* dgarz design identity: a steel-blue palette — ink #101820, slate
-     #354B60, steel #7394AC, mist #B8D0DE, frost #F0F5F7 — and a cold light
-     that fades into ink. Text keeps the framework colors. */
-  --brand-ink: #101820;
-  --brand-slate: #354b60;
-  --brand-steel: #7394ac;
-  --brand-mist: #b8d0de;
-  --brand-frost: #f0f5f7;
-  --brand-gradient: linear-gradient(135deg, #b8d0de 0%, #7394ac 38%, #354b60 72%, #101820 100%);
-  /* The light from the reference: frost glowing at the left, into ink. */
+  /* dgarz design identity: one blue, #3B5FE6, with Soft White #FAFAFA (the
+     page) and Jet Black #0D0D0D (ink, and the page in dark). The blue goes
+     into the name, fills, marks and accent text (5:1 on Soft White). On
+     black it is 3.6:1, so small accent text in dark uses its tint #6C87EC
+     (--doc-accent-text, 5.8:1). Other steps are tints of the same blue. */
+  /* Satoshi (the framework sans) for headings and text. The wordmark
+     adds Gambetta (brand.css); Bespoke Serif is only the framework's
+     serif option (.dg-font-serif). Headings track tight: --doc-display-ls. */
+  --doc-font-display: "Satoshi", system-ui, sans-serif;
+  --doc-display-ls: -0.035em;
+  --doc-font-name: "Satoshi", system-ui, sans-serif;
+  --doc-name-color: #3b5fe6;
+  --brand-blue: #3b5fe6;
+  --brand-soft-white: #fafafa;
+  --brand-jet-black: #0d0d0d;
+  --brand-sky: #b1bff5;  /* blue 40% */
+  --brand-mist: #e7ecfc; /* blue 12% */
+  --brand-gradient: linear-gradient(135deg, #b1bff5 0%, #3b5fe6 45%, #0d0d0d 100%);
+  /* A blue light: mist glowing at the left, through the blue, into Jet Black. */
   --brand-glow:
-    radial-gradient(ellipse 70% 90% at 0% 62%, #f0f5f7 0%, #b8d0de 22%, #7394ac 46%, rgb(53 75 96 / 0) 74%),
-    linear-gradient(100deg, #354b60 0%, #1d2a38 60%, #101820 100%);
-  /* The page is always white (black in dark); the brand colors go into the
-     details: accent, demo panels, code blocks. */
-  --doc-page-bg: #ffffff;
+    radial-gradient(ellipse 70% 90% at 0% 62%, #e7ecfc 0%, #b1bff5 22%, #3b5fe6 46%, rgb(59 95 230 / 0) 74%),
+    linear-gradient(100deg, #1f2e64 0%, #141b33 60%, #0d0d0d 100%);
+  /* The page is Soft White (Jet Black in dark); demo panels stay pure white
+     so they lift off the page without a shadow. */
+  --doc-page-bg: var(--brand-soft-white);
   /* Demo panels and cards: white with a subtle 1px line (drawn as an outline,
      the framework resets borders). */
   --doc-demo-bg: #ffffff;
   --doc-demo-line: color-mix(in oklab, var(--dg-text) 10%, transparent);
-  /* Text accents use slate (8.9:1 on white); marks use the gradient; the
-     accent button runs ink → slate → steel under white text. */
-  --doc-accent: var(--brand-slate);
-  --doc-accent-fill: var(--brand-gradient);
-  --doc-accent-button: linear-gradient(180deg, #101820 0%, #354b60 62%, #7394ac 100%);
+  /* Marks and hover icons use the blue; small text uses --doc-accent-text;
+     the accent button is the blue under white text. */
+  --doc-accent: var(--brand-blue);
+  --doc-accent-text: var(--brand-blue);
+  --doc-accent-fill: var(--brand-blue);
+  --doc-accent-button: var(--brand-blue);
   --doc-on-accent: #ffffff;
   /* Lines are subtle, like every border of dgarz design; section openers
      keep their weight through thickness (2px), not color. */
@@ -34,12 +44,10 @@
   --doc-gutter: var(--dg-space-5);
 }
 [data-theme="dark"] {
-  --doc-page-bg: #000000;
-  --doc-demo-bg: #000000;
-  /* On black the mist end reads best for text accents. */
-  --doc-accent: var(--brand-mist);
-  --doc-accent-button: linear-gradient(180deg, #7394ac 0%, #b8d0de 100%);
-  --doc-on-accent: #101820;
+  --doc-page-bg: var(--brand-jet-black);
+  --doc-demo-bg: var(--brand-jet-black);
+  /* On Jet Black small accent text uses the blue tint (5.8:1). */
+  --doc-accent-text: #6c87ec;
 }
 
 /* ---- top bar (Swiss): flat, page-colored, hairline aligned to the grid ---- */
@@ -67,9 +75,6 @@
   font-family: var(--dg-font-sans); font-size: 1.0625rem; font-weight: var(--dg-weight-bold);
   letter-spacing: -0.035em; color: var(--dg-text); text-decoration: none;
 }
-.dg-navbar.pub-nav.is-swiss :is(.brand-name, .brand-suffix) { font-family: inherit; font-style: normal; }
-/* A normal word space between the two words (flex drops the whitespace). */
-.dg-navbar.pub-nav.is-swiss .brand-suffix { font-weight: var(--dg-weight-normal); margin-left: 0.24em; }
 .dg-navbar.pub-nav.is-swiss .pub-version {
   padding: 0; background: none; border-radius: 0;
   font-size: var(--dg-text-xs); letter-spacing: 0; color: var(--dg-text-faint);
@@ -129,24 +134,24 @@
 /* Corner style of the components: one setting for the whole site (the
    "Esquinas" button in the top bar sets html[data-doc-radius]). It reaches
    every component — examples, landing tiles and the overlays opened on top
-   (modals, alerts, drawers, toasts, popovers) — while the docs chrome stays
+   (modals, alerts, drawers, toasts, popovers, the date picker calendar and tooltips) — while the docs chrome stays
    square (html data-radius="none"). Semi is the framework default. */
-:is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, [data-doc-scope]) {
+:is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, .dg-cal, .dg-tooltip-pop, [data-doc-scope]) {
   --dg-radius-sm: 5px; --dg-radius: 10px; --dg-radius-lg: 10px; --dg-radius-xl: 10px; --dg-radius-pill: 10px;
   --dg-field-radius: 10px; --dg-field-radius-multiline: 10px; --dg-check-radius: 5px; --dg-dock-item-radius: 10px;
   --dg-bar-radius: 55px; --dg-dock-tuck: 2rem;
 }
-:root[data-doc-radius="full"] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, [data-doc-scope]) {
+:root[data-doc-radius="full"] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, .dg-cal, .dg-tooltip-pop, [data-doc-scope]) {
   --dg-radius-sm: 8px; --dg-radius: 14px; --dg-radius-lg: 22px; --dg-radius-xl: 30px; --dg-radius-pill: 999px;
   --dg-field-radius: 999px; --dg-field-radius-multiline: 22px; --dg-check-radius: 50%; --dg-dock-item-radius: 1.4rem;
 }
-:root[data-doc-radius="none"] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, [data-doc-scope]) {
+:root[data-doc-radius="none"] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, .dg-cal, .dg-tooltip-pop, [data-doc-scope]) {
   --dg-radius-sm: 0px; --dg-radius: 0px; --dg-radius-lg: 0px; --dg-radius-xl: 0px; --dg-radius-pill: 0px;
   --dg-field-radius: 0px; --dg-field-radius-multiline: 0px; --dg-check-radius: 0px; --dg-dock-item-radius: 0px;
   --dg-bar-radius: 0px; --dg-dock-tuck: 0px;
 }
 /* While the style changes, every corner morphs instead of jumping. */
-:root[data-doc-radius-morph] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, [data-doc-scope]),
-:root[data-doc-radius-morph] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, [data-doc-scope]) :is(*, *::before, *::after) {
+:root[data-doc-radius-morph] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, .dg-cal, .dg-tooltip-pop, [data-doc-scope]),
+:root[data-doc-radius-morph] :is(.doc-demo, .lp-tile-stage, .dg-modal-backdrop, .dg-drawer-backdrop, .dg-drawer, .dg-toast-stack, .dg-popover, .dg-cal, .dg-tooltip-pop, [data-doc-scope]) :is(*, *::before, *::after) {
   transition: border-radius .5s var(--dg-ease-motion, ease);
 }

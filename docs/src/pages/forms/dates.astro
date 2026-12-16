@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
 const pageContent = `
-      <div class="doc-sub">Calendario</div>
+      <h2 class="doc-sub">Calendario</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Añade <code class="dg-code">.dg-datepicker</code> a un input y, al enfocarlo, se abre un calendario: se navega por meses y años, y el día de hoy aparece marcado. El formato por defecto es <code class="dg-code">DD/MM/YYYY</code>; cámbialo con <code class="dg-code">data-format</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -13,7 +13,74 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Fecha y hora</div>
+      <h2 class="doc-sub">Fecha obligatoria</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">required</code>, el formulario no se envía mientras la fecha esté vacía. La fecha se elige solo desde el calendario: no se escribe a mano y en el móvil no se abre el teclado. Para enviarla con el formulario, añade <code class="dg-code">name</code>.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <form class="dg-stack dg-gap-4 dg-max-w-xs" id="formEntrega">
+          <div class="dg-field">
+            <label class="dg-label" for="dp-required">Fecha de entrega</label>
+            <input class="dg-input dg-datepicker" id="dp-required" name="entrega" required placeholder="DD/MM/AAAA" />
+          </div>
+          <div><button type="submit" class="dg-btn dg-btn-primary">Confirmar</button></div>
+        </form>
+      </div>
+      <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <h2 class="doc-sub">Teclado</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Todo el calendario se puede usar con el teclado. Los lectores de pantalla leen cada día con su fecha completa, por ejemplo «15 de marzo de 2026».</p>
+      <div class="dg-table-card dg-mb-6">
+        <table class="dg-table dg-table-sm">
+          <thead><tr><th>Tecla</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Enter</kbd>, <kbd>Espacio</kbd> o <kbd>↓</kbd> en el campo</td><td>Abre el calendario en el día elegido o, si no hay, en hoy</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Día anterior o siguiente</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Semana anterior o siguiente</td></tr>
+            <tr><td><kbd>RePág</kbd> <kbd>AvPág</kbd></td><td>Mes anterior o siguiente</td></tr>
+            <tr><td><kbd>Enter</kbd> o <kbd>Espacio</kbd></td><td>Elige el día, mes o año enfocado, o pulsa el botón enfocado</td></tr>
+            <tr><td><kbd>Tab</kbd></td><td>Pasa al siguiente control del calendario</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Cierra el calendario y vuelve al campo. Dentro de un modal, el modal sigue abierto</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="doc-sub">Idioma</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">El calendario usa el idioma de la página (<code class="dg-code">&lt;html lang&gt;</code>) o el de <code class="dg-code">data-lang</code> en el input. Sin idioma, queda en español. El inglés viene incluido. En otros idiomas, los meses y los días se muestran en ese idioma y los textos de los botones se definen con <code class="dg-code">dgarz.setDatepickerText()</code>; si no se definen, aparecen en inglés. La semana empieza en lunes.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <div class="dg-field dg-max-w-xs">
+          <label class="dg-label" for="dp-en">Delivery date</label>
+          <input class="dg-input dg-datepicker" id="dp-en" data-lang="en" placeholder="DD/MM/YYYY" />
+        </div>
+      </div>
+      <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <p class="dg-muted dg-text-sm dg-mb-4">Textos para otro idioma. Los que falten se muestran en inglés.</p>
+      <div class="doc-code" data-lang="js"><button class="cp">Copiar</button><pre>dgarz.setDatepickerText('fr', {
+  date: 'Sélecteur de date',
+  time: 'Sélecteur d’heure',
+  range: 'Sélecteur de période',
+  prevMonth: 'Mois précédent',
+  nextMonth: 'Mois suivant',
+  pickMonth: 'Choisir le mois',
+  prevYear: 'Année précédente',
+  nextYear: 'Année suivante',
+  pickYear: 'Choisir l’année',
+  prevYears: 'Années précédentes',
+  nextYears: 'Années suivantes',
+  hourUp: 'Heure suivante',
+  hourDown: 'Heure précédente',
+  minUp: 'Minutes suivantes',
+  minDown: 'Minutes précédentes',
+  cancel: 'Annuler',
+  apply: 'Appliquer',
+  rangeStart: 'Choisissez la date de début',
+  rangeEnd: 'Choisissez la date de fin'
+});</pre></div>
+
+      <h2 class="doc-sub">Fecha y hora</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">data-time</code> el calendario suma la selección de hora y minutos; el formato pasa a <code class="dg-code">DD/MM/YYYY HH:mm</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -25,7 +92,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Rango de fechas</div>
+      <h2 class="doc-sub">Rango de fechas</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">data-range</code> se eligen dos fechas: el primer clic marca el inicio, el segundo el final, y los días entre ambas quedan resaltados. El valor queda como <code class="dg-code">DD/MM/AAAA – DD/MM/AAAA</code>. Admite <code class="dg-code">data-min</code> y <code class="dg-code">data-max</code>.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -37,7 +104,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Hora</div>
+      <h2 class="doc-sub">Hora</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-timepicker</code> abre solo el selector de horas y minutos. <code class="dg-code">data-minute-step</code> hace que los minutos avancen de ese en ese (por ejemplo, de 15 en 15 para citas).</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -49,7 +116,7 @@ const pageContent = `
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Fechas mínima y máxima</div>
+      <h2 class="doc-sub">Fechas mínima y máxima</h2>
       <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">data-min</code> y <code class="dg-code">data-max</code> (en formato AAAA-MM-DD) desactivan los días fuera del rango, por ejemplo para no reservar en el pasado.</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
@@ -66,3 +133,14 @@ const pageContent = `
 <Layout title="Fechas y hora" lead="Calendario con selección de fecha, de hora y límites." currentHref="/forms/dates">
   <Fragment set:html={pageContent} />
 </Layout>
+
+<script is:inline>
+  (function () {
+    // Demo: the form does not leave the page.
+    var form = document.getElementById('formEntrega');
+    if (form) form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (window.dgarz) window.dgarz.toast('Entrega confirmada: ' + new FormData(form).get('entrega'), { variant: 'success' });
+    });
+  })();
+</script>

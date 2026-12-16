@@ -27,9 +27,15 @@
 }
 @keyframes dg-fade       { from { opacity: 0; } to { opacity: 1; } }
 .dg-modal {
-  /* Header/footer chrome — shared token (#f8f8f8 light) so it matches the iPhone status bar. */
+  /* Header/footer fill: --dg-overlay-chrome, the surface by default, so there
+     is no grey band. Set it, --dg-modal-section-solid or a .dg-bg-* class on
+     the header or footer to give them a color. The full-screen shell uses it
+     too, so it still matches the iPhone status bar. */
   --dg-modal-section-solid: var(--dg-overlay-chrome);
   --dg-modal-section-bg: var(--dg-modal-section-solid);
+  /* The footer has its own fill (--dg-overlay-footer). */
+  --dg-modal-footer-solid: var(--dg-overlay-footer);
+  --dg-modal-footer-bg: var(--dg-modal-footer-solid);
   width: 100%; max-width: 720px;
   background: var(--dg-surface);
   --dg-control-bg: var(--dg-surface);
@@ -52,6 +58,7 @@
 
 #{g()} {
   --dg-modal-section-bg: color-mix(in oklab, var(--dg-modal-section-solid) 55%, transparent);
+  --dg-modal-footer-bg: color-mix(in oklab, var(--dg-modal-footer-solid) 55%, transparent);
   background: transparent;
   border-color: color-mix(in oklab, var(--dg-text) 16%, transparent);
   --dg-modal-shadow-rest:
@@ -219,10 +226,11 @@
   min-height: 58px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--dg-space-3) 68px;
+  justify-content: flex-start;
+  padding: var(--dg-space-3) 68px var(--dg-space-3) var(--dg-space-5);
   background: var(--dg-modal-section-bg);
-  text-align: center;
+  color: var(--dg-text);
+  text-align: left;
   flex-shrink: 0;
   border-bottom: 1px solid var(--dg-border);
 }
@@ -243,6 +251,7 @@
 /* Header titles stay on one line: slightly smaller on narrow screens, then
    truncated with an ellipsis rather than wrapping under the buttons. */
 .dg-modal-header .dg-modal-title {
+  color: inherit;
   min-width: 0; max-width: 100%;
   font-size: min(var(--dg-modal-title-size), 5.4vw);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -280,9 +289,9 @@
   z-index: 10;
   padding: var(--dg-space-3) var(--dg-space-4);
   display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--dg-space-3);
-  /* --dg-surface-3 es más oscuro/contrastado que --dg-surface, así el footer
-     se distingue del fondo del modal incluso en superficie glass */
-  background: var(--dg-modal-section-bg);
+  /* Own fill (--dg-overlay-footer), so the actions stand out from the
+     content that scrolls under them. */
+  background: var(--dg-modal-footer-bg);
   width: fit-content;
   max-width: calc(100% - 2 * var(--dg-space-3));
   border-radius: var(--dg-modal-section-radius, var(--dg-radius-xl));
@@ -299,17 +308,11 @@
   flex-shrink: 0;
 }
 
-/* Cancel action in a modal: a tint of the text over the modal surface, so it
-   reads as secondary in both themes (light gray in light, dark gray in dark). */
+/* Cancel in a modal is the secondary button, as everywhere else (ink fill). */
 .dg-modal .dg-btn-cancel {
-  background: color-mix(in oklab, var(--dg-text) 9%, transparent);
-  color: var(--dg-text);
+  background: var(--dg-secondary);
+  color: var(--dg-on-secondary);
   border-color: transparent;
-}
-.dg-modal .dg-btn-cancel:hover {
-  background: color-mix(in oklab, var(--dg-text) 15%, transparent);
-  color: var(--dg-text);
-  opacity: 1;
 }
 
 /* Round icon-only buttons in footer */
@@ -332,8 +335,7 @@
   height: 20px;
 }
 
-/* Ghost icon-buttons en footer: el footer ya tiene --dg-surface-3 de fondo,
-   así que el ghost necesita un tono más oscuro y un borde para verse */
+/* Ghost icon buttons in the footer get a tint so they read as buttons. */
 .dg-modal-footer .dg-btn-ghost.dg-btn-icon,
 .dg-modal-footer .dg-btn-ghost.dg-icon-btn,
 .dg-modal-footer .dg-btn-ghost.is-icon {
@@ -348,13 +350,11 @@
   opacity: 1;
 }
 
-/* Botón sólido (primary) icon: fuerza icono blanco sobre fondo oscuro */
-.dg-modal-footer #{button.$selector}:not(.dg-btn-ghost):not(.dg-btn-cancel):not(.dg-btn-outline):not(#{button.$subtle-selector}):not(.dg-btn-danger).dg-btn-icon {
-  color: var(--dg-on-solid);
-}
+/* Filled icon buttons in the footer: the icon takes the label color of its
+   variant (white on the blue primary, the ink pair on secondary). */
 .dg-modal-footer #{button.$selector}:not(.dg-btn-ghost):not(.dg-btn-cancel):not(.dg-btn-outline):not(#{button.$subtle-selector}):not(.dg-btn-danger).dg-btn-icon svg {
-  color: var(--dg-on-solid);
-  stroke: var(--dg-on-solid);
+  color: inherit;
+  stroke: currentColor;
 }
 
 /* Backward compatibility: floating footer was previously explicit */
@@ -405,7 +405,7 @@
   border-left: none;
   border-right: none;
   border-bottom: none;
-  background: var(--dg-surface-3);
+  background: var(--dg-modal-footer-bg);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: none;
@@ -418,10 +418,13 @@
 }
 
 /* ---- Modal: sizes, close, icon/confirm, scrollable -------- */
+/* Three sizes: sm (360px, one column), md (720px, the default, up to two
+   columns) and full (the whole screen, up to two columns). lg and xl are
+   deprecated widths kept for 1.x. */
 .dg-modal-sm   { max-width: 360px; }
+.dg-modal-md   { max-width: 720px; }
 .dg-modal-lg   { max-width: 640px; }
 .dg-modal-xl   { max-width: 840px; }
-.dg-modal-md   { max-width: 720px; }
 .dg-modal-close,
 .dg-modal-resize {
   position: absolute;
@@ -453,15 +456,16 @@
 }
 .dg-modal-close:hover, .dg-modal-resize:hover { color: var(--dg-on-solid); background: color-mix(in oklab, var(--dg-solid) 84%, var(--dg-surface)); }
 .dg-modal-resize { right: calc(var(--dg-space-4) + 30px); }
-.dg-modal:has(.dg-modal-resize) .dg-modal-header { padding-inline: 104px; }
+.dg-modal:has(.dg-modal-resize) .dg-modal-header { padding-right: 104px; }
 /* Narrow screens: clear the buttons (close 22px, resize 22px, 16px inset)
    without wasting title space; still symmetric so the title stays centered. */
 @media (max-width: 480px) {
-  .dg-modal:not(.dg-modal-full) > .dg-modal-header { padding-inline: 52px; }
-  .dg-modal:not(.dg-modal-full):has(.dg-modal-resize) > .dg-modal-header { padding-inline: 80px; }
+  .dg-modal:not(.dg-modal-full) > .dg-modal-header { padding-right: 52px; }
+  .dg-modal:not(.dg-modal-full):has(.dg-modal-resize) > .dg-modal-header { padding-right: 80px; }
 }
 .dg-modal { position: relative; display: flex; flex-direction: column; max-height: calc(100vh - var(--dg-space-7)); }
 .dg-modal-body { min-height: 0; overflow-y: auto; }
+/* Small modals keep one column; md and full take two from 640px. */
 .dg-modal-grid { display: grid; grid-template-columns: 1fr; gap: var(--dg-space-4); }
 @media (min-width: 640px) {
   .dg-modal:not(.dg-modal-sm) .dg-modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -499,7 +503,9 @@
   border-bottom-right-radius: 48px;
   border-bottom: 1px solid color-mix(in oklab, var(--dg-border) 40%, transparent);
   box-shadow: none; /* Modal headers never cast a shadow; only top menu bars do. */
-  padding-inline: calc(var(--dg-modal-header-inset) + 22px + var(--dg-space-2));
+  padding-right: calc(var(--dg-modal-header-inset) + 22px + var(--dg-space-2));
+  /* Title lines up with the body content (max 1100px, centered). */
+  padding-left: max(var(--dg-space-5), env(safe-area-inset-left, 0px), calc((100% - 1100px) / 2));
   padding-top: env(safe-area-inset-top, 0px);
   min-height: calc(var(--dg-modal-header-height, 58px) + env(safe-area-inset-top, 0px));
   background: var(--dg-modal-section-solid);
@@ -517,7 +523,7 @@
   scroll-padding-top: calc(var(--dg-modal-header-height, 58px) + env(safe-area-inset-top, 0px) + var(--dg-space-5));
 }
 .dg-modal-full:has(.dg-modal-resize) .dg-modal-header {
-  padding-inline: calc(var(--dg-modal-header-inset) + 52px + var(--dg-space-2));
+  padding-right: calc(var(--dg-modal-header-inset) + 52px + var(--dg-space-2));
 }
 .dg-modal-full .dg-modal-close,
 .dg-modal-full .dg-modal-resize {
@@ -534,14 +540,17 @@
 }
 .dg-modal-content { width: 100%; min-width: 0; }
 .dg-modal-full .dg-modal-content { margin-top: 0; margin-bottom: auto; }
-.dg-modal-header-row { display: flex; align-items: center; justify-content: center; gap: var(--dg-space-4); }
+.dg-modal-header-row { display: flex; align-items: center; justify-content: flex-start; gap: var(--dg-space-4); }
 
 /* Centered confirmation with icon */
 .dg-modal-confirm { text-align: center; }
-.dg-modal-confirm .dg-modal-body { padding-top: var(--dg-space-7); color: var(--dg-text); }
-.dg-modal-confirm .dg-modal-body .dg-modal-title { margin-bottom: var(--dg-space-3); }
+.dg-modal-confirm .dg-modal-header { justify-content: center; text-align: center; padding-left: 68px; }
+/* Title in full text color, message in the lighter muted tone. */
+.dg-modal-confirm .dg-modal-body { padding-top: var(--dg-space-7); color: var(--dg-text-muted); }
+.dg-modal-confirm .dg-modal-body .dg-modal-title { margin-bottom: var(--dg-space-4); }
 .dg-modal-confirm .dg-modal-icon {
-  width: 56px; height: 56px; margin: 0 auto var(--dg-space-3);
+  /* Air between icon, title and message: the icon clears its waves (14px). */
+  width: 56px; height: 56px; margin: 0 auto calc(var(--dg-space-5) + 14px);
   animation: dg-modal-icon-in var(--dg-dur-content) var(--dg-ease-content) var(--dg-delay-content) both;
 }
 .dg-modal-confirm.is-closing .dg-modal-icon,
@@ -878,7 +887,7 @@
 .dg-modal-status-hero {
   display: flex; flex-direction: column; align-items: center;
   gap: var(--dg-space-2);
-  padding: var(--dg-space-6) var(--dg-space-5) 0;
+  padding: var(--dg-space-7) var(--dg-space-5) 0;
 }
 /* Bigger badge with concentric rings: subtle tint outside, solid circle inside */
 .dg-modal-status-hero .dg-modal-icon {
@@ -897,14 +906,14 @@
 .dg-modal-status-hero .dg-modal-icon.is-info    { background: var(--dg-info-subtle);    --dg-modal-icon-solid: var(--dg-info); }
 
 /* Title + message live together inside .dg-modal-body (no separate header).
-   Full-strength text color, not the usual muted body tone — a status
-   message needs to read clearly, not as secondary/supporting text. */
+   The title keeps the full text color; the message uses the muted tone. */
 .dg-modal-status-hero + .dg-modal-body {
   text-align: center;
-  padding-top: var(--dg-space-3);
-  color: var(--dg-text);
+  /* Clear the icon waves (14px) plus a full step, as in the confirm modal. */
+  padding-top: calc(var(--dg-space-5) + 14px);
+  color: var(--dg-text-muted);
 }
-.dg-modal-status-hero + .dg-modal-body .dg-modal-title { margin-bottom: var(--dg-space-2); }
+.dg-modal-status-hero + .dg-modal-body .dg-modal-title { margin-bottom: var(--dg-space-4); }
 
 /* Share the same tint and blur between header and floating footer. */
 #{g(":where(.dg-modal-confirm, .dg-modal-accent, .is-warning, .is-success, .is-danger, .is-info)")},
@@ -969,8 +978,29 @@
   background: color-mix(in oklab, var(--dg-modal-icon-solid) 14%, transparent);
   animation: dg-status-waves 1.8s ease-out infinite;
 }
+/* Status modals: the primary button takes the status color (from the modal's
+   .is-* class or its icon) and Cancel a subtle tint of it. An icon with no
+   status keeps the brand blue and the black Cancel. */
 .dg-modal:has(.dg-modal-icon) .dg-modal-footer .dg-btn-primary {
-  background: var(--dg-solid); color: var(--dg-on-solid);
+  --dg-status-fill: var(--dg-primary);
+  --dg-status-on: var(--dg-on-primary);
+  background: var(--dg-status-fill); color: var(--dg-status-on);
+}
+@each $s in success, warning, danger, info {
+  .dg-modal:is(.is-#{$s}, :has(.dg-modal-icon.is-#{$s})) .dg-modal-footer .dg-btn-primary {
+    --dg-status-fill: var(--dg-#{$s});
+    --dg-status-on: var(--dg-on-#{$s});
+  }
+  .dg-modal:is(.is-#{$s}, :has(.dg-modal-icon.is-#{$s})) :is(.dg-modal-timer, .dg-modal-errors) {
+    --dg-status-tone: var(--dg-#{$s});
+  }
+  /* Cancel: a subtle tint of the status (same 14% as the icon waves), with
+     the status ink as its label. */
+  .dg-modal:is(.is-#{$s}, :has(.dg-modal-icon.is-#{$s})) .dg-modal-footer .dg-btn-cancel {
+    background: color-mix(in oklab, var(--dg-#{$s}) 14%, var(--dg-surface));
+    color: var(--dg-on-#{$s}-subtle);
+    @if $s == info { color: var(--dg-primary-ink); }
+  }
 }
 .dg-modal-backdrop[hidden] .dg-modal-icon::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
@@ -1000,9 +1030,13 @@
     backdrop-filter: none;
     animation: none;
   }
-  #{g(" > .dg-modal-header")},
+  #{g(" > .dg-modal-header")} {
+    background: var(--dg-modal-section-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   #{g(" .dg-modal-footer")} {
-    background: var(--dg-surface-3);
+    background: var(--dg-modal-footer-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1035,5 +1069,41 @@
   backdrop-filter: none;
 }
 .dg-modal:is(.dg-modal-confirm, .dg-modal-accent, :has(> .dg-modal-status-hero)) > .dg-modal-body {
-  padding-bottom: var(--dg-space-6);
+  padding-bottom: var(--dg-space-7);
 }
+
+/* ---- Alerts: auto-close timer and error list -------------- */
+/* Bar along the bottom edge that empties while data-dg-timer runs
+   (--dg-timer is set by the script). Takes the status color. */
+.dg-modal-timer {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
+  height: 4px; pointer-events: none;
+  background: color-mix(in oklab, var(--dg-status-tone, var(--dg-primary)) 16%, transparent);
+}
+.dg-modal-timer::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--dg-status-tone, var(--dg-primary));
+  transform-origin: left center;
+  animation: dg-modal-timer var(--dg-timer, 5s) linear forwards;
+}
+@keyframes dg-modal-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* What went wrong, as a list inside the alert body. Left-aligned on a soft
+   tint of the status. */
+.dg-modal-errors {
+  margin: var(--dg-space-4) 0 0; padding: var(--dg-space-3) var(--dg-space-4);
+  border-radius: var(--dg-radius);
+  background: color-mix(in oklab, var(--dg-status-tone, var(--dg-text)) 8%, var(--dg-surface));
+  text-align: left; font-size: var(--dg-text-sm); color: var(--dg-text);
+}
+.dg-modal-errors li { position: relative; padding-left: 1em; }
+.dg-modal-errors li + li { margin-top: var(--dg-space-1); }
+.dg-modal-errors li::before {
+  content: ""; position: absolute; left: 0; top: .6em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--dg-status-tone, var(--dg-text));
+}
+
+/* A full-screen alert keeps icon, text and buttons together in the middle. */
+.dg-modal-full:has(> .dg-modal-status-hero) { justify-content: center; }
+.dg-modal-full:has(> .dg-modal-status-hero) > .dg-modal-body { flex: 0 0 auto; }

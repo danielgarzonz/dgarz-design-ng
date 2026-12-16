@@ -7,9 +7,11 @@ export function wireTooltip(el) {
   if (!content) return;
 
   var tip = null;
+  var tipId = 'dg-tip-' + (++tipUid);
 
   function create() {
     tip = document.createElement('div');
+    tip.id = tipId;
     tip.className = 'dg-tooltip-pop dg-tooltip-pop-' + placement;
     tip.setAttribute('role', 'tooltip');
     tip.textContent = content;
@@ -66,6 +68,18 @@ export function wireTooltip(el) {
   el.addEventListener('mouseleave', hide);
   el.addEventListener('focusin',    show);
   el.addEventListener('focusout',   hide);
+  // Escape dismisses the tooltip without moving focus (WCAG 1.4.13).
+  el.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && tip && tip.classList.contains('is-visible')) hide();
+  });
 
-  el.setAttribute('aria-describedby', '');
+  // Link the tooltip as a description, keeping any description already set
+  // (e.g. a field hint). Not when it only repeats the accessible name.
+  if (content !== el.getAttribute('aria-label')) {
+    var described = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if (described.indexOf(tipId) < 0) described.push(tipId);
+    el.setAttribute('aria-describedby', described.join(' '));
+  }
 }
+
+var tipUid = 0;

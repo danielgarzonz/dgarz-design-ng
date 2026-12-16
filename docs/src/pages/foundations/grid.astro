@@ -1,94 +1,209 @@
 ---
 import Layout from "../../layouts/DocsLayout.astro";
-const pageContent = `<div class="doc-sub">Breakpoints disponibles</div>
+const pageContent = `      <h2 class="doc-sub">Cómo funciona</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">El grid usa flexbox. <code class="dg-code">.dg-row</code> es la fila y cada <code class="dg-code">.dg-col</code> una columna. Sin número, las columnas se reparten el ancho en partes iguales; con número (<code class="dg-code">.dg-col-4</code>) ocupan esa cantidad de las 12. La separación entre columnas ya viene incluida.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-row">
+          <div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">Columna</div></div>
+          <div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">Columna</div></div>
+          <div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">Columna</div></div>
+        </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h2 class="doc-sub">Cuándo usar cada uno</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Dos sistemas para dos trabajos distintos.</p>
       <div class="dg-table-card dg-mb-5">
         <table class="dg-table dg-table-sm">
-          <thead><tr><th>Prefijo</th><th>Mínimo</th><th>Clases</th><th>Típico</th></tr></thead>
+          <thead><tr><th>Sistema</th><th>Clases</th><th>Úsalo para</th></tr></thead>
           <tbody>
-            <tr><td>(sin prefijo)</td><td>0px — todos</td><td><code class="dg-code">.dg-col-6</code></td><td>Móvil primero, siempre aplica</td></tr>
-            <tr><td><code class="dg-code">sm</code></td><td>≥ 576px</td><td><code class="dg-code">.dg-col-sm-6</code></td><td>Teléfonos grandes</td></tr>
-            <tr><td><code class="dg-code">md</code></td><td>≥ 768px</td><td><code class="dg-code">.dg-col-md-6</code></td><td>Tablets</td></tr>
-            <tr><td><code class="dg-code">lg</code></td><td>≥ 992px</td><td><code class="dg-code">.dg-col-lg-6</code></td><td>Laptops</td></tr>
-            <tr><td><code class="dg-code">xl</code></td><td>≥ 1200px</td><td><code class="dg-code">.dg-col-xl-6</code></td><td>Pantallas grandes</td></tr>
+            <tr><td>Filas y columnas</td><td><code class="dg-code">.dg-row</code> + <code class="dg-code">.dg-col-*</code></td><td>Maquetar la página: columnas de distinto ancho que cambian en cada pantalla.</td></tr>
+            <tr><td>CSS Grid</td><td><code class="dg-code">.dg-grid</code> + <code class="dg-code">.dg-grid-cols-*</code></td><td>Rejillas de elementos iguales (tarjetas, galerías) y celdas que ocupan varias columnas o filas.</td></tr>
+            <tr><td>Flex</td><td><code class="dg-code">.dg-flex</code></td><td>Alinear elementos en una sola línea: barras, botones, iconos con texto. Ver <a class="dg-link" href="/foundations/flex">Flex</a>.</td></tr>
           </tbody>
         </table>
       </div>
+      <h2 class="doc-sub">Breakpoints</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Mobile first: una clase sin prefijo aplica en todos los tamaños y una con prefijo, desde ese ancho en adelante. Las columnas llevan el prefijo después de <code class="dg-code">col</code> (<code class="dg-code">.dg-col-md-6</code>); el resto de utilidades, delante (<code class="dg-code">.dg-md-grid-cols-3</code>, <code class="dg-code">.dg-md-flex-row</code>).</p>
+      <div class="dg-table-card dg-mb-5">
+        <table class="dg-table dg-table-sm">
+          <thead><tr><th>Prefijo</th><th>Desde</th><th>Columnas</th><th>Otras utilidades</th></tr></thead>
+          <tbody>
+            <tr><td>(sin prefijo)</td><td>0px</td><td><code class="dg-code">.dg-col-6</code></td><td><code class="dg-code">.dg-grid-cols-2</code></td></tr>
+            <tr><td><code class="dg-code">sm</code></td><td>576px</td><td><code class="dg-code">.dg-col-sm-6</code></td><td><code class="dg-code">.dg-sm-grid-cols-2</code></td></tr>
+            <tr><td><code class="dg-code">md</code></td><td>768px</td><td><code class="dg-code">.dg-col-md-6</code></td><td><code class="dg-code">.dg-md-grid-cols-2</code></td></tr>
+            <tr><td><code class="dg-code">lg</code></td><td>992px</td><td><code class="dg-code">.dg-col-lg-6</code></td><td><code class="dg-code">.dg-lg-grid-cols-2</code></td></tr>
+            <tr><td><code class="dg-code">xl</code></td><td>1200px</td><td><code class="dg-code">.dg-col-xl-6</code></td><td><code class="dg-code">.dg-xl-grid-cols-2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="doc-group">Filas y columnas</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Maquetar con <code class="dg-code">.dg-row</code> y <code class="dg-code">.dg-col-*</code>.</p>
 
-      <div class="doc-sub">Grid de 12 columnas</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Reparte el ancho en 12 columnas dentro de <code class="dg-code">.dg-row</code>. El número de <code class="dg-code">.dg-col-*</code> indica cuántas ocupa cada elemento.</p>
+      <h3 class="doc-sub">Columnas iguales</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Pon tantas <code class="dg-code">.dg-col</code> como necesites: se reparten el ancho sin indicar números.</p>
       <div class="doc-example">
 <div class="doc-demo">
-        <div class="dg-row dg-mb-4">
-          <div class="dg-col-12 dg-col-md-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-12 col-md-6</div></div>
-          <div class="dg-col-12 dg-col-md-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-12 col-md-6</div></div>
+        <div class="dg-stack">
+          <div class="dg-row"><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1 de 2</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">2 de 2</div></div></div>
+          <div class="dg-row"><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1 de 3</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">2 de 3</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">3 de 3</div></div></div>
         </div>
-        <div class="dg-row dg-mb-4">
-          <div class="dg-col-12 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-4</div></div>
-          <div class="dg-col-12 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-4</div></div>
-          <div class="dg-col-12 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-4</div></div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Fijar el ancho de una columna</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Da número solo a una columna; las demás <code class="dg-code">.dg-col</code> se reparten lo que queda.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-row"><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col</div></div><div class="dg-col-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-6</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col</div></div></div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Ancho según el contenido</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-col-auto</code> mide lo que mide su contenido. Útil para un botón o un icono junto a una columna que llena el resto.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-row"><div class="dg-col-auto"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-auto: contenido corto</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col</div></div></div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Responsive</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Apila en móvil y pon en columnas desde un ancho. Combina clases para cambiar el reparto en cada pantalla.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-stack">
+          <div class="dg-row"><div class="dg-col-12 dg-col-md-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-12 col-md-6</div></div><div class="dg-col-12 dg-col-md-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-12 col-md-6</div></div></div>
+          <div class="dg-row"><div class="dg-col-6 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-6 col-md-4</div></div><div class="dg-col-6 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-6 col-md-4</div></div><div class="dg-col-12 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-12 col-md-4</div></div></div>
         </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Alineación</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">La fila es flex, así que alinea con las utilidades de flex: <code class="dg-code">.dg-items-*</code> en vertical y <code class="dg-code">.dg-justify-*</code> en horizontal. <code class="dg-code">.dg-self-*</code> mueve una sola columna.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-stack">
+          <div class="dg-row dg-items-center dg-h-140 dg-bg-surface-2"><div class="dg-col-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">items-center</div></div><div class="dg-col-4 dg-self-start"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">self-start</div></div><div class="dg-col-4 dg-self-end"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">self-end</div></div></div>
+          <div class="dg-row dg-justify-center"><div class="dg-col-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">justify-center</div></div><div class="dg-col-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-4</div></div></div>
+          <div class="dg-row dg-justify-between"><div class="dg-col-3"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">justify-between</div></div><div class="dg-col-3"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-3</div></div></div>
+        </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Orden y desplazamiento</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-order-*</code>, <code class="dg-code">.dg-order-first</code> y <code class="dg-code">.dg-order-last</code> cambian el orden visual sin tocar el HTML. <code class="dg-code">.dg-offset-*</code> deja columnas vacías a la izquierda.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-stack">
+          <div class="dg-row"><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">Primera en el HTML</div></div><div class="dg-col dg-order-last"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">order-last</div></div><div class="dg-col dg-order-first"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">order-first</div></div></div>
+          <div class="dg-row"><div class="dg-col-md-6 dg-offset-3"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-6 offset-3</div></div></div>
+        </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Separación entre columnas</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Las columnas ya vienen separadas. <code class="dg-code">.dg-g-0</code> en la fila las deja pegadas, por ejemplo para una galería.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-row dg-g-0"><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">g-0</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">g-0</div></div><div class="dg-col"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">g-0</div></div></div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Anidar</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Dentro de una columna puedes abrir otra <code class="dg-code">.dg-row</code>. La fila interior vuelve a tener 12 columnas.</p>
+      <div class="doc-example">
+<div class="doc-demo">
         <div class="dg-row">
-          <div class="dg-col-12 dg-col-md-3"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-3</div></div>
-          <div class="dg-col-12 dg-col-md-9"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-9</div></div>
+          <div class="dg-col-8"><div class="dg-bg-surface-2 dg-rounded-sm dg-p-3">
+            <p class="dg-text-sm dg-font-mono dg-mt-0">col-8</p>
+            <div class="dg-row"><div class="dg-col-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-6</div></div><div class="dg-col-6"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-6</div></div></div>
+          </div></div>
+          <div class="dg-col-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-4</div></div>
         </div>
       </div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
+      <h2 class="doc-group">CSS Grid</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Rejillas con <code class="dg-code">.dg-grid</code>, columnas, filas y celdas que ocupan varias.</p>
 
-      <div class="doc-sub">Offsets — empujar columnas a la derecha</div>
-      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-offset-3</code> y similares dejan columnas vacías a la izquierda para desplazar un elemento.</p>
+      <h3 class="doc-sub">Rejilla de elementos iguales</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-grid</code> activa CSS Grid con la misma separación. <code class="dg-code">.dg-grid-2</code>, <code class="dg-code">-3</code> y <code class="dg-code">-4</code> fijan el número de columnas; <code class="dg-code">.dg-grid-auto</code> mete tantas como quepan, de al menos 220px.</p>
       <div class="doc-example">
 <div class="doc-demo">
-        <div class="dg-row dg-mb-3">
-          <div class="dg-col-12 dg-col-md-6 dg-offset-3"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-6 offset-3 (centrado)</div></div>
-        </div>
-        <div class="dg-row">
-          <div class="dg-col-12 dg-col-md-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-4</div></div>
-          <div class="dg-col-12 dg-col-md-4 dg-offset-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">col-md-4 offset-4</div></div>
+        <div class="dg-stack">
+          <div class="dg-grid dg-grid-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">2</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">3</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">4</div></div>
+          <div class="dg-grid dg-grid-auto"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">auto</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">auto</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">auto</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">auto</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">auto</div></div>
         </div>
       </div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
-
-      <div class="doc-sub">Grid automático (CSS Grid)</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Para galerías, grids de tarjetas y listados donde todas las columnas son iguales.</p>
+      <h3 class="doc-sub">Columnas y celdas anchas</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-grid-cols-1</code> a <code class="dg-code">-12</code> definen las columnas. En cada hijo, <code class="dg-code">.dg-span-*</code> ocupa varias y <code class="dg-code">.dg-span-full</code> toda la fila.</p>
       <div class="doc-example">
 <div class="doc-demo">
-        <div class="dg-grid dg-grid-4">
-          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div>
-          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">2</div>
-          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">3</div>
-          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">4</div>
+        <div class="dg-grid dg-grid-cols-4">
+          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono dg-span-full">span-full</div>
+          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono dg-span-2">span-2</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div>
+          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono dg-span-3">span-3</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div>
         </div>
       </div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
+      <h3 class="doc-sub">Filas y celdas altas</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-grid-rows-*</code> define las filas y <code class="dg-code">.dg-row-span-*</code> hace que una celda ocupe varias. Con <code class="dg-code">.dg-grid-flow-dense</code> las celdas pequeñas rellenan los huecos.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-grid dg-grid-cols-3 dg-grid-flow-dense">
+          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono dg-row-span-2 dg-flex dg-items-center dg-justify-center">row-span-2</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">2</div>
+          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono dg-span-2">span-2</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">3</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">4</div>
+        </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Alinear dentro de la rejilla</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-place-items-*</code> centra o alinea todas las celdas; <code class="dg-code">.dg-place-self-*</code> solo una. Para un solo eje, <code class="dg-code">.dg-justify-items-*</code> y <code class="dg-code">.dg-justify-self-*</code>.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-grid dg-grid-cols-3 dg-place-items-center dg-h-140 dg-bg-surface-2">
+          <div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">center</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">center</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono dg-place-self-end">place-self-end</div>
+        </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Rejilla responsive</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Cambia el número de columnas por pantalla: una en móvil, dos en tablet y cuatro en escritorio. <code class="dg-code">.dg-md-span-*</code> y similares hacen lo mismo con el ancho de cada celda.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-grid dg-grid-cols-1 dg-md-grid-cols-2 dg-lg-grid-cols-4"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">1</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">2</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">3</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">4</div></div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h2 class="doc-group">Atajos de layout</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Contenedores y patrones de composición que se usan en casi todas las páginas.</p>
 
-      <div class="doc-sub">Contenedores</div>
-      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-container</code> centra el contenido y limita su ancho. <code class="dg-code">.dg-container-narrow</code> y <code class="dg-code">.dg-container-wide</code> lo ajustan.</p>
-      <div class="doc-code"><button class="cp">Copiar</button><pre>&lt;div class="dg-container"&gt;…&lt;/div&gt;          &lt;!-- max 1140px, centrado --&gt;
-&lt;div class="dg-container dg-container-narrow"&gt;…&lt;/div&gt;  &lt;!-- max 760px (artículos, prose) --&gt;
-&lt;div class="dg-container dg-container-wide"&gt;…&lt;/div&gt;    &lt;!-- max 1320px (dashboards) --&gt;</pre></div>
-
-      <div class="doc-sub">Utilidades de layout — stack, cluster, section</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Atajos para patrones comunes de composición.</p>
-      <div class="doc-code"><button class="cp">Copiar</button><pre>&lt;!-- Stack: flex vertical con gap uniforme --&gt;
-&lt;div class="dg-stack"&gt;
-  &lt;p&gt;Elemento 1&lt;/p&gt;
-  &lt;p&gt;Elemento 2&lt;/p&gt;
-&lt;/div&gt;
-
-&lt;!-- Cluster: flex horizontal que envuelve, alineado al centro --&gt;
-&lt;div class="dg-cluster"&gt;
-  &lt;span class="dg-badge"&gt;React&lt;/span&gt;
-  &lt;span class="dg-badge"&gt;Vue&lt;/span&gt;
-  &lt;span class="dg-badge"&gt;Svelte&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- Section: bloque con padding vertical generoso --&gt;
-&lt;section class="dg-section"&gt;…&lt;/section&gt;</pre></div>
-
-      <div class="doc-sub">Barra de acciones</div>
+      <h3 class="doc-sub">Contenedores</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-container</code> centra el contenido y limita su ancho a 1140px. <code class="dg-code">.dg-container-narrow</code> lo baja a 760px, para textos largos, y <code class="dg-code">.dg-container-wide</code> lo sube a 1320px, para paneles.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-container dg-container-narrow"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">container-narrow: 760px como máximo</div></div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Stack y cluster</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4">Dos atajos de flex. <code class="dg-code">.dg-stack</code> apila en vertical con un espacio uniforme. <code class="dg-code">.dg-cluster</code> pone en fila, centra en vertical y pasa a otra línea cuando no cabe.</p>
+      <div class="doc-example">
+<div class="doc-demo">
+        <div class="dg-grid dg-grid-cols-1 dg-md-grid-cols-2">
+          <div class="dg-stack"><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">stack</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">stack</div><div class="dg-bg-surface-3 dg-rounded-sm dg-p-3 dg-text-center dg-text-sm dg-font-mono">stack</div></div>
+          <div class="dg-cluster dg-items-start">
+            <span class="dg-badge">HTML</span><span class="dg-badge">CSS</span><span class="dg-badge">JavaScript</span><span class="dg-badge">React</span><span class="dg-badge">Vue</span><span class="dg-badge">Angular</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+      <h3 class="doc-sub">Barra de acciones</h3>
       <p class="dg-muted dg-text-sm dg-mb-4">
         <code class="dg-code">.dg-actions</code> — cada botón conserva el ancho de su propio texto en vez de
         repartirse en columnas de <code class="dg-code">.dg-row</code>; cuando no caben, pasan a otra línea
@@ -110,22 +225,17 @@ const pageContent = `<div class="doc-sub">Breakpoints disponibles</div>
       <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Contenedor con scroll propio</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">
-        <code class="dg-code">.dg-page-scroll</code> — para layouts de app shell con altura fija
-        (<code class="dg-code">height: 100%</code> heredado de un contenedor con altura definida, típicamente
-        <code class="dg-code">100vh</code>): el contenido hace scroll internamente y un <code class="dg-code">&lt;footer&gt;</code>
-        directo queda pegado al fondo cuando el contenido es corto.
-      </p>
-      <div class="doc-code"><button class="cp">Copiar</button><pre>&lt;div style="height: 100vh"&gt;
+      <h3 class="doc-sub">Contenedor con scroll propio</h3>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-page-scroll</code> toma el alto de su contenedor y hace scroll por dentro. Para un app shell, ponlo dentro de un elemento con alto fijo, como <code class="dg-code">.dg-h-screen</code>. Un <code class="dg-code">&lt;footer&gt;</code> directo queda abajo cuando el contenido es corto.</p>
+      <div class="doc-code"><button class="cp">Copiar</button><pre>&lt;div class="dg-h-screen"&gt;
   &lt;div class="dg-page-scroll"&gt;
-    &lt;main&gt;Contenido que puede exceder la altura disponible…&lt;/main&gt;
-    &lt;footer&gt;Pegado al fondo si el contenido es corto&lt;/footer&gt;
+    &lt;main&gt;Contenido que puede pasar del alto disponible…&lt;/main&gt;
+    &lt;footer&gt;Abajo si el contenido es corto&lt;/footer&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre></div>
 `;
 ---
 
-<Layout title="Grid & Layout" lead="Sistema de 12 columnas mobile-first y helpers de layout." currentHref="/foundations/grid">
+<Layout title="Grid & Layout" lead="Filas y columnas de 12, CSS Grid y atajos de layout. Todo mobile first." currentHref="/foundations/grid">
   <Fragment set:html={pageContent} />
 </Layout>

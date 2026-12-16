@@ -40,14 +40,14 @@ const explore = [
   { group: "Studio", title: "Galería", text: "Ejemplos y plantillas completas", href: "/examples" },
 ];
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-const quickStart = `      <div class="doc-sub">Inicio rápido</div>
+const quickStart = `      <h2 class="doc-sub">Inicio rápido</h2>
       <p class="dg-muted dg-text-sm dg-mb-4">Copia esta plantilla para tener una página funcionando con el CSS y el JS del framework.</p>
       <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html data-theme="light"&gt;
 &lt;head&gt;
   &lt;!-- Fuentes --&gt;
-  &lt;link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono&amp;display=swap" rel="stylesheet"&gt;
-  &lt;link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@1&amp;display=swap" rel="stylesheet"&gt;
 
   &lt;!-- dgarz design --&gt;
   &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dgarz-design@1/dist/dgarz.full.min.css"&gt;
@@ -68,7 +68,7 @@ const quickStart = `      <div class="doc-sub">Inicio rápido</div>
   <h2>Referencia heredada 1.x</h2>
   <p>Los ejemplos siguientes corresponden al CSS y JavaScript de la versión anterior, que se conservan durante la migración.</p>
 
-  <div class="doc-sub">Características clave</div>
+  <h2 class="doc-sub">Características clave</h2>
   <div class="in-features">
     {features.map((item, i) => (
       <article class="in-feature">
@@ -80,7 +80,7 @@ const quickStart = `      <div class="doc-sub">Inicio rápido</div>
 
   <Fragment set:html={quickStart} />
 
-  <div class="doc-sub">¿Qué incluye?</div>
+  <h2 class="doc-sub">¿Qué incluye?</h2>
   <p class="dg-muted dg-text-sm dg-mb-4">Todos los archivos que trae el paquete en <code class="dg-code">dist/</code>, con la ruta para importarlos desde npm. Los <code class="dg-code">.min</code> son las versiones minificadas para producción.</p>
   <div class="in-files">
     {files.map((group) => (
@@ -97,7 +97,7 @@ const quickStart = `      <div class="doc-sub">Inicio rápido</div>
     ))}
   </div>
 
-  <div class="doc-sub">Explorar la documentación</div>
+  <h2 class="doc-sub">Explorar la documentación</h2>
   <ol class="in-index">
     {explore.map((item, i) => (
       <li><a href={item.href}><span class="in-num">04.{i + 1}</span><span class="in-eyebrow">{item.group}</span><strong>{item.title}</strong><em>{item.text}</em><Fragment set:html={arrow} /></a></li>

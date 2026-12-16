@@ -10,6 +10,8 @@ export { DgarzInputType } from "./input/input";
 export namespace Components {
     /**
      * Native action button. The default slot supplies the accessible label.
+     * Form-associated: with `type="submit"` or `type="reset"` it submits or
+     * resets the `<form>` it belongs to, like a native button.
      */
     interface DgarzButton {
         /**
@@ -28,13 +30,20 @@ export namespace Components {
          */
         "loading": boolean;
         /**
+          * What activation does in a form: nothing (`button`, the default), submit it with validation (`submit`) or reset it (`reset`).
+          * @default 'button'
+         */
+        "type": 'button' | 'submit' | 'reset';
+        /**
           * Visual emphasis of the action.
           * @default 'primary'
          */
         "variant": 'primary' | 'secondary';
     }
     /**
-     * Native text field. Prefer `label` for the accessible name.
+     * Native text field. Prefer `label` for the accessible name. Form-associated:
+     * inside a `<form>` it submits `name`/`value`, takes part in validation
+     * (`required`, `type`), and follows form reset and disabled fieldsets.
      */
     interface DgarzInput {
         /**
@@ -57,7 +66,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Submitted name when used inside a form that reads light-DOM attributes.
+          * Name under which the value is submitted with its form.
          */
         "name"?: string;
         /**
@@ -101,6 +110,8 @@ declare global {
     }
     /**
      * Native action button. The default slot supplies the accessible label.
+     * Form-associated: with `type="submit"` or `type="reset"` it submits or
+     * resets the `<form>` it belongs to, like a native button.
      */
     interface HTMLDgarzButtonElement extends Components.DgarzButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLDgarzButtonElementEventMap>(type: K, listener: (this: HTMLDgarzButtonElement, ev: DgarzButtonCustomEvent<HTMLDgarzButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -121,7 +132,9 @@ declare global {
         "dgarz-change": string;
     }
     /**
-     * Native text field. Prefer `label` for the accessible name.
+     * Native text field. Prefer `label` for the accessible name. Form-associated:
+     * inside a `<form>` it submits `name`/`value`, takes part in validation
+     * (`required`, `type`), and follows form reset and disabled fieldsets.
      */
     interface HTMLDgarzInputElement extends Components.DgarzInput, HTMLStencilElement {
         addEventListener<K extends keyof HTMLDgarzInputElementEventMap>(type: K, listener: (this: HTMLDgarzInputElement, ev: DgarzInputCustomEvent<HTMLDgarzInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -145,6 +158,8 @@ declare global {
 declare namespace LocalJSX {
     /**
      * Native action button. The default slot supplies the accessible label.
+     * Form-associated: with `type="submit"` or `type="reset"` it submits or
+     * resets the `<form>` it belongs to, like a native button.
      */
     interface DgarzButton {
         /**
@@ -152,6 +167,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Translucent, blurred fill for use over images or color. Falls back to solid under prefers-reduced-transparency or without backdrop-filter support.
           * @default false
@@ -163,9 +182,18 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
+          * The name of the element, used when submitting an HTML form.
+         */
+        "name"?: string;
+        /**
           * Emitted on activation; crosses the shadow boundary.
          */
         "onDgarz-click"?: (event: DgarzButtonCustomEvent<void>) => void;
+        /**
+          * What activation does in a form: nothing (`button`, the default), submit it with validation (`submit`) or reset it (`reset`).
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
         /**
           * Visual emphasis of the action.
           * @default 'primary'
@@ -173,7 +201,9 @@ declare namespace LocalJSX {
         "variant"?: 'primary' | 'secondary';
     }
     /**
-     * Native text field. Prefer `label` for the accessible name.
+     * Native text field. Prefer `label` for the accessible name. Form-associated:
+     * inside a `<form>` it submits `name`/`value`, takes part in validation
+     * (`required`, `type`), and follows form reset and disabled fieldsets.
      */
     interface DgarzInput {
         /**
@@ -186,6 +216,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Visual and ARIA invalid state.
           * @default false
          */
@@ -196,7 +230,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Submitted name when used inside a form that reads light-DOM attributes.
+          * Name under which the value is submitted with its form.
          */
         "name"?: string;
         /**
@@ -236,6 +270,7 @@ declare namespace LocalJSX {
 
     interface DgarzButtonAttributes {
         "variant": 'primary' | 'secondary';
+        "type": 'button' | 'submit' | 'reset';
         "disabled": boolean;
         "loading": boolean;
         "glass": boolean;
@@ -264,10 +299,14 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             /**
              * Native action button. The default slot supplies the accessible label.
+             * Form-associated: with `type="submit"` or `type="reset"` it submits or
+             * resets the `<form>` it belongs to, like a native button.
              */
             "dgarz-button": LocalJSX.IntrinsicElements["dgarz-button"] & JSXBase.HTMLAttributes<HTMLDgarzButtonElement>;
             /**
-             * Native text field. Prefer `label` for the accessible name.
+             * Native text field. Prefer `label` for the accessible name. Form-associated:
+             * inside a `<form>` it submits `name`/`value`, takes part in validation
+             * (`required`, `type`), and follows form reset and disabled fieldsets.
              */
             "dgarz-input": LocalJSX.IntrinsicElements["dgarz-input"] & JSXBase.HTMLAttributes<HTMLDgarzInputElement>;
         }

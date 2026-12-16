@@ -18,7 +18,23 @@ export function wireDropzone(zone) {
   var fileInput  = zone.querySelector('input[type="file"]');
   var listTarget = zone.dataset.list ? document.getElementById(zone.dataset.list) : null;
   var maxSizeMB  = parseFloat(zone.dataset.maxSize) || 0;
-  var accept     = (zone.dataset.accept || '').split(',').map(function(s) { return s.trim().toLowerCase(); }).filter(Boolean);
+  var accept     = (zone.dataset.accept || (fileInput && fileInput.accept) || '').split(',').map(function(s) { return s.trim().toLowerCase(); }).filter(Boolean);
+  var multiple   = !fileInput || fileInput.multiple;
+  // Accepted files. They are written back to the file input, so a form that
+  // contains the zone submits them (dropped files included).
+  var store      = [];
+
+  // Keyboard: the zone opens the file picker with Enter or Space when its
+  // input is hidden (the usual markup), since a <label> cannot take focus.
+  if (fileInput && !zone.matches('a[href], button, [tabindex]')) {
+    zone.tabIndex = 0;
+    if (!zone.hasAttribute('role')) zone.setAttribute('role', 'button');
+    zone.addEventListener('keydown', function(e) {
+      if (e.target !== zone || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      fileInput.click();
+    });
+  }
 
   if (!listTarget) {
     listTarget = document.createElement('div');
@@ -31,7 +47,11 @@ export function wireDropzone(zone) {
     e.preventDefault();
     zone.classList.add('is-over');
   });
-  zone.addEventListener('dragleave', function() { zone.classList.remove('is-over'); });
+  zone.addEventListener('dragleave', function(e) {
+    // Moving over a child of the zone is not leaving it.
+    if (e.relatedTarget && zone.contains(e.relatedTarget)) return;
+    zone.classList.remove('is-over');
+  });
   zone.addEventListener('drop', function(e) {
     e.preventDefault();
     zone.classList.remove('is-over');
@@ -41,16 +61,36 @@ export function wireDropzone(zone) {
   if (fileInput) {
     fileInput.addEventListener('change', function() {
       addFiles(fileInput.files);
-      fileInput.value = '';
     });
   }
 
   /* ---- File processing ---- */
+  // Writes the accepted files to the input. Returns false where the browser
+  // cannot set input.files (no DataTransfer constructor).
+  function syncInput() {
+    if (!fileInput || typeof DataTransfer !== 'function') return false;
+    try {
+      var dt = new DataTransfer();
+      store.forEach(function(f) { dt.items.add(f); });
+      fileInput.files = dt.files;
+      return true;
+    } catch (e) { return false; }
+  }
+
   function addFiles(fileList) {
-    Array.prototype.forEach.call(fileList, function(file) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!multiple) files = files.slice(0, 1);
+    files.forEach(function(file) {
       if (!validateFile(file)) return;
+      if (!multiple) {
+        store.forEach(function(old) { if (old.__dgItem) old.__dgItem.remove(); });
+        store = [];
+      }
+      store.push(file);
       appendItem(file);
     });
+    // Without DataTransfer the input keeps the browser's own selection.
+    syncInput();
   }
 
   function validateFile(file) {
@@ -78,7 +118,8 @@ export function wireDropzone(zone) {
   }
 
   function appendItem(file) {
-    var item = buildItem(file.name, file.type, file.size);
+    var item = buildItem(file.name, file.type, file.size, file);
+    file.__dgItem = item;
     listTarget.appendChild(item);
 
     // Preview image thumbnail
@@ -97,15 +138,38 @@ export function wireDropzone(zone) {
       reader.readAsDataURL(file);
     }
 
-    // Simulate upload progress (replace with real XHR/fetch in production)
-    simulateProgress(item);
+    // Real uploads: listen to "dg:file-added" and call event.preventDefault(),
+    // then report with detail.progress(percent), detail.done() and
+    // detail.error(message). Without a listener that does so, the progress
+    // bar is only a demo animation.
+    var bar = item.querySelector('.dg-file-progress-bar');
+    var added = new CustomEvent('dg:file-added', {
+      bubbles: true,
+      cancelable: true,
+      detail: {
+        file: file,
+        item: item,
+        progress: function(pct) { if (bar) bar.style.width = Math.max(0, Math.min(100, +pct || 0)) + '%'; },
+        done: function() {
+          if (bar) bar.style.width = '100%';
+          item.classList.add('is-done');
+          zone.dispatchEvent(new CustomEvent('dg:file-done', { bubbles: true, detail: { file: file } }));
+        },
+        error: function(msg) {
+          item.classList.add('is-error');
+          var sizeEl = item.querySelector('.dg-file-size');
+          if (sizeEl && msg) sizeEl.textContent = msg;
+        }
+      }
+    });
+    if (zone.dispatchEvent(added)) simulateProgress(item);
   }
 
-  function buildItem(name, type, size) {
+  function buildItem(name, type, size, file) {
     var item = document.createElement('div');
     item.className = 'dg-file-item';
     item.innerHTML =
-      '<div class="dg-file-icon">' + extOf(name) + '</div>' +
+      '<div class="dg-file-icon">' + escHtml(extOf(name)) + '</div>' +
       '<div class="dg-file-info">' +
         '<div class="dg-file-name">' + escHtml(name) + '</div>' +
         '<div class="dg-file-size">' + (size ? formatBytes(size) : '') + '</div>' +
@@ -113,9 +177,18 @@ export function wireDropzone(zone) {
       '</div>' +
       '<div class="dg-file-remove" role="button" aria-label="Eliminar archivo" tabindex="0">✕</div>';
 
-    item.querySelector('.dg-file-remove').addEventListener('click', function() {
+    var removeBtn = item.querySelector('.dg-file-remove');
+    removeBtn.addEventListener('click', function() {
+      clearInterval(item.__dgProgress);
       item.remove();
-      zone.dispatchEvent(new CustomEvent('dg:file-removed', { bubbles: true, detail: { name: name } }));
+      if (file) {
+        store = store.filter(function(f) { return f !== file; });
+        syncInput();
+      }
+      zone.dispatchEvent(new CustomEvent('dg:file-removed', { bubbles: true, detail: { name: name, file: file || null } }));
+    });
+    removeBtn.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); removeBtn.click(); }
     });
 
     return item;
@@ -133,6 +206,7 @@ export function wireDropzone(zone) {
         zone.dispatchEvent(new CustomEvent('dg:file-done', { bubbles: true }));
       }
     }, 120);
+    item.__dgProgress = iv;
   }
 
   function escHtml(str) {

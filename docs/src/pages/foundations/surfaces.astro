@@ -11,9 +11,9 @@ const glass = [
 const gradients = [
   ["dg-card", "Sólido", "Referencia: la card sin superficie."],
   ["dg-card dg-surface-gradient", "Gradient", "Un tinte casi imperceptible. Destaca una card sin cambiar de color."],
-  ["dg-card dg-surface-gradient-cool", "Cool", "Pizarra hacia acero, en pastel. Piezas de producto, métricas."],
-  ["dg-card dg-surface-gradient-warm", "Warm", "Niebla suave. Avisos amables, bloques de apoyo."],
-  ["dg-card dg-surface-gradient-aurora", "Aurora", "Manchas de acero y niebla. La más expresiva: una por pantalla."],
+  ["dg-card dg-surface-gradient-cool", "Cool", "El azul hacia un tinte más suave, en pastel. Piezas de producto, métricas."],
+  ["dg-card dg-surface-gradient-warm", "Warm", "Tinte de azul muy suave. Avisos amables, bloques de apoyo."],
+  ["dg-card dg-surface-gradient-aurora", "Aurora", "Manchas del azul y su tinte. La más expresiva: una por pantalla."],
   ["dg-card dg-surface-mesh", "Mesh", "Manchas muy tenues sobre el color de superficie. Fondos de secciones."],
 ];
 ---
@@ -23,7 +23,7 @@ const gradients = [
   lead="Glass y gradientes como capa opcional: todo es sólido por defecto y estas clases se reservan para piezas destacadas."
   currentHref="/foundations/surfaces"
 >
-  <div class="doc-sub">Cuándo usarlas</div>
+  <h2 class="doc-sub">Cuándo usarlas</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     El framework es plano y sólido. Las superficies cambian el fondo de un contenedor y se aplican por clase, una pieza a
     la vez: una barra sobre una foto, la card principal de un panel, un llamado a la acción. Si todo lleva glass o
@@ -31,7 +31,7 @@ const gradients = [
     no puede desenfocar el fondo.
   </p>
 
-  <div class="doc-sub">Glass</div>
+  <h2 class="doc-sub">Glass</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     El glass solo tiene sentido sobre algo: una imagen, un video o un color intenso. Sobre un fondo liso se ve igual que
     una card sólida. Las tres variantes cambian cuánto deja ver del fondo.
@@ -53,10 +53,10 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">Gradientes</div>
+  <h2 class="doc-sub">Gradientes</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     Fondos claros con un tinte de color, pensados para la página y no para ir sobre una foto. Van de menos a más
-    expresivo, en los colores del degradado de dgarz design (pizarra, acero y niebla); salen de los tokens <code class="dg-code">--dg-accent-*</code>, así que cambian con tu marca (ver más abajo).
+    expresivo, en los colores del degradado de dgarz design (el azul #3B5FE6 y sus tintes); salen de los tokens <code class="dg-code">--dg-accent-*</code>, así que cambian con tu marca (ver más abajo).
   </p>
   <div class="doc-example">
     <div class="doc-demo is-plain dg-bg-paper">
@@ -75,7 +75,7 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">Acabados</div>
+  <h2 class="doc-sub">Acabados</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     Se suman a cualquier superficie, sin reemplazar su fondo. <code class="dg-code">.dg-surface-shine</code> cruza un
     reflejo diagonal; <code class="dg-code">.dg-surface-noise</code> añade un grano fino que quita el aspecto de
@@ -107,7 +107,7 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">Botones</div>
+  <h2 class="doc-sub">Botones</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     <code class="dg-code">.dg-btn-glass</code> es un botón neutro translúcido para ir sobre imágenes.
     <code class="dg-code">.dg-btn-gradient</code> y <code class="dg-code">.dg-btn-gradient-warm</code> son para un único
@@ -125,7 +125,7 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">Ejemplo: un panel sobre una imagen</div>
+  <h2 class="doc-sub">Panel sobre una imagen</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     Así se combinan: una sola pieza con glass sobre el fondo, su acción principal sólida y la secundaria en glass.
   </p>
@@ -146,7 +146,7 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">Con el color de tu marca</div>
+  <h2 class="doc-sub">Con el color de tu marca</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     Los gradientes y sus botones salen de los tokens <code class="dg-code">--dg-accent-*</code>. Redefínelos en
     <code class="dg-code">:root</code> o en un contenedor y todas las superficies toman ese tono, sin tocar las clases.
@@ -157,7 +157,7 @@ const gradients = [
         <article class="dg-card dg-surface-gradient-cool">
           <div class="dg-card-body">
             <p class="dg-font-mono dg-text-xs dg-opacity-75 dg-m-0">Tokens por defecto</p>
-            <h3 class="dg-card-title dg-text-lg dg-mt-2 dg-mb-4">Azul acero</h3>
+            <h3 class="dg-card-title dg-text-lg dg-mt-2 dg-mb-4">Azul</h3>
             <button type="button" class="dg-btn dg-btn-gradient dg-btn-sm">Empezar</button>
           </div>
         </article>
@@ -185,7 +185,7 @@ const gradients = [
   <article class="dg-card dg-surface-gradient-cool">
     <div class="dg-card-body">
       <p class="dg-font-mono dg-text-xs dg-opacity-75 dg-m-0">Tokens por defecto</p>
-      <h3 class="dg-card-title dg-text-lg dg-mt-2 dg-mb-4">Azul acero</h3>
+      <h3 class="dg-card-title dg-text-lg dg-mt-2 dg-mb-4">Azul</h3>
       <button type="button" class="dg-btn dg-btn-gradient dg-btn-sm">Empezar</button>
     </div>
   </article>
@@ -201,15 +201,15 @@ const gradients = [
 </div>`}</pre></div>
   </div>
 
-  <div class="doc-sub" id="glass-componentes">Glass en los componentes</div>
+  <h2 class="doc-sub" id="glass-componentes">Glass en los componentes</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">
     Las clases de arriba son para contenedores. Los componentes (botones, badges, campos, menús, modales…) también son
     sólidos por defecto y tienen su propio glass, que conserva el color y el texto de cada variante, se vuelve más opaco
     en hover y foco, y vuelve a sólido si el usuario pide menos transparencia. Se activa de dos formas.
   </p>
 
-  <div class="doc-sub">Por componente: <code class="dg-code">.is-glass</code></div>
-  <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">Para un elemento concreto. Disponible en botones y grupos, badges, alertas, callouts, cards, tabs, segmentado, toasts, chips, campos de formulario y en todos los componentes flotantes.</p>
+  <h2 class="doc-sub">Por componente</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">Para un elemento concreto, con <code class="dg-code">.is-glass</code>. Disponible en botones y grupos, badges, alertas, callouts, cards, tabs, segmentado, toasts, chips, campos de formulario y en todos los componentes flotantes.</p>
   <div class="doc-example">
     <div class="doc-demo glass-stage">
       <div class="dg-cluster">
@@ -221,8 +221,8 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">En todo un ámbito: <code class="dg-code">data-surface="glass"</code></div>
-  <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">En <code class="dg-code">&lt;html&gt;</code> o en cualquier contenedor, activa el glass en los componentes flotantes: navbar, header y sidebar de app, modal, drawer, menús, popover, combobox, datepicker y menú inferior (dock). Los demás siguen sólidos salvo que lleven <code class="dg-code">.is-glass</code>. Para excluir un flotante, añade <code class="dg-code">.is-solid</code>. Excepción: los controles del carrusel son glass por defecto para leerse sobre cualquier imagen; <code class="dg-code">.is-solid</code> en el carrusel los vuelve opacos.</p>
+  <h2 class="doc-sub">En todo un ámbito</h2>
+  <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">Con <code class="dg-code">data-surface="glass"</code> en <code class="dg-code">&lt;html&gt;</code> o en cualquier contenedor, activa el glass en los componentes flotantes: navbar, header y sidebar de app, modal, drawer, menús, popover, combobox, datepicker y menú inferior (dock). Los demás siguen sólidos salvo que lleven <code class="dg-code">.is-glass</code>. Para excluir un flotante, añade <code class="dg-code">.is-solid</code>. Excepción: los controles del carrusel son glass por defecto para leerse sobre cualquier imagen; <code class="dg-code">.is-solid</code> en el carrusel los vuelve opacos.</p>
   <div class="doc-example">
     <div class="doc-demo glass-stage">
       <div data-surface="glass">
@@ -239,7 +239,7 @@ const gradients = [
     <div class="doc-code"><button class="cp">Copiar</button><pre></pre></div>
   </div>
 
-  <div class="doc-sub">Tokens de glass</div>
+  <h2 class="doc-sub">Tokens de glass</h2>
   <p class="dg-muted dg-text-sm dg-mb-4 dg-measure-xl">Ajustan a la vez los componentes glass y las superficies <code class="dg-code">.dg-surface-glass*</code>; también puedes redefinirlos en un contenedor.</p>
   <div class="doc-code"><button class="cp">Copiar</button><pre>{`:root {
   --dg-glass-alpha: 72%;       /* opacidad de rellenos y superficies glass */
@@ -250,7 +250,7 @@ const gradients = [
   --dg-glass-filter: blur(var(--dg-glass-blur-strong)) saturate(180%);
 }`}</pre></div>
 
-  <div class="doc-sub">Clases</div>
+  <h2 class="doc-sub">Clases</h2>
   <div class="dg-table-card dg-mb-4">
     <table class="dg-table dg-table-sm">
       <thead><tr><th>Clase</th><th>Qué hace</th></tr></thead>
@@ -259,9 +259,9 @@ const gradients = [
         <tr><td><code class="dg-code">.dg-surface-glass-strong</code></td><td>Esmerilado: más opaco y más desenfoque</td></tr>
         <tr><td><code class="dg-code">.dg-surface-glass-dark</code></td><td>Negro translúcido, texto blanco</td></tr>
         <tr><td><code class="dg-code">.dg-surface-gradient</code></td><td>Tinte mínimo</td></tr>
-        <tr><td><code class="dg-code">.dg-surface-gradient-cool</code></td><td>Pizarra hacia acero, en pastel</td></tr>
-        <tr><td><code class="dg-code">.dg-surface-gradient-warm</code></td><td>Niebla suave</td></tr>
-        <tr><td><code class="dg-code">.dg-surface-gradient-aurora</code></td><td>Manchas de acero y niebla</td></tr>
+        <tr><td><code class="dg-code">.dg-surface-gradient-cool</code></td><td>El azul hacia un tinte más suave, en pastel</td></tr>
+        <tr><td><code class="dg-code">.dg-surface-gradient-warm</code></td><td>Tinte de azul muy suave</td></tr>
+        <tr><td><code class="dg-code">.dg-surface-gradient-aurora</code></td><td>Manchas del azul y su tinte</td></tr>
         <tr><td><code class="dg-code">.dg-surface-mesh</code></td><td>Manchas tenues sobre la superficie</td></tr>
         <tr><td><code class="dg-code">.dg-surface-shine</code></td><td>Acabado: reflejo diagonal</td></tr>
         <tr><td><code class="dg-code">.dg-surface-noise</code></td><td>Acabado: grano fino</td></tr>

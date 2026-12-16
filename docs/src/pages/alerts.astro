@@ -1,164 +1,842 @@
 ---
 import Layout from "../layouts/DocsLayout.astro";
 const pageContent = `
-      <div class="doc-sub">Alertas de estado</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Un modal centrado que avisa del resultado de una acción, al estilo de SweetAlert. <code class="dg-code">dgarz.dgAlert()</code> lo crea, lo abre, mueve el foco al botón y lo elimina al cerrarse. El icono marca el estado: <code class="dg-code">success</code>, <code class="dg-code">danger</code>, <code class="dg-code">warning</code> o <code class="dg-code">info</code>. El de éxito dibuja su check al aparecer. Devuelve una promesa que se cumple al cerrar.</p>
+      <h2 class="doc-sub">Alertas de estado</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Una alerta es un modal con <code class="dg-code">role="alertdialog"</code> escrito en el HTML. No se cierra con un clic fuera ni con Escape: hay que pulsar un botón. <code class="dg-code">.dg-modal-accent</code> con <code class="dg-code">is-success</code>, <code class="dg-code">is-warning</code>, <code class="dg-code">is-danger</code> o <code class="dg-code">is-info</code> da el tono al icono y a los botones: el principal lleva el color del estado y Cancelar un tono suave del mismo, y <code class="dg-code">.dg-modal-status-hero</code> coloca el icono arriba. Se abre con <code class="dg-code">data-dg-open</code>, sin JavaScript propio.</p>
+
+      <p class="dg-text-sm dg-fw-medium dg-mb-2">Éxito</p>
       <div class="doc-example">
 <div class="doc-demo is-plain">
-        <div class="dg-cluster">
-          <button class="dg-btn dg-btn-subtle-success" data-alert-demo="success">Éxito</button>
-          <button class="dg-btn dg-btn-subtle-danger" data-alert-demo="danger">Error</button>
-          <button class="dg-btn dg-btn-subtle-warning" data-alert-demo="warning">Advertencia</button>
-          <button class="dg-btn dg-btn-subtle-info" data-alert-demo="info">Información</button>
+        <button class="dg-btn" data-dg-open="#alerta-success">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alerta-success" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <p class="dg-text-sm dg-fw-medium dg-mb-2">Advertencia</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alerta-warning">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alerta-warning" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <p class="dg-text-sm dg-fw-medium dg-mb-2">Error</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alerta-danger">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alerta-danger" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <p class="dg-text-sm dg-fw-medium dg-mb-2">Información</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alerta-info">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alerta-info" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <h2 class="doc-sub">Esperar a que se cierre</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.dgAlert('#id')</code> abre la alerta y devuelve una promesa que se cumple al cerrarla. Sirve para seguir con algo después del aviso.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" id="btnGuardar">Guardar perfil</button>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-code-include="#alertaGuardado" data-lang="html"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" id="btnGuardar"&gt;Guardar perfil&lt;/button&gt;
+&lt;div class="dg-modal-backdrop" id="alertaGuardado" data-dg-backdrop hidden&gt;
+  &lt;div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alertaGuardado-titulo"&gt;
+    &lt;div class="dg-modal-status-hero"&gt;
+      &lt;span class="dg-modal-icon is-success"&gt;&lt;svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-body"&gt;
+      &lt;h3 class="dg-modal-title" id="alertaGuardado-titulo"&gt;Cambios guardados&lt;/h3&gt;
+      &lt;p&gt;Tu perfil está actualizado.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-footer"&gt;
+      &lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Aceptar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('btnGuardar').addEventListener('click', async () =&gt; {
+    await dgarz.dgAlert('#alertaGuardado');
+    dgarz.toast('Puedes seguir editando');
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Confirmación</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.dgConfirm('#id')</code> devuelve <code class="dg-code">true</code> si se pulsa el botón con <code class="dg-code">data-dg-confirm</code> y <code class="dg-code">false</code> si se pulsa uno con <code class="dg-code">data-dg-close</code>. Con <code class="dg-code">autofocus</code> en Cancelar, un Enter por inercia no borra nada.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn dg-btn-danger" id="btnBorrar">Eliminar proyecto</button>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-code-include="#confirmarBorrado" data-lang="html"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn dg-btn-danger" id="btnBorrar"&gt;Eliminar proyecto&lt;/button&gt;
+&lt;div class="dg-modal-backdrop" id="confirmarBorrado" data-dg-backdrop hidden&gt;
+  &lt;div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmarBorrado-titulo"&gt;
+    &lt;div class="dg-modal-body"&gt;
+      &lt;span class="dg-modal-icon is-danger"&gt;&lt;svg class="dg-icon dg-icon-sm" aria-hidden="true"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;h3 class="dg-modal-title" id="confirmarBorrado-titulo"&gt;¿Eliminar el proyecto?&lt;/h3&gt;
+      &lt;p&gt;Se borrarán sus 24 archivos. Esta acción no se puede deshacer.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-footer"&gt;
+      &lt;button class="dg-btn dg-btn-cancel" data-dg-close autofocus&gt;Cancelar&lt;/button&gt;
+      &lt;button class="dg-btn dg-btn-primary" data-dg-confirm&gt;Eliminar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('btnBorrar').addEventListener('click', async () =&gt; {
+    const ok = await dgarz.dgConfirm('#confirmarBorrado');
+    if (ok) dgarz.toast('Proyecto eliminado', { variant: 'success' });
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Confirmación con espera</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">preConfirm</code>, la alerta sigue abierta hasta que termina la tarea, y el botón muestra que está cargando. Si la tarea falla, el mensaje del error aparece en el elemento con <code class="dg-code">data-dg-error</code> y se puede reintentar. En el ejemplo, el primer intento falla.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn dg-btn-primary" id="btnPublicar">Publicar cambios</button>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-code-include="#confirmarPublicar" data-lang="html"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn dg-btn-primary" id="btnPublicar"&gt;Publicar cambios&lt;/button&gt;
+&lt;div class="dg-modal-backdrop" id="confirmarPublicar" data-dg-backdrop hidden&gt;
+  &lt;div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmarPublicar-titulo"&gt;
+    &lt;div class="dg-modal-body"&gt;
+      &lt;span class="dg-modal-icon is-info"&gt;&lt;svg class="dg-icon dg-icon-sm" aria-hidden="true"&gt;&lt;use href="#dg-info"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;h3 class="dg-modal-title" id="confirmarPublicar-titulo"&gt;¿Publicar los cambios?&lt;/h3&gt;
+      &lt;p&gt;El sitio se actualizará para todos los visitantes.&lt;/p&gt;
+      &lt;p class="dg-confirm-error" data-dg-error hidden&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-footer"&gt;
+      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
+      &lt;button class="dg-btn dg-btn-primary" data-dg-confirm&gt;Publicar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('btnPublicar').addEventListener('click', async () =&gt; {
+    const ok = await dgarz.dgConfirm('#confirmarPublicar', {
+      preConfirm: async () =&gt; {
+        const res = await fetch('/api/publicar', { method: 'POST' });
+        if (!res.ok) throw new Error('El servidor no respondió. Inténtalo de nuevo.');
+      }
+    });
+    if (ok) dgarz.dgAlert('#alerta-success');
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Pedir un dato</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.dgPrompt('#id')</code> devuelve el texto del campo con <code class="dg-code">data-dg-prompt</code>, o <code class="dg-code">null</code> si se cancela. Al abrirse, el campo vuelve al valor escrito en el HTML; <code class="dg-code">value</code> lo cambia. <code class="dg-code">preConfirm</code> también sirve para validar.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" id="btnRenombrar">Renombrar carpeta</button>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-code-include="#pedirNombre" data-lang="html"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" id="btnRenombrar"&gt;Renombrar carpeta&lt;/button&gt;
+&lt;div class="dg-modal-backdrop" id="pedirNombre" data-dg-backdrop hidden&gt;
+  &lt;div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="pedirNombre-titulo"&gt;
+    &lt;div class="dg-modal-body"&gt;
+      &lt;h3 class="dg-modal-title" id="pedirNombre-titulo"&gt;Renombrar carpeta&lt;/h3&gt;
+      &lt;div class="dg-field dg-mt-3"&gt;
+        &lt;input class="dg-input" data-dg-prompt value="Proyectos 2026" placeholder="Nombre de la carpeta" aria-label="Nombre de la carpeta" /&gt;
+      &lt;/div&gt;
+      &lt;p class="dg-confirm-error" data-dg-error hidden&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-footer"&gt;
+      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
+      &lt;button class="dg-btn dg-btn-primary" data-dg-confirm&gt;Guardar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('btnRenombrar').addEventListener('click', async () =&gt; {
+    const name = await dgarz.dgPrompt('#pedirNombre', {
+      preConfirm: (value) =&gt; {
+        if (!value.trim()) throw new Error('Escribe un nombre.');
+      }
+    });
+    if (name !== null) dgarz.toast('Carpeta renombrada a ' + name);
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Confirmar escribiendo</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.dgPrompt</code> con el nombre de lo que se va a borrar. El botón se activa cuando el texto coincide. Para acciones que no se pueden deshacer.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn dg-btn-danger" id="btnBorrarRepo">Eliminar proyecto</button>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-code-include="#borrarRepo" data-lang="html"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn dg-btn-danger" id="btnBorrarRepo"&gt;Eliminar proyecto&lt;/button&gt;
+&lt;div class="dg-modal-backdrop" id="borrarRepo" data-dg-backdrop hidden&gt;
+  &lt;div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="borrarRepo-titulo"&gt;
+    &lt;div class="dg-modal-body"&gt;
+      &lt;span class="dg-modal-icon is-danger"&gt;&lt;svg class="dg-icon dg-icon-sm" aria-hidden="true"&gt;&lt;use href="#dg-x"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;h3 class="dg-modal-title" id="borrarRepo-titulo"&gt;¿Eliminar mi-proyecto?&lt;/h3&gt;
+      &lt;p&gt;Escribe &lt;strong&gt;mi-proyecto&lt;/strong&gt; para confirmar.&lt;/p&gt;
+      &lt;div class="dg-field dg-mt-3"&gt;
+        &lt;input class="dg-input" data-dg-prompt placeholder="mi-proyecto" aria-label="Nombre del proyecto" autocomplete="off" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-footer"&gt;
+      &lt;button class="dg-btn dg-btn-cancel" data-dg-close&gt;Cancelar&lt;/button&gt;
+      &lt;button class="dg-btn dg-btn-primary" data-dg-confirm disabled&gt;Eliminar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('btnBorrarRepo').addEventListener('click', async () =&gt; {
+    const alerta = document.getElementById('borrarRepo');
+    const campo = alerta.querySelector('[data-dg-prompt]');
+    const boton = alerta.querySelector('[data-dg-confirm]');
+    boton.disabled = true;
+    campo.oninput = () =&gt; { boton.disabled = campo.value !== 'mi-proyecto'; };
+    const nombre = await dgarz.dgPrompt('#borrarRepo');
+    if (nombre !== null) dgarz.toast('Proyecto eliminado');
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Cierre automático</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">data-dg-timer="5000"</code> en el modal la cierra sola a los 5 segundos. <code class="dg-code">.dg-modal-timer</code> muestra el tiempo que queda en el color del estado. Úsalo solo en avisos que no piden nada.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alertaTimer">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alertaTimer" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <h2 class="doc-sub">Lista de errores</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-modal-errors</code> es una lista alineada a la izquierda sobre un tono suave del estado.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alertaErrores">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alertaErrores" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <h2 class="doc-sub">No volver a mostrar</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Una casilla dentro de la alerta. Al cerrarla con <code class="dg-code">dgAlert</code>, guarda la elección. En este ejemplo el segundo clic la borra para que puedas probarla otra vez.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" id="btnNovedades">Ver novedades</button>
+      </div>
+      <div class="doc-code" data-code-source="manual" data-code-include="#alertaNovedades" data-lang="html"><button class="cp">Copiar</button><pre>&lt;button class="dg-btn" id="btnNovedades"&gt;Ver novedades&lt;/button&gt;
+&lt;div class="dg-modal-backdrop" id="alertaNovedades" data-dg-backdrop hidden&gt;
+  &lt;div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alertaNovedades-titulo"&gt;
+    &lt;div class="dg-modal-status-hero"&gt;
+      &lt;span class="dg-modal-icon is-info"&gt;&lt;svg class="dg-icon dg-icon-sm" aria-hidden="true"&gt;&lt;use href="#dg-info"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-body"&gt;
+      &lt;h3 class="dg-modal-title" id="alertaNovedades-titulo"&gt;Novedades&lt;/h3&gt;
+      &lt;p&gt;Ahora puedes compartir carpetas con tu equipo.&lt;/p&gt;
+      &lt;label class="dg-check dg-mt-4"&gt;&lt;input type="checkbox" id="noMostrarNovedades" /&gt;&lt;span class="dg-check-box"&gt;&lt;/span&gt; No volver a mostrar&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class="dg-modal-footer"&gt;
+      &lt;button class="dg-btn dg-btn-primary" data-dg-close&gt;Entendido&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById('btnNovedades').addEventListener('click', async () =&gt; {
+    if (localStorage.getItem('ocultarNovedades')) {
+      dgarz.toast('Ya elegiste no volver a verla');
+      localStorage.removeItem('ocultarNovedades');
+      return;
+    }
+    await dgarz.dgAlert('#alertaNovedades');
+    if (document.getElementById('noMostrarNovedades').checked) {
+      localStorage.setItem('ocultarNovedades', '1');
+    }
+  });
+&lt;/script&gt;</pre></div>
+</div>
+
+      <h2 class="doc-sub">Pantalla completa</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">.dg-modal-full</code> para avisos que bloquean todo, como quedarse sin conexión.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alertaSinConexion">Ver alerta</button>
+      </div>
+      <div class="doc-code" data-code-include="#alertaSinConexion" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+</div>
+
+      <h2 class="doc-sub" id="alert-pos-label">Posición</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Por defecto la alerta sale en el centro, sin clase. Una clase <code class="dg-code">dg-pos-*</code> en el backdrop la lleva a un borde y cambia la entrada para que llegue desde ese lado.</p>
+      <section data-alert-pos-tabs>
+        <div class="dg-segmented doc-modal-size-tabs" role="tablist" aria-labelledby="alert-pos-label">
+          <button type="button" class="is-active" role="tab" id="alert-pos-tab-center" aria-controls="alert-pos-panel-center" aria-selected="true" tabindex="0">Centro</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-0" aria-controls="alert-pos-panel-0" aria-selected="false" tabindex="-1">Arriba</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-1" aria-controls="alert-pos-panel-1" aria-selected="false" tabindex="-1">Abajo</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-2" aria-controls="alert-pos-panel-2" aria-selected="false" tabindex="-1">Izquierda</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-3" aria-controls="alert-pos-panel-3" aria-selected="false" tabindex="-1">Derecha</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-4" aria-controls="alert-pos-panel-4" aria-selected="false" tabindex="-1">Arriba izquierda</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-5" aria-controls="alert-pos-panel-5" aria-selected="false" tabindex="-1">Arriba derecha</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-6" aria-controls="alert-pos-panel-6" aria-selected="false" tabindex="-1">Abajo izquierda</button>
+          <button type="button" class="" role="tab" id="alert-pos-tab-7" aria-controls="alert-pos-panel-7" aria-selected="false" tabindex="-1">Abajo derecha</button>
         </div>
-      </div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>dgarz.dgAlert({
-  icon: "success",
-  title: "Pago recibido",
-  text: "Te enviamos el recibo a tu correo."
-});
-
-dgarz.dgAlert({ icon: "danger",  title: "No se pudo guardar", text: "Revisa tu conexión e inténtalo de nuevo." });
-dgarz.dgAlert({ icon: "warning", title: "Sesión por expirar", text: "Guarda tus cambios en los próximos 5 minutos." });
-dgarz.dgAlert({ icon: "info",    title: "Nueva versión",      text: "Recarga la página para ver las mejoras.", confirmText: "Entendido" });</pre></div>
-</div>
-
-      <div class="doc-sub">Confirmación</div>
-      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.dgConfirm()</code> pregunta antes de una acción y devuelve <code class="dg-code">true</code> o <code class="dg-code">false</code>. Con el icono <code class="dg-code">danger</code> el foco empieza en Cancelar, para que un Enter por inercia no borre nada. Escape y el fondo no cierran la alerta: hay que elegir.</p>
-      <div class="doc-example">
+        <div role="tabpanel" id="alert-pos-panel-center" aria-labelledby="alert-pos-tab-center" tabindex="0">
+          <p class="dg-muted dg-text-sm dg-mt-3">Por defecto, sin clase. La alerta sale en el centro de la pantalla.</p>
+          <div class="doc-example">
 <div class="doc-demo is-plain">
-        <button class="dg-btn dg-btn-danger" data-alert-demo="confirm">Eliminar proyecto</button>
-      </div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>const ok = await dgarz.dgConfirm({
-  icon: "danger",
-  title: "¿Eliminar el proyecto?",
-  text: "Se borrarán sus 24 archivos. Esta acción no se puede deshacer.",
-  confirmText: "Eliminar"
-});
-
-if (ok) dgarz.toast("Proyecto eliminado", { variant: "success" });</pre></div>
-</div>
-
-      <div class="doc-sub">Confirmación con espera</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Con <code class="dg-code">preConfirm</code> la alerta no se cierra hasta que termine la tarea: el botón muestra que está cargando y los dos botones se bloquean. Si la promesa falla, el mensaje del error aparece dentro de la alerta y se puede reintentar. En esta demo el primer intento falla.</p>
-      <div class="doc-example">
-<div class="doc-demo is-plain">
-        <button class="dg-btn dg-btn-primary" data-alert-demo="wait">Publicar cambios</button>
-      </div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>const ok = await dgarz.dgConfirm({
-  icon: "info",
-  title: "¿Publicar los cambios?",
-  text: "El sitio se actualizará para todos los visitantes.",
-  confirmText: "Publicar",
-  preConfirm: async () => {
-    const res = await fetch("/api/publicar", { method: "POST" });
-    if (!res.ok) throw new Error("El servidor no respondió. Inténtalo de nuevo.");
-  }
-});
-
-if (ok) dgarz.dgAlert({ icon: "success", title: "Publicado", text: "Los cambios ya están en línea." });</pre></div>
-</div>
-
-      <div class="doc-sub">Pedir un dato</div>
-      <p class="dg-muted dg-text-sm dg-mb-4"><code class="dg-code">dgarz.dgPrompt()</code> añade un campo y devuelve lo escrito, o <code class="dg-code">null</code> si se cancela. <code class="dg-code">preConfirm</code> sirve también para validar: lanza un error y el mensaje aparece bajo el campo.</p>
-      <div class="doc-example">
-<div class="doc-demo is-plain">
-        <button class="dg-btn" data-alert-demo="prompt">Renombrar carpeta</button>
-      </div>
-      <div class="doc-code" data-code-source="manual"><button class="cp">Copiar</button><pre>const name = await dgarz.dgPrompt({
-  title: "Renombrar carpeta",
-  inputValue: "Proyectos 2026",
-  inputPlaceholder: "Nombre de la carpeta",
-  confirmText: "Guardar",
-  preConfirm: (value) => {
-    if (!value.trim()) throw new Error("Escribe un nombre.");
-  }
-});
-
-if (name !== null) dgarz.toast("Carpeta renombrada a " + name);</pre></div>
-</div>
-
-      <div class="doc-sub">Alerta en HTML</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Si prefieres no usar JavaScript, escribe el modal de estado en el HTML y ábrelo con <code class="dg-code">data-dg-open</code>. <code class="dg-code">.dg-modal-accent</code> con <code class="dg-code">is-success</code>, <code class="dg-code">is-danger</code>, <code class="dg-code">is-warning</code> o <code class="dg-code">is-info</code> da el tono, y <code class="dg-code">.dg-modal-status-hero</code> coloca el icono arriba. <code class="dg-code">data-dg-static</code> evita que se cierre al tocar el fondo. Hay más variantes en <a href="/components/modals">Modales</a>.</p>
-      <div class="doc-example">
-<div class="doc-demo is-plain">
-        <button class="dg-btn" data-dg-open="#alert-html">Ver alerta</button>
-        <div class="dg-modal-backdrop" id="alert-html" data-dg-backdrop data-dg-static hidden>
-          <div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alert-html-title">
-            <div class="dg-modal-status-hero">
-              <span class="dg-modal-icon is-success"><svg class="dg-icon" aria-hidden="true"><use href="#dg-check"></use></svg></span>
-            </div>
-            <div class="dg-modal-body">
-              <h3 class="dg-modal-title" id="alert-html-title">Cuenta creada</h3>
-              <p>Te enviamos un enlace para confirmar tu correo.</p>
-            </div>
-            <div class="dg-modal-footer">
-              <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
-            </div>
+            <button class="dg-btn" data-dg-open="#alerta-pos-center" aria-label="Ver alerta: centro">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-center" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
           </div>
         </div>
+        <div role="tabpanel" id="alert-pos-panel-0" aria-labelledby="alert-pos-tab-0" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-top</code> en el backdrop. Entra desde arriba.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-top" aria-label="Ver alerta: arriba">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-top" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-1" aria-labelledby="alert-pos-tab-1" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-bottom</code>. Entra desde abajo; queda a mano en el móvil.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-bottom" aria-label="Ver alerta: abajo">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-bottom" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-2" aria-labelledby="alert-pos-tab-2" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-left</code>. Entra desde la izquierda.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-left" aria-label="Ver alerta: izquierda">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-left" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-3" aria-labelledby="alert-pos-tab-3" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-right</code>. Entra desde la derecha.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-right" aria-label="Ver alerta: derecha">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-right" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-4" aria-labelledby="alert-pos-tab-4" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-top</code> y <code class="dg-code">.dg-pos-left</code> la llevan a la esquina arriba a la izquierda.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-tl" aria-label="Ver alerta: arriba a la izquierda">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-tl" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-5" aria-labelledby="alert-pos-tab-5" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-top</code> y <code class="dg-code">.dg-pos-right</code> la llevan a la esquina arriba a la derecha.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-tr" aria-label="Ver alerta: arriba a la derecha">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-tr" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-6" aria-labelledby="alert-pos-tab-6" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-bottom</code> y <code class="dg-code">.dg-pos-left</code> la llevan a la esquina abajo a la izquierda.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-bl" aria-label="Ver alerta: abajo a la izquierda">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-bl" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="alert-pos-panel-7" aria-labelledby="alert-pos-tab-7" tabindex="0" hidden>
+          <p class="dg-muted dg-text-sm dg-mt-3"><code class="dg-code">.dg-pos-bottom</code> y <code class="dg-code">.dg-pos-right</code> la llevan a la esquina abajo a la derecha.</p>
+          <div class="doc-example">
+<div class="doc-demo is-plain">
+            <button class="dg-btn" data-dg-open="#alerta-pos-br" aria-label="Ver alerta: abajo a la derecha">Ver alerta</button>
+          </div>
+          <div class="doc-code" data-code-include="#alerta-pos-br" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="doc-sub">Cerrar con un clic fuera</h2>
+      <p class="dg-muted dg-text-sm dg-mb-4">Para un aviso que no exige respuesta, <code class="dg-code">data-dg-dismissible</code> en el modal permite cerrarlo con un clic fuera o con Escape. Si estaba abierto con <code class="dg-code">dgConfirm</code>, cuenta como Cancelar.</p>
+      <div class="doc-example">
+<div class="doc-demo is-plain">
+        <button class="dg-btn" data-dg-open="#alertaAviso">Ver aviso</button>
       </div>
-      <div class="doc-code" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
+      <div class="doc-code" data-code-include="#alertaAviso" data-lang="html"><button class="cp">Copiar</button><pre></pre></div>
 </div>
 
-      <div class="doc-sub">Opciones</div>
-      <p class="dg-muted dg-text-sm dg-mb-4">Las tres funciones reciben un objeto. Todas las opciones son opcionales.</p>
+      <h2 class="doc-sub">Atributos y funciones</h2>
       <div class="dg-table-card">
         <table class="dg-table dg-table-sm">
-          <thead><tr><th>Opción</th><th>Funciones</th><th>Qué hace</th></tr></thead>
+          <thead><tr><th>Nombre</th><th>Dónde</th><th>Qué hace</th></tr></thead>
           <tbody>
-            <tr><td><code class="dg-code">title</code></td><td>las tres</td><td class="dg-muted">Título de la alerta. También le da nombre accesible.</td></tr>
-            <tr><td><code class="dg-code">text</code></td><td>las tres</td><td class="dg-muted">Texto bajo el título.</td></tr>
-            <tr><td><code class="dg-code">icon</code></td><td>las tres</td><td class="dg-muted"><code class="dg-code">success</code>, <code class="dg-code">danger</code>, <code class="dg-code">warning</code> o <code class="dg-code">info</code>. Por defecto: <code class="dg-code">info</code> en dgAlert, <code class="dg-code">warning</code> en dgConfirm y ninguno en dgPrompt.</td></tr>
-            <tr><td><code class="dg-code">confirmText</code></td><td>las tres</td><td class="dg-muted">Texto del botón principal. Por defecto «Aceptar» o «Confirmar».</td></tr>
-            <tr><td><code class="dg-code">cancelText</code></td><td>dgConfirm, dgPrompt</td><td class="dg-muted">Texto de Cancelar. Con <code class="dg-code">null</code> no hay botón de cancelar.</td></tr>
-            <tr><td><code class="dg-code">focusCancel</code></td><td>dgConfirm</td><td class="dg-muted">Empieza con el foco en Cancelar. Por defecto, solo con el icono <code class="dg-code">danger</code>.</td></tr>
-            <tr><td><code class="dg-code">preConfirm</code></td><td>dgConfirm, dgPrompt</td><td class="dg-muted">Función, puede ser async, que se ejecuta al confirmar. Si lanza un error, su mensaje se muestra y la alerta sigue abierta.</td></tr>
-            <tr><td><code class="dg-code">inputType</code>, <code class="dg-code">inputValue</code>, <code class="dg-code">inputPlaceholder</code></td><td>dgPrompt</td><td class="dg-muted">Tipo, valor inicial y placeholder del campo.</td></tr>
+            <tr><td><code class="dg-code">role="alertdialog"</code></td><td>modal</td><td class="dg-muted">Lo convierte en alerta: no se cierra con un clic fuera ni con Escape.</td></tr>
+            <tr><td><code class="dg-code">data-dg-timer</code></td><td>modal</td><td class="dg-muted">Cierra la alerta sola después de esos milisegundos. Con <code class="dg-code">.dg-modal-timer</code> dentro, una barra muestra el tiempo que queda.</td></tr>
+            <tr><td><code class="dg-code">.dg-modal-errors</code></td><td>lista</td><td class="dg-muted">Lista de errores alineada a la izquierda, en el tono del estado.</td></tr>
+            <tr><td><code class="dg-code">dg-pos-top</code>, <code class="dg-code">-bottom</code>, <code class="dg-code">-left</code>, <code class="dg-code">-right</code></td><td>backdrop</td><td class="dg-muted">Lleva la alerta a ese borde. Sin clase sale en el centro. Una vertical y una horizontal juntas la llevan a una de las cuatro esquinas.</td></tr>
+            <tr><td><code class="dg-code">data-dg-dismissible</code></td><td>modal</td><td class="dg-muted">Permite cerrar la alerta con un clic fuera o con Escape.</td></tr>
+            <tr><td><code class="dg-code">data-dg-confirm</code></td><td>botón</td><td class="dg-muted">Botón que confirma. dgConfirm devuelve true y dgPrompt el texto del campo.</td></tr>
+            <tr><td><code class="dg-code">data-dg-close</code></td><td>botón</td><td class="dg-muted">Cierra la alerta. dgConfirm devuelve false y dgPrompt null.</td></tr>
+            <tr><td><code class="dg-code">data-dg-error</code></td><td>elemento</td><td class="dg-muted">Donde aparece el error de preConfirm. Empieza con hidden.</td></tr>
+            <tr><td><code class="dg-code">data-dg-prompt</code></td><td>campo</td><td class="dg-muted">El campo de dgPrompt. Sin él, se usa el primer campo de texto.</td></tr>
+            <tr><td><code class="dg-code">autofocus</code></td><td>botón o campo</td><td class="dg-muted">Recibe el foco al abrir.</td></tr>
+            <tr><td><code class="dg-code">dgarz.dgAlert('#id')</code></td><td>JavaScript</td><td class="dg-muted">Abre la alerta. La promesa se cumple al cerrarla.</td></tr>
+            <tr><td><code class="dg-code">dgarz.dgConfirm('#id', { preConfirm })</code></td><td>JavaScript</td><td class="dg-muted">Devuelve true o false.</td></tr>
+            <tr><td><code class="dg-code">dgarz.dgPrompt('#id', { value, preConfirm })</code></td><td>JavaScript</td><td class="dg-muted">Devuelve el texto o null.</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="dg-muted dg-text-sm dg-mt-4">Hasta la 1.3, estas funciones recibían un objeto, como <code class="dg-code">dgarz.dgAlert({ title, text, icon })</code>, y creaban el modal desde JavaScript. Esa forma sigue funcionando en la 1.x, con un aviso en la consola, y se elimina en la 2.0.</p>
 `;
 ---
 
-<Layout title="Alertas" lead="Modales de estado para avisar, confirmar o pedir un dato: éxito, error, advertencia e información, con una línea de JavaScript." currentHref="/alerts">
+<Layout title="Alertas" lead="Modales de estado para avisar, confirmar o pedir un dato: éxito, error, advertencia e información." currentHref="/alerts">
   <Fragment set:html={pageContent} />
 </Layout>
 
+<!-- Las alertas van fuera de los ejemplos para cubrir toda la pantalla. -->
+<div class="dg-modal-backdrop" id="alerta-success" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alerta-success-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-success"><svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-success-titulo">Cuenta creada</h3>
+      <p>Te enviamos un enlace para confirmar tu correo.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="alerta-warning" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-warning" role="alertdialog" aria-modal="true" aria-labelledby="alerta-warning-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-warning"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-alert-tri"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-warning-titulo">Sesión por expirar</h3>
+      <p>Guarda tus cambios en los próximos 5 minutos.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="alerta-danger" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-danger" role="alertdialog" aria-modal="true" aria-labelledby="alerta-danger-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-x"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-danger-titulo">No se pudo guardar</h3>
+      <p>Revisa tu conexión e inténtalo de nuevo.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="alerta-info" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alerta-info-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-info-titulo">Nueva versión</h3>
+      <p>Recarga la página para ver las mejoras.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="alertaGuardado" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alertaGuardado-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-success"><svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alertaGuardado-titulo">Cambios guardados</h3>
+      <p>Tu perfil está actualizado.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="confirmarBorrado" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmarBorrado-titulo">
+    <div class="dg-modal-body">
+      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-x"/></svg></span>
+      <h3 class="dg-modal-title" id="confirmarBorrado-titulo">¿Eliminar el proyecto?</h3>
+      <p>Se borrarán sus 24 archivos. Esta acción no se puede deshacer.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close autofocus>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-confirm>Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="confirmarPublicar" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmarPublicar-titulo">
+    <div class="dg-modal-body">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+      <h3 class="dg-modal-title" id="confirmarPublicar-titulo">¿Publicar los cambios?</h3>
+      <p>El sitio se actualizará para todos los visitantes.</p>
+      <p class="dg-confirm-error" data-dg-error hidden></p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-confirm>Publicar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="pedirNombre" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="pedirNombre-titulo">
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="pedirNombre-titulo">Renombrar carpeta</h3>
+      <div class="dg-field dg-mt-3">
+        <input class="dg-input" data-dg-prompt value="Proyectos 2026" placeholder="Nombre de la carpeta" aria-label="Nombre de la carpeta" />
+      </div>
+      <p class="dg-confirm-error" data-dg-error hidden></p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-confirm>Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop" id="alertaAviso" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alertaAviso-titulo" data-dg-dismissible>
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alertaAviso-titulo">Hay una versión nueva</h3>
+      <p>La verás al recargar la página.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Más variaciones. -->
+<div class="dg-modal-backdrop" id="alertaTimer" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alertaTimer-titulo" data-dg-timer="5000">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-success"><svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alertaTimer-titulo">Pago recibido</h3>
+      <p>Esta alerta se cierra sola en 5 segundos.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+    <div class="dg-modal-timer"></div>
+  </div>
+</div>
+<div class="dg-modal-backdrop" id="borrarRepo" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="borrarRepo-titulo">
+    <div class="dg-modal-body">
+      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-x"/></svg></span>
+      <h3 class="dg-modal-title" id="borrarRepo-titulo">¿Eliminar mi-proyecto?</h3>
+      <p>Escribe <strong>mi-proyecto</strong> para confirmar.</p>
+      <div class="dg-field dg-mt-3">
+        <input class="dg-input" data-dg-prompt placeholder="mi-proyecto" aria-label="Nombre del proyecto" autocomplete="off" />
+      </div>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-confirm disabled>Eliminar</button>
+    </div>
+  </div>
+</div>
+<div class="dg-modal-backdrop" id="alertaErrores" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-danger" role="alertdialog" aria-modal="true" aria-labelledby="alertaErrores-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-x"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alertaErrores-titulo">No se pudo guardar</h3>
+      <p>Revisa estos campos:</p>
+      <ul class="dg-modal-errors">
+        <li>El correo no es válido.</li>
+        <li>La contraseña necesita 8 caracteres.</li>
+        <li>Falta aceptar los términos.</li>
+      </ul>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Corregir</button>
+    </div>
+  </div>
+</div>
+<div class="dg-modal-backdrop" id="alertaNovedades" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alertaNovedades-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alertaNovedades-titulo">Novedades</h3>
+      <p>Ahora puedes compartir carpetas con tu equipo.</p>
+      <label class="dg-check dg-mt-4"><input type="checkbox" id="noMostrarNovedades" /><span class="dg-check-box"></span> No volver a mostrar</label>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Entendido</button>
+    </div>
+  </div>
+</div>
+<div class="dg-modal-backdrop" id="alertaSinConexion" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-full dg-modal-accent is-warning" role="alertdialog" aria-modal="true" aria-labelledby="alertaSinConexion-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-warning"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-alert-tri"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alertaSinConexion-titulo">Sin conexión</h3>
+      <p>Tus cambios se guardan en este equipo y se enviarán al volver la conexión.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Seguir sin conexión</button>
+    </div>
+  </div>
+</div>
+
+<!-- Alertas con posición. -->
+<div class="dg-modal-backdrop" id="alerta-pos-center" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-center-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-center-titulo">Mantenimiento programado</h3>
+      <p>El servicio se detendrá el domingo de 2:00 a 3:00.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-top" id="alerta-pos-top" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-top-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-top-titulo">Actualización lista</h3>
+      <p>Hay una versión nueva. Recarga cuando quieras.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-bottom" id="alerta-pos-bottom" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-bottom-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-success"><svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-bottom-titulo">Cambios guardados</h3>
+      <p>Tu perfil está al día.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-left" id="alerta-pos-left" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-warning" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-left-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-warning"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-alert-tri"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-left-titulo">Conexión inestable</h3>
+      <p>Algunos cambios pueden tardar en guardarse.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-right" id="alerta-pos-right" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-danger" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-right-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-x"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-right-titulo">No se pudo enviar</h3>
+      <p>Revisa tu conexión e inténtalo de nuevo.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Reintentar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-top dg-pos-left" id="alerta-pos-tl" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-success" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-tl-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-success"><svg class="dg-check-animated" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dg-check-path" d="m5 12 4.5 4.5L19 7"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-tl-titulo">Archivo subido</h3>
+      <p>informe-final.pdf ya está en tu carpeta.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-primary" data-dg-close>Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-top dg-pos-right" id="alerta-pos-tr" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-info" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-tr-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-info"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-info"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-tr-titulo">Nuevo inicio de sesión</h3>
+      <p>Alguien entró a tu cuenta desde otro equipo.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Ignorar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Revisar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-bottom dg-pos-left" id="alerta-pos-bl" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-warning" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-bl-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-warning"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-alert-tri"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-bl-titulo">Espacio casi lleno</h3>
+      <p>Usas el 90% de tu almacenamiento.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Después</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Ampliar</button>
+    </div>
+  </div>
+</div>
+
+<div class="dg-modal-backdrop dg-pos-bottom dg-pos-right" id="alerta-pos-br" data-dg-backdrop hidden>
+  <div class="dg-modal dg-modal-sm dg-modal-accent is-danger" role="alertdialog" aria-modal="true" aria-labelledby="alerta-pos-br-titulo">
+    <div class="dg-modal-status-hero">
+      <span class="dg-modal-icon is-danger"><svg class="dg-icon dg-icon-sm" aria-hidden="true"><use href="#dg-x"/></svg></span>
+    </div>
+    <div class="dg-modal-body">
+      <h3 class="dg-modal-title" id="alerta-pos-br-titulo">Pago rechazado</h3>
+      <p>La tarjeta terminada en 4242 no tiene fondos.</p>
+    </div>
+    <div class="dg-modal-footer">
+      <button class="dg-btn dg-btn-cancel" data-dg-close>Cancelar</button>
+      <button class="dg-btn dg-btn-primary" data-dg-close>Cambiar tarjeta</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('btnBorrarRepo').addEventListener('click', async () => {
+    const alerta = document.getElementById('borrarRepo');
+    const campo = alerta.querySelector('[data-dg-prompt]');
+    const boton = alerta.querySelector('[data-dg-confirm]');
+    boton.disabled = true;
+    campo.oninput = () => { boton.disabled = campo.value !== 'mi-proyecto'; };
+    const nombre = await dgarz.dgPrompt('#borrarRepo');
+    if (nombre !== null) dgarz.toast('Proyecto eliminado');
+  });
+  document.getElementById('btnNovedades').addEventListener('click', async () => {
+    if (localStorage.getItem('ocultarNovedades')) {
+      dgarz.toast('Ya elegiste no volver a verla');
+      localStorage.removeItem('ocultarNovedades');
+      return;
+    }
+    await dgarz.dgAlert('#alertaNovedades');
+    if (document.getElementById('noMostrarNovedades').checked) {
+      localStorage.setItem('ocultarNovedades', '1');
+    }
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-alert-pos-tabs]').forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const select = (index: number) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.classList.toggle('is-active', i === index);
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  });
+</script>
+
 <script is:inline>
   (function () {
-    var alerts = {
-      success: { icon: 'success', title: 'Pago recibido', text: 'Te enviamos el recibo a tu correo.' },
-      danger:  { icon: 'danger',  title: 'No se pudo guardar', text: 'Revisa tu conexión e inténtalo de nuevo.' },
-      warning: { icon: 'warning', title: 'Sesión por expirar', text: 'Guarda tus cambios en los próximos 5 minutos.' },
-      info:    { icon: 'info',    title: 'Nueva versión', text: 'Recarga la página para ver las mejoras.', confirmText: 'Entendido' }
-    };
+    function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); }
+    on('btnGuardar', function () {
+      window.dgarz.dgAlert('#alertaGuardado').then(function () { window.dgarz.toast('Puedes seguir editando'); });
+    });
+    on('btnBorrar', function () {
+      window.dgarz.dgConfirm('#confirmarBorrado').then(function (ok) {
+        if (ok) window.dgarz.toast('Proyecto eliminado', { variant: 'success' });
+      });
+    });
+    // Demo: a simulated request whose first attempt fails.
     var tries = 0;
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-alert-demo]');
-      if (!btn || !window.dgarz) return;
-      var dg = window.dgarz, kind = btn.getAttribute('data-alert-demo');
-      if (alerts[kind]) { dg.dgAlert(alerts[kind]); return; }
-      if (kind === 'confirm') {
-        dg.dgConfirm({ icon: 'danger', title: '¿Eliminar el proyecto?', text: 'Se borrarán sus 24 archivos. Esta acción no se puede deshacer.', confirmText: 'Eliminar' })
-          .then(function (ok) { if (ok) dg.toast('Proyecto eliminado', { variant: 'success' }); });
-      } else if (kind === 'wait') {
-        tries = 0;
-        dg.dgConfirm({
-          icon: 'info', title: '¿Publicar los cambios?', text: 'El sitio se actualizará para todos los visitantes.', confirmText: 'Publicar',
-          preConfirm: function () {
-            tries++;
-            return new Promise(function (resolve, reject) {
-              setTimeout(function () { tries === 1 ? reject(new Error('El servidor no respondió. Inténtalo de nuevo.')) : resolve(); }, 1200);
-            });
-          }
-        }).then(function (ok) { if (ok) dg.dgAlert({ icon: 'success', title: 'Publicado', text: 'Los cambios ya están en línea.' }); });
-      } else if (kind === 'prompt') {
-        dg.dgPrompt({
-          title: 'Renombrar carpeta', inputValue: 'Proyectos 2026', inputPlaceholder: 'Nombre de la carpeta', confirmText: 'Guardar',
-          preConfirm: function (value) { if (!value.trim()) throw new Error('Escribe un nombre.'); }
-        }).then(function (name) { if (name !== null) dg.toast('Carpeta renombrada a ' + name); });
-      }
+    on('btnPublicar', function () {
+      tries = 0;
+      window.dgarz.dgConfirm('#confirmarPublicar', {
+        preConfirm: function () {
+          tries++;
+          return new Promise(function (resolve, reject) {
+            setTimeout(function () { tries === 1 ? reject(new Error('El servidor no respondió. Inténtalo de nuevo.')) : resolve(); }, 1200);
+          });
+        }
+      }).then(function (ok) { if (ok) window.dgarz.dgAlert('#alerta-success'); });
+    });
+    on('btnRenombrar', function () {
+      window.dgarz.dgPrompt('#pedirNombre', {
+        preConfirm: function (value) { if (!value.trim()) throw new Error('Escribe un nombre.'); }
+      }).then(function (name) { if (name !== null) window.dgarz.toast('Carpeta renombrada a ' + name); });
     });
   })();
 </script>

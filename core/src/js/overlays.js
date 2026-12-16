@@ -1,6 +1,11 @@
 import { $, $all, FOCUSABLE, DUR, openStack, target } from './utils.js';
 
 var themeColorPrev = null;
+// theme-color metas with a media query (light/dark pairs) set aside while a
+// full modal owns the status bar, and put back when it closes.
+var mediaMetas = null;
+var ownMeta = false; // the page had no plain theme-color meta: ours is temporary
+var bodyOverflowPrev = null;
 
 var colorCtx = null;
 function cssColorToHex(color) {
@@ -28,7 +33,8 @@ function cssColorToHex(color) {
 /** iOS Safari often ignores in-place theme-color updates — remount as hex. */
 function setThemeColor(color) {
   var hex = cssColorToHex(color);
-  var old = document.getElementById('docThemeColor') || document.querySelector('meta[name="theme-color"]');
+  var byId = document.getElementById('docThemeColor');
+  var old = byId && !byId.hasAttribute('media') ? byId : document.querySelector('meta[name="theme-color"]:not([media])');
   var id = old && old.id ? old.id : 'docThemeColor';
   if (old) old.parentNode.removeChild(old);
   var meta = document.createElement('meta');
@@ -73,17 +79,33 @@ export function syncModalPhoneBar() {
   var modal = activeFullModal();
   if (modal) {
     if (themeColorPrev === null) {
-      var current = document.getElementById('docThemeColor') || document.querySelector('meta[name="theme-color"]');
+      var byId = document.getElementById('docThemeColor');
+      var current = byId && !byId.hasAttribute('media') ? byId : document.querySelector('meta[name="theme-color"]:not([media])');
+      ownMeta = !current;
       themeColorPrev = current ? current.getAttribute('content') : '#ffffff';
+      // Only the plain meta (no media) is rewritten; a light/dark one could
+      // win over it, so they are taken out until the modal closes.
+      mediaMetas = $all('meta[name="theme-color"][media]');
+      mediaMetas.forEach(function (m) { m.parentNode.removeChild(m); });
     }
     // After paint so header background is resolved (not mid-animation setup).
     requestAnimationFrame(function () {
-      setThemeColor(headerPhoneBarColor(modal));
+      // The modal may have closed (and the color been restored) meanwhile.
+      if (activeFullModal() === modal) setThemeColor(headerPhoneBarColor(modal));
     });
     return;
   }
   if (themeColorPrev !== null) {
-    setThemeColor(themeColorPrev);
+    if (ownMeta) {
+      // The page had no plain meta: remove the one the modal added.
+      var ours = document.getElementById('docThemeColor');
+      if (ours) ours.parentNode.removeChild(ours);
+    } else {
+      setThemeColor(themeColorPrev);
+    }
+    if (mediaMetas) mediaMetas.forEach(function (m) { document.head.appendChild(m); });
+    mediaMetas = null;
+    ownMeta = false;
     themeColorPrev = null;
   }
 }
@@ -147,6 +169,17 @@ export function openOverlay(el) {
   // preventScroll: focusing must never move the page behind the overlay.
   if (focusEl && focusEl.focus) focusEl.focus({ preventScroll: true });
   openStack.push({ el: el, backdrop: backdrop, prevFocus: prevFocus });
+  // data-dg-timer="5000" (on the overlay or its dialog) closes it on its own
+  // after that many ms. .dg-modal-timer inside shows the time left.
+  clearTimeout(el.__dgAutoClose);
+  var timerHost = el.hasAttribute("data-dg-timer") ? el : (dialog && dialog.hasAttribute("data-dg-timer") ? dialog : null);
+  if (timerHost) {
+    var ms = parseInt(timerHost.getAttribute("data-dg-timer"), 10) || 5000;
+    (dialog || el).style.setProperty("--dg-timer", ms + "ms");
+    el.__dgAutoClose = setTimeout(function () { if (indexOf(el) > -1) closeOverlay(el); }, ms);
+  }
+  // Remember the page's own inline overflow to restore it on the last close.
+  if (bodyOverflowPrev === null) bodyOverflowPrev = document.body.style.overflow;
   document.body.style.overflow = "hidden";
   fitModalTitles(el);
   syncModalPhoneBar();
@@ -156,9 +189,13 @@ export function closeOverlay(el) {
   var idx = el ? indexOf(el) : openStack.length - 1;
   if (idx < 0) return;
   var o = openStack[idx];
+  clearTimeout(o.el.__dgAutoClose);
   o.el.setAttribute("aria-hidden", "true");
   openStack.splice(idx, 1);
-  if (!openStack.length) document.body.style.overflow = "";
+  if (!openStack.length) {
+    document.body.style.overflow = bodyOverflowPrev || "";
+    bodyOverflowPrev = null;
+  }
   if (o.prevFocus && o.prevFocus.focus) o.prevFocus.focus({ preventScroll: true });
   var inner = o.el.querySelector(".dg-modal") || null;
   if (inner && inner.__dgResizeAnimation) {
@@ -181,6 +218,17 @@ export function closeOverlay(el) {
       o.backdrop.hidden = true;
     }
   }, exitMs);
+}
+
+// Alerts must be answered: an overlay with data-dg-static, or whose dialog is
+// role="alertdialog", ignores outside clicks and Escape. data-dg-dismissible
+// (on the overlay or on the dialog) lets an alert close like a modal again.
+export function isStatic(el) {
+  if (!el || !el.hasAttribute) return false;
+  if (el.hasAttribute('data-dg-static')) return true;
+  var dialog = el.matches('[role="alertdialog"]') ? el : el.querySelector(':scope > [role="alertdialog"]');
+  if (!dialog) return false;
+  return !(el.hasAttribute('data-dg-dismissible') || dialog.hasAttribute('data-dg-dismissible'));
 }
 
 export function indexOf(el) {
@@ -207,7 +255,7 @@ export function wireModalResize(modal) {
       modal.classList.add('has-resized');
       modal.classList.remove('is-resizing');
       var full = modal.classList.toggle('dg-modal-full');
-      modal.classList.remove('dg-modal-sm', 'dg-modal-lg');
+      modal.classList.remove('dg-modal-sm', 'dg-modal-lg', 'dg-modal-xl');
       modal.classList.add('dg-modal-md');
       sync();
       var after = modal.getBoundingClientRect();
